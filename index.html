@@ -135,7 +135,7 @@ footer a{color:var(--k);font-weight:900;text-decoration:none}
   </div>
 
   <footer>
-    <span>ملفات تعليمية، والمواصفات المعتمدة للمشروع هي المرجع.</span>
+    <span>ملفات تعليمية، والمواصفات المعتمدة للمشروع هي المرجع. <small style="color:#aaa">v3</small></span>
     <a class="ltr" href="https://instagram.com/civilbites.ar" target="_blank" rel="noopener">@civilbites.ar</a>
   </footer>
 </div>
@@ -210,6 +210,22 @@ function render(){
   empty.style.display = list.length ? "none" : "block";
   count.textContent = list.length + (list.length === 1 ? " ملف" : " ملفات ومواقع");
 }
+
+/* Download: fetch the file and save it as a file, so iPhone shows its download prompt instead of opening a viewer */
+document.addEventListener("click", async e => {
+  const a = e.target.closest("a.dl[download]"); if (!a || IAB) return;
+  e.preventDefault();
+  const name = a.getAttribute("download"), label = a.textContent;
+  a.textContent = "عم يحمّل…";
+  try {
+    const r = await fetch(a.href, {cache:"no-store"}); if (!r.ok) throw 0;
+    const blob = new Blob([await r.arrayBuffer()], {type:"application/octet-stream"});
+    const url = URL.createObjectURL(blob), t = document.createElement("a");
+    t.href = url; t.download = name; document.body.appendChild(t); t.click(); t.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  } catch(_) { location.href = a.href; }
+  a.textContent = label;
+});
 
 document.addEventListener("click", e => {
   const b = e.target.closest(".sh"); if (!b) return;
