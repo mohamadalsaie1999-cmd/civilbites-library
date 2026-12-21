@@ -106,22 +106,31 @@ const FILES = [
   {id:"CB-04", t:"مصطلحات الموقع",              s:"مصطلح بثانية", k:"مصطلحات", f:"pdf",  d:"المصطلحات يلي رح تسمعها بالموقع من أول يوم."},
   {id:"CB-05", t:"قراءة المخططات",              s:"ورقة بالموقع", k:"مخطط",    f:"pdf",  d:"كيف تقرأ المخطط لما تستلمه أول مرة."},
   {id:"CB-06", t:"أول يوم بالموقع",             s:"ورقة بالموقع", k:"موقع",    f:"pdf",  d:"5 أشياء لأول يوم: السلامة، المخططات، RFI، السجل اليومي، والأسئلة."},
-  {id:"CB-07", t:"الغطاء الخرساني",             s:"فحص بالموقع",  k:"غطا",     f:"pdf",  d:"شو هو الغطاء، وكيف تتأكد منه قبل الصب."},
+  {id:"CB-07", t:"جدول الغطاء الخرساني",             s:"فحص بالموقع",  k:"غطا",     f:"pdf",  d:"جدول الحد الأدنى للغطاء حسب ACI 318-19، بالإنش والسم."},
   {id:"CB-08", t:"المنسوب",                     s:"فحص بالموقع",  k:"منسوب",   f:"pdf",  d:"كيف تفهم المناسيب وتتأكد منها بالموقع."},
-  {id:"CB-09", t:"العينة",                      s:"فحص بالموقع",  k:"عينة",    f:"pdf",  d:"إيمتى وكم مرة بتاخد عينات الخرسانة."},
+  {id:"CB-09", t:"حفظ عينات الخرسانة",                      s:"فحص بالموقع",  k:"عينة",    f:"pdf",  d:"كيف تحفظ عينات الخرسانة من الموقع للمختبر، مع سجل للطباعة."},
   {id:"CB-10", t:"أنواع التسليح",               s:"مصطلح بثانية", k:"حديد",    f:"pdf",  d:"5 أنواع حديد على الموقع، مع ورقة استلام جاهزة للطباعة."},
   {id:"CB-11", t:"مستندات الموقع",              s:"ورقة بالموقع", k:"مستندات", f:"pdf",  d:"المستندات الأساسية بالموقع، وشو دور كل وحدة."},
   {id:"CB-12", t:"فحص دمك التربة",              s:"فحص بالموقع",  k:"دمك",     f:"pdf",  d:"خطوات فحص دمك التربة بالموقع."},
   {id:"CB-13", t:"برومبتات جاهزة لأوامر أوتوكاد", s:"أدوات",        k:"ليسب",    f:"pdf",  d:"برومبتات بتنسخها للذكاء الاصطناعي ليكتبلك أوامر AutoLISP."},
-  {id:"CB-14", t:"قائمة فحص شاحنة الخرسانة",     s:"فحص بالموقع",  k:"شاحنة",   f:"pdf",  d:"شو بتفحص بالشاحنة قبل ما تبلّش تفرّغ."},
+  {id:"CB-14", t:"قائمة فحص شاحنة الخرسانة",     s:"فحص بالموقع",  k:"شاحنة",   f:"pdf",  d:"ورقة تعبّيها لكل شاحنة: ورقة التوصيل، الهبوط، والعينات."},
   {id:"CB-15", t:"حاسبة كميات",                 s:"أدوات",        k:"كميات",   f:"xlsx", d:"ملف Excel للكميات الأساسية قبل ما تقابل المقاول."},
   {id:"CB-16", t:"هزاز الصب",                   s:"فحص بالموقع",  k:"",        f:"pdf",  d:"8 خطوات لاستعمال الهزاز الداخلي، من اختيار الرأس لسماكة الطبقة."}
+];
+
+/* مواقع مفيدة: ريلات فيها رابط موقع بدل ملف */
+const LINKS = [
+  {id:"L-01", t:"أحمال الأرضيات",          s:"مواقع مفيدة", k:"احمال", f:"رابط", u:"https://www.engineeringtoolbox.com/floor-loads-uniformly-concentrated-d_2200.html", d:"جدول أحمال الأرضيات حسب الاستعمال، من Engineering ToolBox."},
+  {id:"L-02", t:"حاسبة قوى ارتكاز الجسور",  s:"مواقع مفيدة", k:"جسور",  f:"رابط", u:"https://www.engineeringtoolbox.com/beams-support-forces-d_1311.html", d:"احسب ردود الأفعال عند ركائز الجسر، من Engineering ToolBox."},
+  {id:"L-03", t:"زاوية السلنج وقدرته",       s:"مواقع مفيدة", k:"سلنج",  f:"رابط", u:"https://www.engineeringtoolbox.com/wire-rope-slings-d_1613.html", d:"قدرة سلنجات الأسلاك حسب الزاوية. الرفع الفعلي على خطة الرفع وشهادة السلنج."},
+  {id:"L-04", t:"افتح الرسمة بدون أوتوكاد", s:"مواقع مفيدة", k:"رسمة",  f:"رابط", u:"https://viewer.autodesk.com/", d:"افتح رسمة DWG بالمتصفح وقيس عليها، من Autodesk Viewer."}
 ];
 
 const grid = document.getElementById("grid"), q = document.getElementById("q"),
       chipsEl = document.getElementById("chips"), empty = document.getElementById("empty");
 const norm = x => x.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
-const SERIES = ["الكل", ...new Set(FILES.map(x => x.s))];
+const ALL = [...[...FILES].reverse(), ...LINKS];
+const SERIES = ["الكل", ...new Set(ALL.map(x => x.s))];
 let current = "الكل";
 
 SERIES.forEach(s => {
@@ -133,7 +142,7 @@ SERIES.forEach(s => {
 
 function render(){
   const term = norm(q.value);
-  const list = [...FILES].reverse().filter(x =>
+  const list = ALL.filter(x =>
     (current === "الكل" || x.s === current) &&
     (!term || norm(x.t + " " + x.k + " " + x.id + " " + x.d).includes(term)));
   grid.innerHTML = list.map(x => `
@@ -144,7 +153,8 @@ function render(){
       <div class="series">${x.s}</div>
       ${x.k ? `<div class="kw">كلمته بالتعليقات:<span>${x.k}</span></div>` : ""}
       <div class="acts">
-        <a class="dl" href="files/${x.id}.${x.f}" download>حمّل مجاناً</a>
+        ${x.u ? `<a class="dl" href="${x.u}" target="_blank" rel="noopener">افتح الموقع</a>`
+              : `<a class="dl" href="files/${x.id}.${x.f}" download>حمّل مجاناً</a>`}
         <button class="sh" data-id="${x.id.toLowerCase()}" aria-label="انسخ رابط الملف">شارك</button>
       </div>
     </article>`).join("");
@@ -164,7 +174,7 @@ q.addEventListener("input", render);
 /* رابط مباشر لملف: #cb-12 أو بالكلمة #دمك */
 function openHash(){
   const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
-  const hit = FILES.find(x => x.id.toLowerCase() === h.toLowerCase() || (x.k && norm(x.k) === norm(h)));
+  const hit = ALL.find(x => x.id.toLowerCase() === h.toLowerCase() || (x.k && norm(x.k) === norm(h)));
   if (!hit) return;
   current = "الكل"; q.value = ""; [...chipsEl.children].forEach((c,i) => c.setAttribute("aria-pressed", i === 0)); render();
   const el = document.getElementById(hit.id.toLowerCase());
