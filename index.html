@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة Civil Bites | ملفات هندسة مدنية مجانية</title>
+<meta name="description" content="ملفات مجانية لمهندس الموقع: فحوصات، أوراق الموقع، مصطلحات وأدوات. من حساب @civilbites.ar">
+<meta property="og:title" content="مكتبة Civil Bites">
+<meta property="og:description" content="الهندسة المدنية بلقمات صغيرة. ملفات مجانية لمهندس الموقع.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;900&family=Noto+Sans:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFD60A;--k:#111;--g:#666;--line:#EFEFEF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans Arabic","Noto Sans",sans-serif;color:var(--k);
+  background:#fff;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:"Noto Sans",sans-serif}
+.bar{height:8px;background:var(--y)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.wm{direction:ltr;text-decoration:none;color:var(--k)}
+.wm b{display:block;font-family:"Noto Sans",sans-serif;font-weight:900;font-size:24px;letter-spacing:-.5px;line-height:1}
+.wm span{font-size:12px;color:var(--g);font-weight:700}
+.follow{background:var(--k);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:10px}
+.hero{padding:28px 0 18px}
+h1{font-size:clamp(32px,7vw,54px);font-weight:900;line-height:1.35;margin:0 0 10px}
+.hl{background:linear-gradient(transparent 60%,var(--y) 60%,var(--y) 92%,transparent 92%)}
+.lead{font-size:17px;color:#333;line-height:1.8;margin:0;max-width:640px}
+.tools{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);padding:14px 0;border-bottom:2px solid var(--k);margin-top:22px}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--k);border-radius:12px;background:#fff;outline:none}
+.search:focus{box-shadow:0 0 0 4px var(--y)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+.chip{flex:none;font:inherit;font-weight:700;font-size:14px;padding:7px 14px;border:2px solid var(--k);border-radius:999px;background:#fff;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding:22px 0 40px}
+.card{background:#fff;border:2px solid var(--k);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:150px;transition:transform .15s}
+.card.flash{box-shadow:0 0 0 6px var(--y);transform:translateY(-2px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.code{font-family:"Noto Sans",sans-serif;font-weight:900;font-size:14px;background:var(--y);border:2px solid var(--k);border-radius:8px;padding:2px 9px;direction:ltr}
+.fmt{font-family:"Noto Sans",sans-serif;font-weight:900;font-size:11px;color:var(--g);border:1.5px solid #ccc;border-radius:6px;padding:2px 6px}
+.card h2{margin:0;font-size:21px;font-weight:900;line-height:1.5}
+.desc{margin:0;font-size:15px;line-height:1.7;color:#333}
+.series{font-size:13px;color:var(--g);font-weight:700}
+.kw{font-size:13px;color:#444}
+.kw span{background:var(--k);color:#fff;font-weight:900;border-radius:6px;padding:1px 8px;margin-inline-start:4px}
+.acts{display:flex;gap:8px;margin-top:auto}
+.dl{flex:1;text-align:center;background:var(--k);color:#fff;text-decoration:none;font-weight:900;font-size:15px;padding:11px;border-radius:10px}
+.dl:hover{background:#000}
+.sh{font:inherit;font-weight:700;font-size:14px;background:#fff;border:2px solid var(--k);border-radius:10px;padding:0 12px;cursor:pointer}
+.empty{display:none;text-align:center;color:var(--g);padding:30px 0 50px;font-weight:700}
+.note{background:var(--k);color:#fff;border-radius:16px;padding:20px;display:flex;gap:16px;align-items:center;margin-bottom:26px}
+.note b{display:block;font-size:19px;font-weight:900}
+.note span{color:#ddd;font-size:14px;line-height:1.7}
+footer{border-top:2px solid var(--k);padding:16px 0 30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#555}
+footer a{color:var(--k);font-weight:900;text-decoration:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--k);color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;transition:transform .25s;z-index:10}
+.toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<div class="wrap">
+  <header>
+    <a class="wm" href="./"><b>civil bites</b><span>@civilbites.ar</span></a>
+    <a class="follow" href="https://instagram.com/civilbites.ar" target="_blank" rel="noopener">تابع الحساب</a>
+  </header>
+
+  <section class="hero">
+    <h1>مكتبة <span class="hl">Civil Bites</span></h1>
+    <p class="lead">ملفات مجانية لمهندس الموقع، كل ملف من ريل على الحساب. دوّر على الملف وحمّله مباشرة، بدون تسجيل.</p>
+  </section>
+
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="دوّر باسم الملف أو الكلمة (مثلاً: دمك)" aria-label="بحث">
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+  <p class="empty" id="empty">ما لقينا ملف بهالاسم. جرّب كلمة تانية.</p>
+
+  <div class="note">
+    <svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true" style="flex:none">
+      <defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108"><rect width="108" height="108" fill="#fff"/><ellipse cx="30.5" cy="55.5" rx="5" ry="7.5" fill="#000"/><rect x="30" y="52.3" width="17" height="6.4" fill="#000"/><ellipse cx="64" cy="55.7" rx="7" ry="7.5" fill="#000"/></mask></defs>
+      <rect width="108" height="108" rx="14" fill="#fff"/>
+      <g mask="url(#m)" fill="#111"><ellipse cx="30" cy="55.5" rx="14.5" ry="15.5"/><rect x="48.8" y="32" width="7.7" height="38.5"/><ellipse cx="65.5" cy="55.5" rx="15.5" ry="15.5"/></g>
+      <circle cx="89.2" cy="65.6" r="4.5" fill="#FFD60A"/>
+    </svg>
+    <div><b>الهندسة المدنية بلقمات صغيرة</b><span>إذا استفدت، شارك الملف مع زميلك المهندس، وتابع الحساب ليوصلك الجديد.</span></div>
+  </div>
+
+  <footer>
+    <span>ملفات تعليمية، والمواصفات المعتمدة للمشروع هي المرجع.</span>
+    <a class="ltr" href="https://instagram.com/civilbites.ar" target="_blank" rel="noopener">@civilbites.ar</a>
+  </footer>
+</div>
+<div class="toast" id="toast">انتسخ الرابط</div>
+
+<script>
+/* لإضافة ملف جديد: زيد سطر هون، وارفع الملف لمجلد files بنفس الاسم (مثلاً CB-16.pdf) */
+const FILES = [
+  {id:"CB-01", t:"قبل الصب",                    s:"فحص بالموقع",  k:"صب",      f:"pdf",  d:"قائمة تراجعها قبل ما تبلّش الصب."},
+  {id:"CB-02", t:"خطوات اختبار الهبوط",          s:"فحص بالموقع",  k:"هبوط",    f:"pdf",  d:"8 خطوات بالترتيب، من ترطيب المخروط لتسجيل النتيجة."},
+  {id:"CB-03", t:"طلب المعلومات RFI",            s:"ورقة بالموقع", k:"RFI",     f:"pdf",  d:"إيمتى بتكتب طلب معلومات، وشو لازم يكون فيه."},
+  {id:"CB-04", t:"مصطلحات الموقع",              s:"مصطلح بثانية", k:"مصطلحات", f:"pdf",  d:"المصطلحات يلي رح تسمعها بالموقع من أول يوم."},
+  {id:"CB-05", t:"قراءة المخططات",              s:"ورقة بالموقع", k:"مخطط",    f:"pdf",  d:"كيف تقرأ المخطط لما تستلمه أول مرة."},
+  {id:"CB-06", t:"أول يوم بالموقع",             s:"ورقة بالموقع", k:"موقع",    f:"pdf",  d:"5 أشياء لأول يوم: السلامة، المخططات، RFI، السجل اليومي، والأسئلة."},
+  {id:"CB-07", t:"الغطاء الخرساني",             s:"فحص بالموقع",  k:"غطا",     f:"pdf",  d:"شو هو الغطاء، وكيف تتأكد منه قبل الصب."},
+  {id:"CB-08", t:"المنسوب",                     s:"فحص بالموقع",  k:"منسوب",   f:"pdf",  d:"كيف تفهم المناسيب وتتأكد منها بالموقع."},
+  {id:"CB-09", t:"العينة",                      s:"فحص بالموقع",  k:"عينة",    f:"pdf",  d:"إيمتى وكم مرة بتاخد عينات الخرسانة."},
+  {id:"CB-10", t:"أنواع التسليح",               s:"مصطلح بثانية", k:"حديد",    f:"pdf",  d:"5 أنواع حديد على الموقع، مع ورقة استلام جاهزة للطباعة."},
+  {id:"CB-11", t:"مستندات الموقع",              s:"ورقة بالموقع", k:"مستندات", f:"pdf",  d:"المستندات الأساسية بالموقع، وشو دور كل وحدة."},
+  {id:"CB-12", t:"فحص دمك التربة",              s:"فحص بالموقع",  k:"دمك",     f:"pdf",  d:"خطوات فحص دمك التربة بالموقع."},
+  {id:"CB-13", t:"برومبتات جاهزة لأوامر أوتوكاد", s:"أدوات",        k:"ليسب",    f:"pdf",  d:"برومبتات بتنسخها للذكاء الاصطناعي ليكتبلك أوامر AutoLISP."},
+  {id:"CB-14", t:"قائمة فحص شاحنة الخرسانة",     s:"فحص بالموقع",  k:"شاحنة",   f:"pdf",  d:"شو بتفحص بالشاحنة قبل ما تبلّش تفرّغ."},
+  {id:"CB-15", t:"حاسبة كميات",                 s:"أدوات",        k:"كميات",   f:"xlsx", d:"ملف Excel للكميات الأساسية قبل ما تقابل المقاول."},
+  {id:"CB-16", t:"هزاز الصب",                   s:"فحص بالموقع",  k:"",        f:"pdf",  d:"8 خطوات لاستعمال الهزاز الداخلي، من اختيار الرأس لسماكة الطبقة."}
+];
+
+const grid = document.getElementById("grid"), q = document.getElementById("q"),
+      chipsEl = document.getElementById("chips"), empty = document.getElementById("empty");
+const norm = x => x.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
+const SERIES = ["الكل", ...new Set(FILES.map(x => x.s))];
+let current = "الكل";
+
+SERIES.forEach(s => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = s; b.setAttribute("aria-pressed", s === current);
+  b.onclick = () => { current = s; [...chipsEl.children].forEach(c => c.setAttribute("aria-pressed", c === b)); render(); };
+  chipsEl.appendChild(b);
+});
+
+function render(){
+  const term = norm(q.value);
+  const list = [...FILES].reverse().filter(x =>
+    (current === "الكل" || x.s === current) &&
+    (!term || norm(x.t + " " + x.k + " " + x.id + " " + x.d).includes(term)));
+  grid.innerHTML = list.map(x => `
+    <article class="card" id="${x.id.toLowerCase()}">
+      <div class="top"><span class="code">${x.id}</span><span class="fmt">${x.f.toUpperCase()}</span></div>
+      <h2>${x.t}</h2>
+      <p class="desc">${x.d}</p>
+      <div class="series">${x.s}</div>
+      ${x.k ? `<div class="kw">كلمته بالتعليقات:<span>${x.k}</span></div>` : ""}
+      <div class="acts">
+        <a class="dl" href="files/${x.id}.${x.f}" download>حمّل مجاناً</a>
+        <button class="sh" data-id="${x.id.toLowerCase()}" aria-label="انسخ رابط الملف">شارك</button>
+      </div>
+    </article>`).join("");
+  empty.style.display = list.length ? "none" : "block";
+}
+
+grid.addEventListener("click", e => {
+  const b = e.target.closest(".sh"); if (!b) return;
+  const url = location.origin + location.pathname + "#" + b.dataset.id;
+  const done = () => { const t = document.getElementById("toast"); t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); };
+  if (navigator.share) navigator.share({title:"مكتبة Civil Bites", url}).catch(()=>{});
+  else navigator.clipboard.writeText(url).then(done);
+});
+
+q.addEventListener("input", render);
+
+/* رابط مباشر لملف: #cb-12 أو بالكلمة #دمك */
+function openHash(){
+  const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+  const hit = FILES.find(x => x.id.toLowerCase() === h.toLowerCase() || (x.k && norm(x.k) === norm(h)));
+  if (!hit) return;
+  current = "الكل"; q.value = ""; [...chipsEl.children].forEach((c,i) => c.setAttribute("aria-pressed", i === 0)); render();
+  const el = document.getElementById(hit.id.toLowerCase());
+  el.scrollIntoView({block:"center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2500);
+}
+window.addEventListener("hashchange", openHash);
+render(); openHash();
+</script>
+</body>
+</html>
