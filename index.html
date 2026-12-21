@@ -83,6 +83,17 @@ h1{font-size:clamp(28px,8vw,50px);font-weight:900;line-height:1.35;margin:0 0 6p
 .dl{flex:1;display:flex;align-items:center;justify-content:center;background:var(--k);color:#fff;text-decoration:none;font-weight:900;font-size:16px;min-height:48px;border-radius:12px}
 .dl:active{transform:scale(.98)}
 .sh{font-weight:700;font-size:14px;color:var(--k);background:#fff;border:2px solid var(--k);border-radius:12px;min-height:48px;min-width:64px;padding:0 12px}
+.body{display:flex;gap:12px;align-items:flex-start}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.thumb{width:86px;flex:none;aspect-ratio:240/339;object-fit:cover;object-position:top;border:2px solid var(--k);border-radius:8px;background:#f4f4f4;display:block}
+.new{font-weight:900;font-size:12px;color:#fff;background:#E5484D;border-radius:999px;padding:2px 9px;margin-inline-start:6px}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:3px solid var(--k);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.15);transform:translateY(110%);transition:transform .3s}
+.sheet.on{transform:translateY(0)}
+.sheet b{display:block;font-size:19px;font-weight:900;margin-bottom:4px}
+.sheet p{margin:0 0 14px;font-size:15px;color:#333;line-height:1.7}
+.sheet .row{display:flex;gap:8px}
+.sheet .go{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--y);border:2px solid var(--k);font-weight:900;font-size:16px;text-decoration:none}
+.sheet .x{min-height:48px;padding:0 16px;border:2px solid var(--k);border-radius:12px;font-weight:700;font-size:14px;background:#fff}
 .empty{display:none;text-align:center;color:var(--g);padding:20px 0 40px;font-weight:700}
 .note{background:var(--k);color:#fff;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:22px}
 .note b{display:block;font-size:17px;font-weight:900}
@@ -135,11 +146,16 @@ footer a{color:var(--k);font-weight:900;text-decoration:none}
   </div>
 
   <footer>
-    <span>ملفات تعليمية، والمواصفات المعتمدة للمشروع هي المرجع. <small style="color:#aaa">v3</small></span>
+    <span>ملفات تعليمية، والمواصفات المعتمدة للمشروع هي المرجع.</span>
     <a class="ltr" href="https://instagram.com/civilbites.ar" target="_blank" rel="noopener">@civilbites.ar</a>
   </footer>
 </div>
 <div class="toast" id="toast" role="status">انتسخ الرابط</div>
+<div class="sheet" id="sheet" role="dialog" aria-labelledby="sheetT">
+  <b id="sheetT">وصلك الملف؟</b>
+  <p>تابع الحساب ليوصلك الملف الجاي أول ما ينزل، ومعه لقمات هندسية جديدة.</p>
+  <div class="row"><a class="go" href="https://instagram.com/civilbites.ar" target="_blank" rel="noopener">تابع <span class="ltr">@civilbites.ar</span></a><button class="x" type="button" id="sheetX">لاحقاً</button></div>
+</div>
 
 <script>
 /* لإضافة ملف جديد: زيد سطر هون، وارفع الملف لمجلد files بنفس الاسم (مثلاً CB-17.pdf) */
@@ -158,8 +174,8 @@ const FILES = [
   {id:"CB-12", kb:288, t:"فحص دمك التربة",              s:"فحص بالموقع",  k:"دمك",     f:"pdf",  d:"خطوات فحص دمك التربة بالموقع."},
   {id:"CB-13", kb:248, t:"برومبتات جاهزة لأوامر أوتوكاد", s:"أدوات",        k:"ليسب",    f:"pdf",  d:"برومبتات بتنسخها للذكاء الاصطناعي ليكتبلك أوامر AutoLISP."},
   {id:"CB-14", kb:128, t:"قائمة فحص شاحنة الخرسانة",     s:"فحص بالموقع",  k:"شاحنة",   f:"pdf",  d:"ورقة تعبّيها لكل شاحنة: ورقة التوصيل، الهبوط، والعينات."},
-  {id:"CB-15", kb:12, t:"حاسبة كميات",                 s:"أدوات",        k:"كميات",   f:"xlsx", d:"ملف Excel للكميات الأساسية قبل ما تقابل المقاول."},
-  {id:"CB-16", kb:168, t:"هزاز الصب",                   s:"فحص بالموقع",  k:"هزاز",        f:"pdf",  d:"8 خطوات لاستعمال الهزاز الداخلي، من اختيار الرأس لسماكة الطبقة."}
+  {id:"CB-15", nw:1, kb:12, t:"حاسبة كميات",                 s:"أدوات",        k:"كميات",   f:"xlsx", d:"ملف Excel للكميات الأساسية قبل ما تقابل المقاول."},
+  {id:"CB-16", nw:1, kb:168, t:"هزاز الصب",                   s:"فحص بالموقع",  k:"هزاز",        f:"pdf",  d:"8 خطوات لاستعمال الهزاز الداخلي، من اختيار الرأس لسماكة الطبقة."}
 ];
 const LINKS = [
   {id:"L-01", t:"أحمال الأرضيات",          s:"مواقع مفيدة", k:"احمال", f:"رابط", u:"https://www.engineeringtoolbox.com/floor-loads-uniformly-concentrated-d_2200.html", d:"جدول أحمال الأرضيات حسب الاستعمال، من Engineering ToolBox."},
@@ -184,10 +200,15 @@ if (IAB) $("iab").classList.add("on");
 const sizeTxt = x => x.u ? "رابط" : (x.f.toUpperCase() + (x.kb ? " · " + (x.kb >= 1000 ? (x.kb/1000).toFixed(1)+" MB" : x.kb+" KB") : ""));
 const cardHTML = (x, idAttr=true) => `
   <article class="card" ${idAttr ? `id="${x.id.toLowerCase()}"` : ""}>
-    <div class="top"><span class="code">${x.id}</span><span class="fmt">${sizeTxt(x)}</span></div>
-    <h2>${x.t}</h2>
-    <p class="desc">${x.d}</p>
-    <div class="meta"><span>${x.s}</span>${x.k ? `<span>كلمته بالتعليقات:</span><span class="kw">${x.k}</span>` : ""}</div>
+    <div class="top"><span><span class="code">${x.id}</span>${x.nw ? `<span class="new">جديد</span>` : ""}</span><span class="fmt">${sizeTxt(x)}</span></div>
+    <div class="body">
+      <div class="txt">
+        <h2>${x.t}</h2>
+        <p class="desc">${x.d}</p>
+        <div class="meta"><span>${x.s}</span>${x.k ? `<span>كلمته بالتعليقات:</span><span class="kw">${x.k}</span>` : ""}</div>
+      </div>
+      ${x.u ? "" : `<img class="thumb" src="thumbs/${x.id}.webp" alt="أول صفحة من ${x.t}" width="86" height="121" loading="lazy" decoding="async">`}
+    </div>
     <div class="acts">
       ${x.u ? `<a class="dl" href="${x.u}" target="_blank" rel="noopener">افتح الموقع</a>`
             : `<a class="dl" href="${IAB ? "view" : "files"}/${x.id}.${x.f}" ${IAB ? 'target="_blank" rel="noopener"' : `download="${x.id}.${x.f}"`}>حمّل مجاناً</a>`}
@@ -225,7 +246,14 @@ document.addEventListener("click", async e => {
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   } catch(_) { location.href = a.href; }
   a.textContent = label;
+  askFollow();
 });
+function askFollow(){
+  try { if (sessionStorage.getItem("cbAsked")) return; sessionStorage.setItem("cbAsked","1"); } catch(_){}
+  setTimeout(() => $("sheet").classList.add("on"), 1500);
+}
+$("sheetX").onclick = () => $("sheet").classList.remove("on");
+document.addEventListener("click", e => { if (IAB && e.target.closest("a.dl[href^='view/']")) askFollow(); });
 
 document.addEventListener("click", e => {
   const b = e.target.closest(".sh"); if (!b) return;
