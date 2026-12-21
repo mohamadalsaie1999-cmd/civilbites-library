@@ -11,10 +11,24 @@
 <meta property="og:title" content="مكتبة Civil Bites">
 <meta property="og:description" content="الهندسة المدنية بلقمات صغيرة. ملفات مجانية لمهندس الموقع.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='22' fill='%23111'/%3E%3Ctext x='46' y='72' font-family='Arial' font-weight='900' font-size='52' fill='%23fff' text-anchor='middle'%3Ecb%3C/text%3E%3Ccircle cx='88' cy='66' r='7' fill='%23FFD60A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;900&family=Noto+Sans:wght@700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/noto-sans-arabic-arabic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/noto-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://civilbites.pages.dev/">
+<meta property="og:image" content="https://civilbites.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://civilbites.pages.dev/og.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>
+@font-face{font-family:"Noto Sans Arabic";src:url(fonts/noto-sans-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:"Noto Sans Arabic";src:url(fonts/noto-sans-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:"Noto Sans Arabic";src:url(fonts/noto-sans-arabic-arabic-900-normal.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-sans-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{--y:#FFD60A;--k:#111;--g:#5f5f5f;--line:#EFEFEF;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -34,7 +48,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:14p
 .follow{background:var(--k);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
 .hero{padding:14px 0 6px}
 h1{font-size:clamp(28px,8vw,50px);font-weight:900;line-height:1.35;margin:0 0 6px}
-.hl{background:linear-gradient(transparent 60%,var(--y) 60%,var(--y) 92%,transparent 92%)}
+.hl{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 82%,transparent 82%)}
 .lead{font-size:15px;color:#333;line-height:1.75;margin:0;max-width:640px}
 .iab{display:none;margin:12px 0 0;background:#FFF8D6;border:2px solid var(--k);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7}
 .iab.on{display:block}
