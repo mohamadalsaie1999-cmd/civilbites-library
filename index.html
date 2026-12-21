@@ -102,7 +102,7 @@ footer a{color:var(--k);font-weight:900;text-decoration:none}
     <a class="follow" href="https://instagram.com/civilbites.ar" target="_blank" rel="noopener">تابع الحساب</a>
   </header>
 
-  <p class="iab" id="iab">إذا ضغطت «حمّل» وما فتح الملف: اضغط على النقاط فوق (⋯) واختار «فتح بالمتصفح»، وجرّب مرة تانية.</p>
+  <p class="iab" id="iab">الملف بيفتح هون لتقرأه. لتحفظه على جهازك: اضغط على النقاط فوق (⋯) واختار «فتح بالمتصفح»، وبعدين «حمّل».</p>
 
   <section class="feat" id="feat" aria-live="polite">
     <span class="tag">الملف يلي طلبته</span>
@@ -178,7 +178,8 @@ const SERIES = ["الكل", ...new Set(ALL.map(x => x.s))];
 let current = "الكل";
 
 /* Instagram / Facebook in-app browsers often block downloads: show a short hint there only */
-if (/Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(navigator.userAgent)) $("iab").classList.add("on");
+const IAB = /Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(navigator.userAgent);
+if (IAB) $("iab").classList.add("on");
 
 const sizeTxt = x => x.u ? "رابط" : (x.f.toUpperCase() + (x.kb ? " · " + (x.kb >= 1000 ? (x.kb/1000).toFixed(1)+" MB" : x.kb+" KB") : ""));
 const cardHTML = (x, idAttr=true) => `
@@ -189,7 +190,7 @@ const cardHTML = (x, idAttr=true) => `
     <div class="meta"><span>${x.s}</span>${x.k ? `<span>كلمته بالتعليقات:</span><span class="kw">${x.k}</span>` : ""}</div>
     <div class="acts">
       ${x.u ? `<a class="dl" href="${x.u}" target="_blank" rel="noopener">افتح الموقع</a>`
-            : `<a class="dl" href="files/${x.id}.${x.f}" target="_blank" rel="noopener" download="${x.id}.${x.f}">حمّل مجاناً</a>`}
+            : `<a class="dl" href="${IAB ? "view" : "files"}/${x.id}.${x.f}" ${IAB ? 'target="_blank" rel="noopener"' : `download="${x.id}.${x.f}"`}>حمّل مجاناً</a>`}
       <button class="sh" type="button" data-id="${x.id.toLowerCase()}" aria-label="شارك رابط ${x.t}">شارك</button>
     </div>
   </article>`;
