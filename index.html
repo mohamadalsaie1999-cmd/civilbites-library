@@ -48,7 +48,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:14p
 .follow{background:var(--k);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
 .hero{padding:14px 0 6px}
 h1{font-size:clamp(28px,8vw,50px);font-weight:900;line-height:1.35;margin:0 0 6px}
-.hl{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 82%,transparent 82%)}
+.hl{color:var(--k);background:var(--y);border-radius:8px;padding:0 .18em;direction:ltr;unicode-bidi:isolate;font-family:"Noto Sans",sans-serif;font-weight:900;letter-spacing:-.02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lead{font-size:15px;color:#333;line-height:1.75;margin:0;max-width:640px}
 .iab{display:none;margin:12px 0 0;background:#FFF8D6;border:2px solid var(--k);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7}
 .iab.on{display:block}
@@ -65,7 +65,9 @@ h1{font-size:clamp(28px,8vw,50px);font-weight:900;line-height:1.35;margin:0 0 6p
 .chips-wrap{position:relative}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .chips::-webkit-scrollbar{display:none}
-.chips-wrap::after{content:"";position:absolute;top:10px;bottom:4px;left:0;width:28px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));pointer-events:none}
+.chips-wrap::after{content:"";position:absolute;top:10px;bottom:4px;left:0;width:56px;background:linear-gradient(90deg,#fff 20%,rgba(255,255,255,0));pointer-events:none;transition:opacity .2s}
+.chips-wrap::before{content:"\2039";direction:ltr;unicode-bidi:isolate;position:absolute;top:10px;left:8px;height:40px;display:flex;align-items:center;font-size:28px;font-weight:900;line-height:1;z-index:1;pointer-events:none;transition:opacity .2s}
+.chips-wrap.end::after,.chips-wrap.end::before{opacity:0}
 .chip{flex:none;font-weight:700;font-size:14px;color:var(--k);padding:0 14px;min-height:40px;border:2px solid var(--k);border-radius:999px;background:#fff;scroll-snap-align:start}
 .chip[aria-pressed="true"]{background:var(--y)}
 .count{font-size:13px;color:var(--g);font-weight:700;margin:10px 0 0}
@@ -86,6 +88,10 @@ h1{font-size:clamp(28px,8vw,50px);font-weight:900;line-height:1.35;margin:0 0 6p
 .body{display:flex;gap:12px;align-items:flex-start}
 .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .thumb{width:86px;flex:none;aspect-ratio:240/339;object-fit:cover;object-position:top;border:2px solid var(--k);border-radius:8px;background:#f4f4f4;display:block}
+.sec{grid-column:1/-1;margin:14px 0 0;font-size:20px;font-weight:900;display:flex;align-items:center;gap:12px}
+.sec::after{content:"";flex:1;height:2px;background:var(--k)}
+.licon{width:86px;height:86px;flex:none;border:2px solid var(--k);border-radius:8px;background:var(--y);display:flex;align-items:center;justify-content:center}
+.licon svg{width:48px;height:48px;fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .new{font-weight:900;font-size:12px;color:#fff;background:#E5484D;border-radius:999px;padding:2px 9px;margin-inline-start:6px}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:3px solid var(--k);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.15);transform:translateY(110%);transition:transform .3s}
 .sheet.on{transform:translateY(0)}
@@ -95,7 +101,12 @@ h1{font-size:clamp(28px,8vw,50px);font-weight:900;line-height:1.35;margin:0 0 6p
 .sheet .go{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--y);border:2px solid var(--k);font-weight:900;font-size:16px;text-decoration:none}
 .sheet .x{min-height:48px;padding:0 16px;border:2px solid var(--k);border-radius:12px;font-weight:700;font-size:14px;background:#fff}
 .empty{display:none;text-align:center;color:var(--g);padding:20px 0 40px;font-weight:700}
-.note{background:var(--k);color:#fff;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.note{background:var(--k);color:#fff;border-radius:16px;padding:16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:22px}
+.nt{flex:1;min-width:200px}
+.nact{display:flex;gap:8px;width:100%}
+.ny,.nb{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:900;font-size:16px;text-decoration:none;border:2px solid #fff}
+.ny{background:var(--y);color:var(--k);border-color:var(--y)}
+.nb{background:transparent;color:#fff}
 .note b{display:block;font-size:17px;font-weight:900}
 .note span{color:#ddd;font-size:14px;line-height:1.7}
 footer{border-top:2px solid var(--k);padding:14px 0 calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#555}
@@ -142,7 +153,8 @@ footer a{color:var(--k);font-weight:900;text-decoration:none}
       <g mask="url(#m)" fill="#111"><ellipse cx="30" cy="55.5" rx="14.5" ry="15.5"/><rect x="48.8" y="32" width="7.7" height="38.5"/><ellipse cx="65.5" cy="55.5" rx="15.5" ry="15.5"/></g>
       <circle cx="89.2" cy="65.6" r="4.5" fill="#FFD60A"/>
     </svg>
-    <div><b>الهندسة المدنية بلقمات صغيرة</b><span>إذا استفدت، شارك الملف مع زميلك المهندس، وتابع الحساب ليوصلك الجديد.</span></div>
+    <div class="nt"><b>الهندسة المدنية بلقمات صغيرة</b><span>إذا استفدت، شارك الملف مع زميلك المهندس، وتابع الحساب ليوصلك الجديد.</span></div>
+    <div class="nact"><a class="ny" href="https://instagram.com/civilbites.ar" target="_blank" rel="noopener">تابع الحساب</a><button class="nb" type="button" id="shareSite">شارك الموقع</button></div>
   </div>
 
   <footer>
@@ -181,11 +193,19 @@ const LINKS = [
   {id:"L-01", t:"أحمال الأرضيات",          s:"مواقع مفيدة", k:"احمال", f:"رابط", u:"https://www.engineeringtoolbox.com/floor-loads-uniformly-concentrated-d_2200.html", d:"جدول أحمال الأرضيات حسب الاستعمال، من Engineering ToolBox."},
   {id:"L-02", t:"حاسبة قوى ارتكاز الجسور",  s:"مواقع مفيدة", k:"جسور",  f:"رابط", u:"https://www.engineeringtoolbox.com/beams-support-forces-d_1311.html", d:"احسب ردود الأفعال عند ركائز الجسر، من Engineering ToolBox."},
   {id:"L-03", t:"زاوية السلنج وقدرته",       s:"مواقع مفيدة", k:"سلنج",  f:"رابط", u:"https://www.engineeringtoolbox.com/wire-rope-slings-d_1613.html", d:"قدرة سلنجات الأسلاك حسب الزاوية. الرفع الفعلي على خطة الرفع وشهادة السلنج."},
-  {id:"L-05", t:"تلات أدوات للمكتب",       s:"مواقع مفيدة", k:"ادوات", f:"رابط", u:"https://drafni.com/", d:"ترتيب لوحات أوتوكاد على الـ Layouts، أوزان الحديد وخطة القص، ولوحة تسليح الجسر وحصر الحديد. من Drafni."},
-  {id:"L-04", t:"افتح الرسمة بدون أوتوكاد", s:"مواقع مفيدة", k:"رسمة",  f:"رابط", u:"https://viewer.autodesk.com/", d:"افتح رسمة DWG بالمتصفح وقيس عليها، من Autodesk Viewer."}
+  {id:"L-04", t:"افتح الرسمة بدون أوتوكاد", s:"مواقع مفيدة", k:"رسمة",  f:"رابط", u:"https://viewer.autodesk.com/", d:"افتح رسمة DWG بالمتصفح وقيس عليها، من Autodesk Viewer."},
+  {id:"L-05", t:"تلات أدوات للمكتب",       s:"مواقع مفيدة", k:"ادوات", f:"رابط", u:"https://drafni.com/", d:"ترتيب لوحات أوتوكاد على الـ Layouts، أوزان الحديد وخطة القص، ولوحة تسليح الجسر وحصر الحديد. من Drafni."}
 ];
 
 
+const ICONS = {
+  "L-01":'<svg viewBox="0 0 48 48"><path d="M6 38h36M10 38v-8h28v8"/><path d="M14 8v14m0 0-4-4m4 4 4-4M24 8v14m0 0-4-4m4 4 4-4M34 8v14m0 0-4-4m4 4 4-4"/></svg>',
+  "L-02":'<svg viewBox="0 0 48 48"><path d="M24 4v9m0 0-3-3m3 3 3-3"/><path d="M6 18h36M12 18 7 36h10zM36 18l-5 18h10z"/></svg>',
+  "L-03":'<svg viewBox="0 0 48 48"><path d="M24 5v9"/><circle cx="24" cy="18" r="4"/><path d="M24 22 12 36M24 22l12 14"/><rect x="8" y="36" width="32" height="7" rx="1"/></svg>',
+  "L-04":'<svg viewBox="0 0 48 48"><path d="M4 24s8-12 20-12 20 12 20 12-8 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="5"/></svg>',
+  "L-05":'<svg viewBox="0 0 48 48"><rect x="6" y="16" width="36" height="16" rx="2"/><path d="M14 16v6M22 16v8M30 16v6M38 16v8"/></svg>',
+  def:'<svg viewBox="0 0 48 48"><path d="M18 30 30 18M20 12h16v16"/><rect x="8" y="16" width="24" height="24" rx="3"/></svg>'
+};
 const ALL = [...[...FILES].reverse(), ...LINKS];
 const $ = id => document.getElementById(id);
 const grid = $("grid"), q = $("q"), chipsEl = $("chips"), empty = $("empty"), count = $("count");
@@ -207,7 +227,7 @@ const cardHTML = (x, idAttr=true) => `
         <p class="desc">${x.d}</p>
         <div class="meta"><span>${x.s}</span>${x.k ? `<span>كلمته بالتعليقات:</span><span class="kw">${x.k}</span>` : ""}</div>
       </div>
-      ${x.u ? "" : `<img class="thumb" src="thumbs/${x.id}.webp" alt="أول صفحة من ${x.t}" width="86" height="121" loading="lazy" decoding="async">`}
+      ${x.u ? `<div class="licon" aria-hidden="true">${ICONS[x.id] || ICONS.def}</div>` : `<img class="thumb" src="thumb-${x.id}.webp" alt="أول صفحة من ${x.t}" width="86" height="121" loading="lazy" decoding="async" onerror="this.remove()">`}
     </div>
     <div class="acts">
       ${x.u ? `<a class="dl" href="${x.u}" target="_blank" rel="noopener">افتح الموقع</a>`
@@ -223,13 +243,23 @@ SERIES.forEach(s => {
   chipsEl.appendChild(b);
 });
 
+const nF = n => n === 1 ? "ملف واحد" : n === 2 ? "ملفان" : n <= 10 ? n + " ملفات" : n + " ملفًا";
+const nL = n => n === 1 ? "موقع واحد" : n === 2 ? "موقعان" : n <= 10 ? n + " مواقع" : n + " موقعًا";
+let featured = null;
+const chipsWrap = chipsEl.parentElement;
+function chipsHint(){ chipsWrap.classList.toggle("end", chipsEl.scrollWidth <= chipsEl.clientWidth + 4 || Math.abs(chipsEl.scrollLeft) + chipsEl.clientWidth >= chipsEl.scrollWidth - 6); }
+chipsEl.addEventListener("scroll", chipsHint, {passive:true}); window.addEventListener("resize", chipsHint); window.addEventListener("load", chipsHint); chipsHint();
 function render(){
   const term = norm(q.value);
   const list = ALL.filter(x => (current === "الكل" || x.s === current) &&
-    (!term || norm(x.t + " " + x.k + " " + x.id + " " + x.d).includes(term)));
-  grid.innerHTML = list.map(x => cardHTML(x)).join("");
+    (!term || norm(x.t + " " + x.k + " " + x.id + " " + x.d).includes(term)) &&
+    !(featured && !term && x.id === featured));
+  const files = list.filter(x => !x.u), links = list.filter(x => x.u);
+  grid.innerHTML = files.map(x => cardHTML(x)).join("") +
+    (files.length && links.length ? '<h2 class="sec">مواقع مفيدة</h2>' : "") +
+    links.map(x => cardHTML(x)).join("");
   empty.style.display = list.length ? "none" : "block";
-  count.textContent = list.length + (list.length === 1 ? " ملف" : " ملفات ومواقع");
+  count.textContent = [files.length && nF(files.length), links.length && nL(links.length)].filter(Boolean).join(" و");
 }
 
 /* Download: fetch the file and save it as a file, so iPhone shows its download prompt instead of opening a viewer */
@@ -263,6 +293,12 @@ document.addEventListener("click", e => {
   else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done).catch(()=>prompt("انسخ الرابط:", url));
   else prompt("انسخ الرابط:", url);
 });
+$("shareSite").onclick = () => {
+  const url = location.origin + "/", done = () => { const t = $("toast"); t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); };
+  if (navigator.share) navigator.share({title:"مكتبة Civil Bites", text:"ملفات مجانية لمهندس الموقع", url}).catch(()=>{});
+  else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done).catch(()=>prompt("انسخ الرابط:", url));
+  else prompt("انسخ الرابط:", url);
+};
 q.addEventListener("input", render);
 q.addEventListener("keydown", e => { if (e.key === "Enter") q.blur(); });
 
@@ -270,6 +306,7 @@ q.addEventListener("keydown", e => { if (e.key === "Enter") q.blur(); });
 function openHash(){
   const h = decodeURIComponent(location.hash.slice(1));
   const hit = h && h !== "lib" ? ALL.find(x => x.id.toLowerCase() === h.toLowerCase() || (x.k && norm(x.k) === norm(h))) : null;
+  featured = hit ? hit.id : null; render();
   if (!hit) { $("feat").classList.remove("on"); return; }
   $("featCard").innerHTML = cardHTML(hit, false);
   $("feat").classList.add("on");
