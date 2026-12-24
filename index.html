@@ -35,7 +35,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:150p
 body{margin:0;font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;color:var(--k);background:#fff;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;
   -webkit-tap-highlight-color:transparent;overflow-x:hidden}
-body.bag-on{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body.bag-on{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 a,button{color:inherit;font:inherit;-webkit-appearance:none;appearance:none;touch-action:manipulation}
 button{background:none;border:0;padding:0;cursor:pointer}
@@ -118,7 +118,7 @@ h1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;backg
 .cat{font-size:12px;font-weight:700;color:var(--g)}
 .ext{font-size:12px;font-weight:900;border:2px solid var(--k);border-radius:6px;padding:1px 8px}
 .fmt{font-family:var(--mono);font-weight:700;font-size:11px;color:var(--g);border:1.5px solid #ccc;border-radius:6px;padding:2px 6px;direction:ltr;unicode-bidi:isolate}
-.new{font-weight:900;font-size:12px;color:#fff;background:#E5484D;border-radius:999px;padding:2px 9px}
+.new{font-weight:900;font-size:12px;color:var(--y);background:var(--k);border-radius:999px;padding:2px 9px}
 .body{display:flex;gap:12px;align-items:flex-start}
 .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .card h2{margin:0;font-size:19px;font-weight:900;line-height:1.45}
@@ -147,10 +147,9 @@ mark{background:var(--y);color:inherit;padding:0;border-radius:0}
 .rel .code{flex:none}
 .acts{display:flex;gap:8px;margin-top:4px}
 .dl{position:relative;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--y);color:var(--k);border:2px solid var(--k);text-decoration:none;font-weight:900;font-size:16px;min-height:48px;border-radius:12px;isolation:isolate}
-.dl .fill{position:absolute;inset:0;background:var(--k);transform:scaleX(0);transform-origin:right;z-index:-1}
-.dl .lb{display:flex;align-items:center;gap:8px;transition:color .2s}
+.dl .fill{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--k);transform:scaleX(0);transform-origin:right;z-index:-1}
+.dl .lb{display:flex;align-items:center;gap:8px}
 .dl.busy .fill{animation:fillin .7s ease-out forwards}
-.dl.busy .lb{color:#fff;transition-delay:.18s}
 @keyframes fillin{to{transform:scaleX(1)}}
 .dl.done{background:var(--k);color:#fff}
 .dl.done .fill{transform:scaleX(1)}
@@ -220,20 +219,25 @@ footer a{color:var(--k);font-weight:900;text-decoration:none}
 .up.on{opacity:1;transform:none;pointer-events:auto}
 .up svg{width:22px;height:22px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
 /* bag bar + drawer */
-.bagbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:var(--k);color:#fff;border-top:3px solid var(--y);padding:10px 16px calc(10px + env(safe-area-inset-bottom));min-height:60px;transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.bagbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:8px;width:100%;text-align:start;background:var(--k);color:#fff;border-top:3px solid var(--y);padding:8px 12px calc(8px + env(safe-area-inset-bottom));min-height:64px;transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .bagbar.on{transform:none}
 .bagbar.hint{transform:none}
 .bagbar.over{transform:translateY(-8px) scale(1.02);background:#2a2a2a}
 .bagbar.ack{animation:ack .35s ease-out}
 @keyframes ack{40%{transform:translateY(-6px) scale(1.03)}}
-.bagbar svg{width:26px;height:26px;fill:none;stroke:var(--y);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.bagbar b{font-weight:900;font-size:16px}
-.bagbar .tags{display:flex;gap:6px;flex:1;overflow:hidden;min-width:0}
-.bagbar .tags span{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--k);background:var(--y);border-radius:6px;padding:1px 7px;direction:ltr;flex:none}
+.bopen{flex:none;display:flex;align-items:center;gap:6px;min-height:48px;min-width:44px;padding:0 4px;color:#fff;font-weight:900;font-size:15px}
+.bopen svg{width:26px;height:26px;fill:none;stroke:var(--y);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bchips{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bchips::-webkit-scrollbar{display:none}
+.bc{flex:none;display:flex;align-items:center;gap:6px;background:#fff;color:var(--k);border-radius:10px;height:44px;padding-inline-start:8px}
+.bc .bt{max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:700}
+.bc .bx{width:40px;height:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.bc .bx svg{width:16px;height:16px;stroke:var(--k);stroke-width:3;fill:none;stroke-linecap:round}
+.bagbar .dl{flex:none;width:auto;min-width:112px;padding:0 14px;border-color:var(--y);font-size:15px}
 .bagbar .drop{display:none;flex:1;font-weight:700;font-size:14px;color:var(--y)}
 .bagbar.hint .drop{display:block}
-.bagbar.hint .tags{display:none}
-.bagbar .op{font-size:13px;font-weight:900;color:var(--y)}
+.bagbar.hint .bchips,.bagbar.hint .dl,.bagbar.hint .bopen{display:none}
+@media (max-width:440px){.bopen b{display:none}}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .22s;z-index:80}
 .ov.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;left:0;right:0;bottom:0;z-index:90;max-width:640px;margin:0 auto;max-height:78vh;display:flex;flex-direction:column;background:#fff;border:3px solid var(--k);border-bottom:0;border-radius:18px 18px 0 0;transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
@@ -268,6 +272,8 @@ footer a{color:var(--k);font-weight:900;text-decoration:none}
 .tiles .cw.open .dl{flex:1 1 100%}
 .dact .dl{flex:1.4 1 0}
 .dact .ab{flex:1 1 0}
+.dact{flex-wrap:wrap}
+.dact .fol{flex:1 1 100%;text-decoration:none;min-height:44px}
 body.dr-open .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top));transform:translateY(-24px)}
 body.dr-open .toast.on{transform:none}
 </style>
@@ -343,18 +349,20 @@ body.dr-open .toast.on{transform:none}
 <button class="up" id="up" type="button" aria-label="رجوع للأعلى" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastB" hidden>تراجع</button></div>
 
-<button class="bagbar" id="bagbar" type="button" aria-haspopup="dialog" aria-label="افتح حقيبتي">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-  <b>حقيبتي</b>
-  <span class="tags" id="bagTags"></span>
+<div class="bagbar" id="bagbar" role="region" aria-label="حقيبتي" aria-hidden="true" inert>
+  <button class="bopen" id="bagOpen" type="button" aria-haspopup="dialog" aria-label="افتح حقيبتي">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <b>حقيبتي</b>
+  </button>
+  <div class="bchips" id="bagChips" role="list"></div>
   <span class="drop">أفلت الملف هنا ليتحفظ</span>
-  <span class="op">افتح ↑</span>
-</button>
+  <button class="dl" id="dBar" type="button"><span class="fill"></span><span class="lb">حمّل الكل</span></button>
+</div>
 <div class="ov" id="ov"></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dT" aria-hidden="true">
   <div class="dh" id="dh"><i></i><h2 id="dT" tabindex="-1">حقيبتي<button class="x" type="button" id="dX" aria-label="إغلاق الحقيبة"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></h2></div>
   <ul class="bl" id="bl"></ul>
-  <div class="dact"><button class="dl" type="button" id="dAll"><span class="fill"></span><span class="lb">حمّل الكل</span></button><button class="ab" type="button" id="dShare">شارك الحقيبة</button></div>
+  <div class="dact"><button class="dl" type="button" id="dAll"><span class="fill"></span><span class="lb">حمّل الكل</span></button><button class="ab" type="button" id="dShare">شارك الحقيبة</button><a class="ab fol" href="https://www.instagram.com/civilbites.ar" target="_blank" rel="noopener">تابع الحساب</a></div>
 </div>
 
 <script>
@@ -431,9 +439,16 @@ const SYN = [
   ["شاحنة","تذكرة","ticket","delivery","خلاطة"],
   ["اوتوكاد","autocad","lisp","ليسب"]
 ].map(g => [...new Set(g.map(norm))]);
+/* light stemming so "الحديد" finds "حديد", "اسطوانه" finds "اسطوانات", "مخططات" finds "مخطط" */
+function stems(t){
+  const o = new Set([t]); let a = t;
+  if (a.length > 4 && a.startsWith("ال")){ a = a.slice(2); o.add(a); }
+  ["ات","ون","ين","ه"].forEach(suf => { if (a.length - suf.length >= 3 && a.endsWith(suf)) o.add(a.slice(0, -suf.length)); });
+  return [...o];
+}
 function altsFor(t){
-  const set = new Set([t]);
-  SYN.forEach(g => { if (g.includes(t) || (t.length >= 3 && g.some(m => m.length >= 3 && m.startsWith(t)))) g.forEach(m => set.add(m)); });
+  const ss = stems(t), set = new Set(ss);
+  SYN.forEach(g => { if (ss.some(s => g.includes(s) || (s.length >= 3 && g.some(m => m.length >= 3 && m.startsWith(s))))) g.forEach(m => set.add(m)); });
   return [...set];
 }
 
@@ -445,7 +460,7 @@ const isLink = x => !!x.u;
 const catOf = x => isLink(x) ? "مواقع مفيدة" : (x.cat || "");
 FILES_.forEach((x,i) => { x._i = i; x._rank = (x.a || "0000-00-00") + ("000" + i).slice(-3); });
 const newestId = FILES_.reduce((m,x) => !m || x._rank > m._rank ? x : m, null).id;
-ALL.forEach(x => { x._hay = norm([x.t, x.k, x.id, catOf(x), (x.y||[]).join(" ")].join(" ")); });
+ALL.forEach(x => { x._hay = norm([x.t, x.k, x.id, catOf(x), (x.s || "").replace(/بالموقع/g, ""), (x.y||[]).join(" ")].join(" ")); });
 const CATS = ["الكل","خرسانة","حديد","فحوصات","قوالب","مواقع مفيدة"];
 const SUGGEST = ["هبوط","دمك","صب","حديد","شدة","تقرير"];
 
@@ -641,11 +656,12 @@ function syncBag(){
   const roots = [...cards.values(), $("featCard")];
   roots.forEach(r => r.querySelectorAll(".sv").forEach(b => { const on = bag.includes(FL[b.dataset.id].id); b.setAttribute("aria-pressed", on); b.querySelector(".abl").textContent = on ? "محفوظ" : "احفظ"; }));
   const bar = $("bagbar"), has = bag.length > 0;
-  $("bagTags").innerHTML = bag.slice(-3).reverse().map(id => `<span>${id}</span>`).join("");
+  $("bagChips").innerHTML = bag.slice().reverse().map(id => `<span class="bc" role="listitem"><span class="bt">${esc(FM[id].t)}</span><button class="bx" type="button" data-rm="${id}" aria-label="احذف ${esc(FM[id].t)} من الحقيبة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></span>`).join("");
   if (!bar.classList.contains("hint")) bar.classList.toggle("on", has);
   document.body.classList.toggle("bag-on", has);
-  document.documentElement.style.setProperty("--bagoff", has ? "68px" : "0px");
-  bar.tabIndex = has ? 0 : -1; bar.setAttribute("aria-hidden", has ? "false" : "true");
+  document.documentElement.style.setProperty("--bagoff", has ? "72px" : "0px");
+  document.documentElement.style.scrollPaddingBottom = has ? "84px" : "0px";
+  bar.toggleAttribute("inert", !has); bar.setAttribute("aria-hidden", has ? "false" : "true");
   if ($("drawer").classList.contains("on")) renderBag();
 }
 function addBag(idU, quiet){
@@ -669,10 +685,11 @@ function renderBag(){
   $("dAll").disabled = $("dShare").disabled = !bag.length;
 }
 $("bl").addEventListener("click", e => { const r = e.target.closest("[data-rm]"); if (r) removeBag(r.dataset.rm); });
+$("bagChips").addEventListener("click", e => { const r = e.target.closest("[data-rm]"); if (r) removeBag(r.dataset.rm); });
 let lastFocus = null;
 function openDrawer(){ lastFocus = document.activeElement; renderBag(); $("ov").classList.add("on"); const d = $("drawer"); d.classList.add("on"); document.body.classList.add("dr-open"); d.setAttribute("aria-hidden","false"); d.style.transform = ""; setTimeout(() => $("dT").focus(), 30); }
 function closeDrawer(){ const d = $("drawer"); if (!d.classList.contains("on")) return; d.classList.remove("on"); document.body.classList.remove("dr-open"); d.setAttribute("aria-hidden","true"); d.style.transform = ""; $("ov").classList.remove("on"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-$("bagbar").addEventListener("click", openDrawer); $("ov").addEventListener("click", closeDrawer); $("dX").addEventListener("click", closeDrawer);
+$("bagOpen").addEventListener("click", openDrawer); $("ov").addEventListener("click", closeDrawer); $("dX").addEventListener("click", closeDrawer);
 /* drag the drawer down to close */
 (() => { let s = null; const d = $("drawer"), h = $("dh");
   h.addEventListener("pointerdown", e => { if (e.target.closest(".x")) return; s = {y:e.clientY, pid:e.pointerId}; h.setPointerCapture(e.pointerId); d.classList.add("drag"); });
@@ -681,13 +698,49 @@ $("bagbar").addEventListener("click", openDrawer); $("ov").addEventListener("cli
   h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
 })();
 $("dShare").addEventListener("click", () => { if (!bag.length) return; shareUrl(location.origin + location.pathname + "#bag=" + bag.map(i => i.toLowerCase()).join(","), "ملفات من مكتبة Civil Bites", "تم نسخ رابط الحقيبة"); });
+/* download all: one .zip built in the browser (store-only, no library); falls back to one-by-one downloads */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  return b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }; })();
+function makeZip(files){
+  const enc = new TextEncoder(), parts = [], cen = [], d = new Date(); let off = 0;
+  const tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  files.forEach(f => {
+    const nm = enc.encode(f.name), crc = CRC(f.data), sz = f.data.length;
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(10, tm, true); lh.setUint16(12, dt, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, sz, true); lh.setUint32(22, sz, true); lh.setUint16(26, nm.length, true);
+    parts.push(lh.buffer, nm, f.data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(12, tm, true); ch.setUint16(14, dt, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, sz, true); ch.setUint32(24, sz, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+    cen.push(ch.buffer, nm); off += 30 + nm.length + sz;
+  });
+  const csz = cen.reduce((s, b) => s + b.byteLength, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, csz, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, end.buffer], {type:"application/zip"});
+}
+function saveBlob(blob, name){ const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000); }
 let dlAllBusy = false;
-$("dAll").addEventListener("click", async () => {
-  if (dlAllBusy || !bag.length) return; dlAllBusy = true; const b = $("dAll"), lb = b.querySelector(".lb"); b.classList.add("busy"); toast("عم ينزّل ملفاتك واحد ورا الثاني");
-  for (const id of [...bag]){ const x = FM[id], a = document.createElement("a"); a.href = (IAB ? "view" : "files") + "/" + x.id + "." + x.f; if (IAB) a.target = "_blank"; else a.download = x.id + "." + x.f; document.body.appendChild(a); a.click(); a.remove(); await sleep(700); }
-  b.classList.remove("busy"); b.classList.add("done"); lb.innerHTML = I.check + "تم التحميل"; vib(); dlAllBusy = false;
-  setTimeout(() => { b.classList.remove("done"); lb.textContent = "حمّل الكل"; }, 5000);
-});
+async function downloadAll(){
+  if (dlAllBusy || !bag.length) return; dlAllBusy = true;
+  const ids = [...bag], btns = [$("dAll"), $("dBar")];
+  btns.forEach(b => { b.classList.remove("done"); b.classList.add("busy"); });
+  let ok = false;
+  if (!IAB && ids.length > 1){
+    try {
+      const fs = await Promise.all(ids.map(async id => { const x = FM[id], r = await fetch("files/" + x.id + "." + x.f, {cache:"no-store"}); if (!r.ok) throw 0; return {name: x.id + "." + x.f, data: new Uint8Array(await r.arrayBuffer())}; }));
+      saveBlob(makeZip(fs), "Civil-Bites-files.zip"); ok = true; toast("تم تجميع الملفات بملف مضغوط واحد");
+    } catch(_) {}
+  }
+  if (!ok){
+    if (ids.length > 1) toast("عم ينزّل ملفاتك واحد ورا الثاني");
+    for (const id of ids){ const x = FM[id], a = document.createElement("a"); a.href = (IAB ? "view" : "files") + "/" + x.id + "." + x.f; if (IAB) a.target = "_blank"; else a.download = x.id + "." + x.f; document.body.appendChild(a); a.click(); a.remove(); await sleep(700); }
+  }
+  btns.forEach(b => { b.classList.remove("busy"); b.classList.add("done"); b.querySelector(".lb").innerHTML = I.check + "تم التحميل"; });
+  vib(); dlAllBusy = false;
+  setTimeout(() => btns.forEach(b => { b.classList.remove("done"); b.querySelector(".lb").textContent = "حمّل الكل"; }), 5000);
+}
+$("dAll").addEventListener("click", downloadAll); $("dBar").addEventListener("click", downloadAll);
 function importBag(str){
   const ids = str.split(",").map(s => FL[s.trim().toLowerCase()]).filter(x => x && !isLink(x)).map(x => x.id);
   const add = ids.filter(id => !bag.includes(id)); if (!add.length) return;
@@ -793,6 +846,7 @@ function findHit(h){
   const n = norm(h); if (!n) return null;
   let hit = ALL.find(x => x.id.toLowerCase() === h.toLowerCase() || (x.k && norm(x.k) === n)); if (hit) return hit;
   const g = SYN.find(g => g.includes(n)); if (g) hit = ALL.find(x => x.k && g.includes(norm(x.k)));
+  if (!hit){ const al = altsFor(n); hit = ALL.find(x => x.k && al.includes(norm(x.k))); }
   return hit || null;
 }
 function openHash(){
