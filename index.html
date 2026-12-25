@@ -881,8 +881,42 @@ addEventListener("resize", () => { movePill(false); chipsHint(); setToolsH(); })
 addEventListener("load", () => { movePill(false); chipsHint(); setToolsH(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { movePill(false); setToolsH(); });
 $("moreLink").addEventListener("click", () => { if (featured){ featured = null; } });
+/* ---------- anonymous usage counter: events only, no personal data ---------- */
+const track = (() => {
+  const rid = n => Math.random().toString(36).slice(2, 2 + n);
+  let vid = ""; try { vid = localStorage.getItem("cbV") || ""; if (!vid){ vid = rid(10); localStorage.setItem("cbV", vid); } } catch(_){}
+  const sid = rid(8);
+  let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch(_){}
+  return (ev, id, v) => { try {
+    const body = JSON.stringify({ev, id: id || "", v: v == null ? "" : String(v), vid, sid, ref, iab: IAB ? 1 : 0});
+    if (navigator.sendBeacon && navigator.sendBeacon("/api/e", new Blob([body], {type:"text/plain"}))) return;
+    fetch("/api/e", {method:"POST", body, keepalive:true}).catch(()=>{});
+  } catch(_){} };
+})();
+const hashNow = () => { let h; try { h = decodeURIComponent(location.hash.slice(1)); } catch(_){ h = location.hash.slice(1); } return h.slice(0, 60); };
+const cwId = el => { const c = el.closest(".cw"); return c ? c.dataset.id.toUpperCase() : ""; };
+const firstHash = hashNow();
+document.addEventListener("click", e => {
+  const t = e.target;
+  const a = t.closest("a.dl");
+  if (a){ if (a.hasAttribute("data-lb")) track("dl", cwId(a), a.closest("#feat") ? "feat" : "list"); else track("link", cwId(a)); return; }
+  if (t.closest("#dAll, #dBar")){ if (bag.length) track("dlall", "", bag.join(",")); return; }
+  const s = t.closest(".sv"); if (s){ const id = cwId(s); track(bag.includes(id) ? "unsave" : "save", id); return; }
+  const sh = t.closest(".sh"); if (sh){ track("share", cwId(sh)); return; }
+  if (t.closest("#shareSite")){ track("share_site"); return; }
+  if (t.closest("#dShare")){ track("share_bag", "", bag.join(",")); return; }
+  const f = t.closest('a[href*="instagram.com/civilbites.ar"]'); if (f){ track("follow", "", f.className || "link"); return; }
+  const g = t.closest(".tgl, [data-tgl]"); if (g && !g.closest(".cw.open")) track("open", cwId(g));
+}, true);
+let qT = null, qLast = "";
+const sendQ = () => { clearTimeout(qT); const v = q.value.trim().slice(0, 60); if (v.length < 2 || v === qLast) return; qLast = v; const r = compute(); track("search", v, r.files.length + r.links.length); };
+q.addEventListener("input", () => { clearTimeout(qT); qT = setTimeout(sendQ, 1500); });
+q.addEventListener("blur", sendQ);
+window.addEventListener("hashchange", () => { const h = hashNow(); if (h && h !== "lib" && !h.toLowerCase().startsWith("bag=")) track("hash", h, featured || "miss"); });
+
 q.value = ""; syncSeg(); syncChips(false); setToolsH(); chipsHint();
 syncBag(); openHash();
+track("visit", firstHash.toLowerCase().startsWith("bag=") ? "bag" : firstHash, firstHash && firstHash !== "lib" ? (featured || "miss") : "");
 </script>
 </body>
 </html>
