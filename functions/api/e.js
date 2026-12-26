@@ -1,5 +1,6 @@
 // عدّاد مكتبة Civil Bites: يسجّل أحداث مجهولة (بدون IP ولا بيانات شخصية) في D1
-const EV = new Set(["visit", "hash", "dl", "link", "dlall", "save", "unsave", "share", "share_site", "share_bag", "follow", "open", "search"]);
+// v2 (26/12/2026): أحداث wa وreq وvote، وGET /api/e?votes=1 يرجع عدد الأصوات (زائر واحد = صوت واحد لكل خيار)
+const EV = new Set(["visit", "hash", "dl", "link", "dlall", "save", "unsave", "share", "share_site", "share_bag", "follow", "open", "search", "wa", "req", "vote"]);
 const clip = (s, n) => String(s ?? "").slice(0, n);
 const ok = () => new Response(null, { status: 204 });
 
@@ -18,6 +19,21 @@ export async function onRequestPost({ request, env }) {
     ).run();
   } catch (e) {}
   return ok();
+}
+
+export async function onRequestGet({ request, env }) {
+  const url = new URL(request.url);
+  if (!url.searchParams.has("votes")) return new Response("Method Not Allowed", { status: 405 });
+  const out = {};
+  try {
+    const { results } = await env.DB.prepare(
+      "SELECT id, COUNT(DISTINCT vid) n FROM ev WHERE ev='vote' AND id LIKE 'v-%' GROUP BY id"
+    ).all();
+    (results || []).forEach(r => { out[r.id] = r.n; });
+  } catch (e) {}
+  return new Response(JSON.stringify(out), {
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=30" }
+  });
 }
 
 export function onRequest() {
