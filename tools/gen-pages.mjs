@@ -46,11 +46,10 @@ a,button{color:inherit;font:inherit;-webkit-appearance:none;appearance:none;touc
 h1{font-size:clamp(26px,7.4vw,40px);font-weight:900;line-height:1.35;margin:4px 0 8px}
 .lead{font-size:16px;line-height:1.75;color:#333;margin:0 0 14px}
 .box{background:#fff;border:2px solid var(--k);border-radius:16px;padding:14px;margin:0 0 14px}
-.top{display:flex;gap:14px;align-items:flex-start}
-.pv{flex:none;width:118px;border:2px solid var(--k);border-radius:10px;overflow:hidden;background:#f4f4f4;display:block;aspect-ratio:240/339}
-.pv img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .when h2{margin:0 0 4px;font-size:14px;font-weight:900}.when p{margin:0;font-size:15px;line-height:1.7}
-.acts{display:flex;gap:8px;margin-top:14px}
+.fm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 0;font-size:13px;font-weight:700;color:var(--g)}
+.fm .fmt{font-size:12px;color:var(--k);border-color:var(--k)}
+.acts{display:flex;gap:8px;margin-top:10px}
 .dl{position:relative;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--y);color:var(--k);border:2px solid var(--k);text-decoration:none;font-weight:900;font-size:17px;min-height:52px;border-radius:12px;isolation:isolate}
 .dl .fill{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--k);transform:scaleX(0);transform-origin:right;z-index:-1}
 .dl.busy .fill{animation:fillin .7s ease-out forwards}@keyframes fillin{to{transform:scaleX(1)}}
@@ -141,14 +140,12 @@ function page(x) {
 </div></div></header>
 <main class="wrap">
   <nav class="crumb" aria-label="مسار الصفحة"><a href="/">مكتبة الملفات</a> ‹ <span>${esc(x.t)}</span></nav>
-  <div class="tags"><span class="code">${x.id}</span><span class="cat">${esc(x.cat || "ملف موقع")}</span><span class="fmt">${fmtName(x)} · ${size(x)}</span></div>
+  <div class="tags"><span class="code">${x.id}</span><span class="cat">${esc(x.cat || "ملف موقع")}</span></div>
   <h1>${esc(x.t)}</h1>
   <p class="lead">${esc(x.d)}</p>
   <section class="box" aria-label="تحميل الملف">
-    <div class="top">
-      <span class="pv"><img src="/pv/${x.id}.webp" alt="أول صفحة من ملف ${esc(x.t)}" width="118" height="167" decoding="async"></span>
-      <div class="when"><h2>متى تستخدمه؟</h2><p>${esc(x.w || x.d)}</p></div>
-    </div>
+    <div class="when"><h2>متى تستخدمه؟</h2><p>${esc(x.w || x.d)}</p></div>
+    <p class="fm"><span class="fmt">${fmtName(x)} · ${size(x)}</span><span>مجاني، بدون تسجيل</span></p>
     <div class="acts">
       <a class="dl" id="dl" href="${fileHref}" download="${x.id}.${x.f}" data-view="${viewHref}"><span class="fill"></span><span class="lb">حمّل مجاناً</span></a>
       <a class="wa" id="wa" href="${waHref(x)}" target="_blank" rel="noopener" aria-label="ابعت الملف لزميل عالواتساب">${WA}<span>واتساب</span></a>
@@ -200,6 +197,10 @@ function page(x) {
 `;
 }
 
+for (const x of FILES) {
+  const real = Math.round(fs.statSync(path.join(ROOT, "files", `${x.id}.${x.f}`)).size / 1024);
+  if (real !== x.kb) console.warn(`size mismatch ${x.id}: kb:${x.kb} but the file is ${real} KB`);
+}
 fs.mkdirSync(path.join(ROOT, "f"), { recursive: true });
 for (const x of FILES) {
   if (!x.sl) throw new Error("missing sl for " + x.id);
