@@ -345,6 +345,39 @@ body.dr-open .toast.on{transform:none}
 .vote.done .vo[aria-pressed="true"] .vb{background:rgba(0,0,0,.12)}
 .vnote{margin:8px 0 0;font-size:13px;color:var(--g);font-weight:700;min-height:1em}
 .nb{text-align:center;line-height:1.3;padding:0 8px}
+/* ===== v6 (26/12): shorter hero, quieter follow, 44px targets, result count, request form states ===== */
+html{scroll-padding-top:calc(var(--toolsh,112px) + 8px)}
+.hdr .row{padding:10px 0 4px}
+.follow{background:transparent;color:var(--y);border:2px solid var(--y);font-size:13px;padding:0 12px;min-height:44px}
+.follow:active{background:var(--y);color:var(--k)}
+.hero{padding:2px 0 12px}
+h1{font-size:clamp(24px,6.6vw,34px);line-height:1.25;margin:0 0 6px;padding-bottom:10px}
+h1::after{height:10px;background:linear-gradient(var(--y),var(--y)) center/100% 3px no-repeat,linear-gradient(var(--y),var(--y)) left/3px 10px no-repeat,linear-gradient(var(--y),var(--y)) right/3px 10px no-repeat}
+.lead{font-size:14px;line-height:1.6}
+@media (min-width:700px){.lead{font-size:15px}.hero{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}.hero h1{margin:0}.hero .lead{padding-bottom:12px}}
+.tools .wrap{padding-top:6px}
+.chips{padding:6px 0 6px}
+.chips-wrap::before{top:6px}
+.bar2{padding-top:8px}
+.cnt{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--k);min-height:1.5em}
+.cnt b{font-weight:900}
+.grid{padding-top:10px}
+@media (max-width:719px){
+  .chip{min-height:44px}
+  .pill{height:44px}
+  .chips-wrap::before{height:44px}
+  .seg button{min-height:44px}
+}
+/* request form: inline error + in-place confirmation */
+.req .rl a{color:var(--k);font-weight:900;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--y);text-decoration-thickness:3px;direction:ltr;unicode-bidi:isolate;display:inline-block;min-height:24px}
+.req textarea[aria-invalid="true"]{border-width:3px;background:#FFF8D6}
+.ferr{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;font-weight:900;line-height:1.5;color:var(--k)}
+.ferr::before{content:"!";flex:none;width:22px;height:22px;border-radius:50%;background:var(--k);color:var(--y);display:flex;align-items:center;justify-content:center;font-family:"Noto Sans",sans-serif;font-size:14px;font-weight:900}
+.rok{margin:4px 0 0;padding:12px;outline:none}
+.rok b{display:block;font-size:16px;font-weight:900;margin-bottom:2px}
+.rok .ra{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rok .ra a,.rok .ra button{flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:46px;border:2px solid var(--k);border-radius:12px;font-weight:900;font-size:15px;text-decoration:none;background:#fff}
+.rok .ra a{background:var(--k);color:var(--y)}
 </style>
 </head>
 <body>
@@ -362,7 +395,7 @@ body.dr-open .toast.on{transform:none}
     <p class="iab" id="iab">الملف بيفتح هون لتقرأه. لتحفظه على جهازك: اضغط على النقاط فوق (⋯) واختار «فتح بالمتصفح»، وبعدين «حمّل».</p>
     <section class="hero" id="hero">
       <h1>مكتبة الملفات</h1>
-      <p class="lead">ملفات مجانية لمهندس الموقع، كل ملف من ريل على الحساب. دوّر وحمّل مباشرة، بدون تسجيل.</p>
+      <p class="lead">ملفات مجانية لمهندس الموقع. حمّل مباشرة، بدون تسجيل.</p>
     </section>
   </div>
 </div>
@@ -396,18 +429,20 @@ body.dr-open .toast.on{transform:none}
     <a class="more" href="#lib" id="moreLink">شوف باقي ملفات المكتبة ↓</a>
   </section>
 
+  <p class="cnt" id="cnt" aria-live="polite" aria-atomic="true"></p>
   <main class="grid list" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></main>
   <div class="empty" id="empty"><p>ما لقينا ملف بهالكلمة. جرّب كلمة تانية من هدول:</p><div class="kws" id="emptyKws"></div><div class="eact"><button class="clr2" type="button" id="emptyReq">اطلب هالملف</button><button class="clr3" type="button" id="emptyClr">امسح البحث</button></div></div>
 
   <section class="req" id="req" aria-labelledby="reqH">
     <h2 id="reqH">شو الملف يلي بدك ياه؟</h2>
-    <p class="rl">اكتب الموضوع، ومنشتغل على الأكتر طلباً.</p>
-    <form id="reqF" autocomplete="off">
+    <p class="rl">اكتب الموضوع، ومنشتغل على الأكتر طلباً. الملفات الجديدة مننشرها على الحساب، تابعنا <a class="rlf" href="https://www.instagram.com/civilbites.ar" target="_blank" rel="noopener">@civilbites.ar</a> لتعرف أول ما ينزل ملفك.</p>
+    <form id="reqF" autocomplete="off" novalidate>
       <label class="vh" for="reqT">موضوع الملف</label>
-      <textarea id="reqT" maxlength="200" rows="2" placeholder="مثلاً: قائمة استلام أعمال البلوك"></textarea>
+      <textarea id="reqT" maxlength="200" rows="2" placeholder="مثلاً: قائمة استلام أعمال البلوك" aria-describedby="reqErr"></textarea>
+      <p class="ferr" id="reqErr" hidden></p>
       <button class="dl" type="submit" id="reqB"><span class="fill"></span><span class="lb">ابعت الطلب</span></button>
     </form>
-    <p class="rok" id="reqOk" role="status" hidden>وصل طلبك، شكراً. تابع الحساب ليوصلك الملف لما ينزل.</p>
+    <div class="rok" id="reqOk" role="status" tabindex="-1" hidden><b>وصل طلبك، شكراً.</b>لما يجهز الملف منشره على الحساب، فتابعنا ليوصلك أول ما ينزل.<div class="ra"><a class="rokf" href="https://www.instagram.com/civilbites.ar" target="_blank" rel="noopener">تابع @civilbites.ar</a><button type="button" id="reqAgain">اطلب ملف تاني</button></div></div>
     <div class="vote" id="vote">
       <h3>أو صوّت على الملف الجاي</h3>
       <div class="vopts" id="voteOpts" role="group" aria-label="خيارات التصويت"></div>
@@ -453,22 +488,22 @@ body.dr-open .toast.on{transform:none}
 <script>
 /* لإضافة ملف جديد: زيد سطر بمصفوفة FILES (id وt وd وk وcat، وi وw وr لقسم «شو داخل الملف» إن توفرت، وa لتاريخ الإضافة)، وارفع الملف لمجلد files بنفس الاسم، وصورة thumb-CB-XX.webp. شارة «جديد» تظهر تلقائياً لأحدث ملف. */
 const FILES = [
-  {id:"CB-01", sl:"before-concrete-pour-checklist", kb:344, t:"قبل الصب", s:"فحص بالموقع", k:"صب", f:"pdf", d:"قائمة تراجعها قبل ما تبلّش الصب.", cat:"حديد", y:["حديد","تسليح","rebar","تفتيش","فحص قبل الصب"], i:["فحص المواد عند التسليم وأثناء التخزين","فحص التركيب قبل الصب: تسعة بنود","ورقة موقع للطباعة بمربعات التأشير"], w:"قبل ما تبلّش الصب، لما يخلص تركيب الحديد.", r:"CB-10"},
-  {id:"CB-02", sl:"slump-test-steps", kb:200, t:"خطوات اختبار الهبوط", s:"فحص بالموقع", k:"هبوط", f:"pdf", d:"8 خطوات بالترتيب، من ترطيب المخروط لتسجيل النتيجة.", cat:"فحوصات", y:["slump","هبوط","ASTM C143","مخروط"], i:["8 خطوات بالترتيب، من ترطيب المخروط للتسجيل","قياسات المخروط وطريقة الدك","تسجيل الهبوط والوقت ودرجة الحرارة"], w:"لما توصل شاحنة خرسانة وبدك تتأكد من ليونة الخلطة.", r:"CB-14"},
-  {id:"CB-03", sl:"rfi-request-for-information", kb:204, t:"طلب المعلومات RFI", s:"ورقة بالموقع", k:"RFI", f:"pdf", d:"إيمتى بتكتب طلب معلومات، وشو لازم يكون فيه.", cat:"", y:["RFI","استفسار","طلب معلومات","request for information"], i:["بيانات الطلب: المشروع والتاريخ ومن وإلى","وصف السؤال والمرجع والمرفقات","اقتراحك وخانة الرد"], w:"لما المخططات أو المواصفات تكون ناقصة أو غير واضحة أو متعارضة.", r:"CB-11"},
-  {id:"CB-04", sl:"site-terms-glossary", kb:232, t:"مصطلحات الموقع", s:"مصطلح بثانية", k:"مصطلحات", f:"pdf", d:"المصطلحات يلي رح تسمعها بالموقع من أول يوم.", cat:"", y:["مصطلحات","glossary","terms","قاموس"], i:["6 مصطلحات بالعربي والإنجليزي","RFI وSubmittal والمخططات التنفيذية","القوالب وقائمة الملاحظات والمخططات بعد التنفيذ"], w:"لما تسمع مصطلح بالموقع وما تعرف شو يعني.", r:"CB-06"},
+  {id:"CB-01", sl:"before-concrete-pour-checklist", kb:340, t:"قبل الصب", s:"فحص بالموقع", k:"صب", f:"pdf", d:"قائمة تراجعها قبل ما تبلّش الصب.", cat:"حديد", y:["حديد","تسليح","rebar","تفتيش","فحص قبل الصب"], i:["فحص المواد عند التسليم وأثناء التخزين","فحص التركيب قبل الصب: تسعة بنود","ورقة موقع للطباعة بمربعات التأشير"], w:"قبل ما تبلّش الصب، لما يخلص تركيب الحديد.", r:"CB-10"},
+  {id:"CB-02", sl:"slump-test-steps", kb:199, t:"خطوات اختبار الهبوط", s:"فحص بالموقع", k:"هبوط", f:"pdf", d:"8 خطوات بالترتيب، من ترطيب المخروط لتسجيل النتيجة.", cat:"فحوصات", y:["slump","هبوط","ASTM C143","مخروط"], i:["8 خطوات بالترتيب، من ترطيب المخروط للتسجيل","قياسات المخروط وطريقة الدك","تسجيل الهبوط والوقت ودرجة الحرارة"], w:"لما توصل شاحنة خرسانة وبدك تتأكد من ليونة الخلطة.", r:"CB-14"},
+  {id:"CB-03", sl:"rfi-request-for-information", kb:201, t:"طلب المعلومات RFI", s:"ورقة بالموقع", k:"RFI", f:"pdf", d:"إيمتى بتكتب طلب معلومات، وشو لازم يكون فيه.", cat:"", y:["RFI","استفسار","طلب معلومات","request for information"], i:["بيانات الطلب: المشروع والتاريخ ومن وإلى","وصف السؤال والمرجع والمرفقات","اقتراحك وخانة الرد"], w:"لما المخططات أو المواصفات تكون ناقصة أو غير واضحة أو متعارضة.", r:"CB-11"},
+  {id:"CB-04", sl:"site-terms-glossary", kb:229, t:"مصطلحات الموقع", s:"مصطلح بثانية", k:"مصطلحات", f:"pdf", d:"المصطلحات يلي رح تسمعها بالموقع من أول يوم.", cat:"", y:["مصطلحات","glossary","terms","قاموس"], i:["6 مصطلحات بالعربي والإنجليزي","RFI وSubmittal والمخططات التنفيذية","القوالب وقائمة الملاحظات والمخططات بعد التنفيذ"], w:"لما تسمع مصطلح بالموقع وما تعرف شو يعني.", r:"CB-06"},
   {id:"CB-05", sl:"reading-construction-drawings", kb:644, t:"قراءة المخططات", s:"ورقة بالموقع", k:"مخطط", f:"pdf", d:"كيف تقرأ المخطط لما تستلمه أول مرة.", cat:"", y:["مخطط","مخططات","drawings","plans","معماري","إنشائي"], i:["7 أنواع مخططات: معماري، إنشائي، MEP وغيرها","المقطع والواجهة ومخطط الأساسات","التوقيع على الأرض ومخطط ما بعد التنفيذ"], w:"لما تستلم مجموعة مخططات جديدة وبدك تعرف كل مخطط شو بيوريك.", r:"CB-04"},
-  {id:"CB-06", sl:"first-day-on-site", kb:188, t:"أول يوم بالموقع", s:"ورقة بالموقع", k:"موقع", f:"pdf", d:"5 أشياء لأول يوم: السلامة، المخططات، RFI، السجل اليومي، والأسئلة.", cat:"", y:["اول يوم","مهندس جديد","موقع"], i:["السلامة والمخططات والمواصفات","طلب المعلومات والسجل اليومي","الأسئلة قبل ما تنفذ أي شي مش واضح"], w:"أول يوم لك بالموقع.", r:"CB-17"},
-  {id:"CB-07", sl:"concrete-cover-table", kb:176, t:"جدول الغطاء الخرساني", s:"فحص بالموقع", k:"غطا", f:"pdf", d:"جدول الحد الأدنى للغطاء حسب ACI 318-19، بالإنش والسم.", cat:"خرسانة", y:["cover","غطاء","غطا","ACI 318","تسليح"], i:["الحد الأدنى للغطاء حسب ACI 318-19","القيم بالإنش وبالسم حسب الحالة وقطر الأسياخ","كيف يُقاس الغطاء: للحافة الخارجية للكانة"], w:"قبل الصب، لما تتأكد من غطاء الحديد.", r:"CB-01"},
-  {id:"CB-08", sl:"site-levelling", kb:368, t:"المنسوب", s:"فحص بالموقع", k:"منسوب", f:"pdf", d:"كيف تفهم المناسيب وتتأكد منها بالموقع.", cat:"فحوصات", y:["منسوب","مناسيب","level","survey","مساحة","ليفل"], i:["المصطلحات: BM وBS وHI وFS وRL وTP","المعادلتان وخطوات الحساب","مثال محلول بجهازين وجدول Level Book للطباعة"], w:"لما عندك نقطة منسوبها معروف وبدك منسوب نقطة تانية.", r:""},
-  {id:"CB-09", sl:"concrete-test-specimens", kb:316, t:"حفظ عينات الخرسانة", s:"فحص بالموقع", k:"عينة", f:"pdf", d:"كيف تحفظ عينات الخرسانة من الموقع للمختبر، مع سجل للطباعة.", cat:"فحوصات", y:["عينات","مكعبات","اسطوانات","cylinders","specimen","cubes","مختبر"], i:["ليش حفظ العينة بيغيّر النتيجة","المرحلة الأولى: أول 48 ساعة بالموقع والنقل للمختبر","المعالجة القياسية وسجل العينة وقائمة فحص للطباعة"], w:"لما تاخد عينات خرسانة من الصب وبدك توصلها للمختبر سليمة.", r:"CB-14"},
-  {id:"CB-10", sl:"rebar-types", kb:316, t:"أنواع التسليح", s:"مصطلح بثانية", k:"حديد", f:"pdf", d:"5 أنواع حديد على الموقع، مع ورقة استلام جاهزة للطباعة.", cat:"حديد", y:["تسليح","rebar","شبك","ملحوم","reinforcement","اسياخ"], i:["الحديد المضلّع والشبك الملحوم","الحديد المطلي والستانلس ستيل","ألياف GFRP وورقة استلام للطباعة"], w:"لما يوصل حديد للموقع وبدك تعرف نوعه.", r:"CB-01"},
-  {id:"CB-11", sl:"site-documents", kb:220, t:"مستندات الموقع", s:"ورقة بالموقع", k:"مستندات", f:"pdf", d:"المستندات الأساسية بالموقع، وشو دور كل وحدة.", cat:"", y:["مستندات","اوراق","submittal","shop drawing","method statement","طلب فحص"], i:["رسومات التصنيع واعتماد المواد","طلب المعلومات وطريقة التنفيذ","طلب فحص: شو هو ومين يرسله لمين"], w:"قبل ما تفتح اجتماع مع الاستشاري.", r:"CB-03"},
-  {id:"CB-12", sl:"soil-compaction-test", kb:288, t:"فحص دمك التربة", s:"فحص بالموقع", k:"دمك", f:"pdf", d:"خطوات فحص دمك التربة بالموقع.", cat:"فحوصات", y:["compaction","دمك","تربة","soil","proctor","بروكتور","مخروط رملي","sand cone"], i:["المرجع من المختبر: الكثافة الجافة والرطوبة المثالية","طريقتان للقياس: المخروط الرملي والجهاز النووي","خطوات المخروط الرملي وحساب نسبة الدمك"], w:"لما تفحص دمك طبقة تربة بالموقع.", r:""},
-  {id:"CB-13", sl:"autocad-lisp-prompts", kb:248, t:"برومبتات جاهزة لأوامر أوتوكاد", s:"أدوات", k:"ليسب", f:"pdf", d:"برومبتات بتنسخها للذكاء الاصطناعي ليكتبلك أوامر AutoLISP.", cat:"", y:["autocad","اوتوكاد","lisp","ليسب","ذكاء اصطناعي","prompt"], i:["قالب برومبت تنسخه للذكاء الاصطناعي","ثلاث خطوات: صف الشغلة، احفظ وحمّل، جرّب","قائمة أمان قبل التجربة"], w:"لما بدك أمر أوتوكاد يوفر عليك شغلة مكررة.", r:""},
+  {id:"CB-06", sl:"first-day-on-site", kb:185, t:"أول يوم بالموقع", s:"ورقة بالموقع", k:"موقع", f:"pdf", d:"5 أشياء لأول يوم: السلامة، المخططات، RFI، السجل اليومي، والأسئلة.", cat:"", y:["اول يوم","مهندس جديد","موقع"], i:["السلامة والمخططات والمواصفات","طلب المعلومات والسجل اليومي","الأسئلة قبل ما تنفذ أي شي مش واضح"], w:"أول يوم لك بالموقع.", r:"CB-17"},
+  {id:"CB-07", sl:"concrete-cover-table", kb:173, t:"جدول الغطاء الخرساني", s:"فحص بالموقع", k:"غطا", f:"pdf", d:"جدول الحد الأدنى للغطاء حسب ACI 318-19، بالإنش والسم.", cat:"خرسانة", y:["cover","غطاء","غطا","ACI 318","تسليح"], i:["الحد الأدنى للغطاء حسب ACI 318-19","القيم بالإنش وبالسم حسب الحالة وقطر الأسياخ","كيف يُقاس الغطاء: للحافة الخارجية للكانة"], w:"قبل الصب، لما تتأكد من غطاء الحديد.", r:"CB-01"},
+  {id:"CB-08", sl:"site-levelling", kb:367, t:"المنسوب", s:"فحص بالموقع", k:"منسوب", f:"pdf", d:"كيف تفهم المناسيب وتتأكد منها بالموقع.", cat:"فحوصات", y:["منسوب","مناسيب","level","survey","مساحة","ليفل"], i:["المصطلحات: BM وBS وHI وFS وRL وTP","المعادلتان وخطوات الحساب","مثال محلول بجهازين وجدول Level Book للطباعة"], w:"لما عندك نقطة منسوبها معروف وبدك منسوب نقطة تانية.", r:""},
+  {id:"CB-09", sl:"concrete-test-specimens", kb:314, t:"حفظ عينات الخرسانة", s:"فحص بالموقع", k:"عينة", f:"pdf", d:"كيف تحفظ عينات الخرسانة من الموقع للمختبر، مع سجل للطباعة.", cat:"فحوصات", y:["عينات","مكعبات","اسطوانات","cylinders","specimen","cubes","مختبر"], i:["ليش حفظ العينة بيغيّر النتيجة","المرحلة الأولى: أول 48 ساعة بالموقع والنقل للمختبر","المعالجة القياسية وسجل العينة وقائمة فحص للطباعة"], w:"لما تاخد عينات خرسانة من الصب وبدك توصلها للمختبر سليمة.", r:"CB-14"},
+  {id:"CB-10", sl:"rebar-types", kb:314, t:"أنواع التسليح", s:"مصطلح بثانية", k:"حديد", f:"pdf", d:"5 أنواع حديد على الموقع، مع ورقة استلام جاهزة للطباعة.", cat:"حديد", y:["تسليح","rebar","شبك","ملحوم","reinforcement","اسياخ"], i:["الحديد المضلّع والشبك الملحوم","الحديد المطلي والستانلس ستيل","ألياف GFRP وورقة استلام للطباعة"], w:"لما يوصل حديد للموقع وبدك تعرف نوعه.", r:"CB-01"},
+  {id:"CB-11", sl:"site-documents", kb:217, t:"مستندات الموقع", s:"ورقة بالموقع", k:"مستندات", f:"pdf", d:"المستندات الأساسية بالموقع، وشو دور كل وحدة.", cat:"", y:["مستندات","اوراق","submittal","shop drawing","method statement","طلب فحص"], i:["رسومات التصنيع واعتماد المواد","طلب المعلومات وطريقة التنفيذ","طلب فحص: شو هو ومين يرسله لمين"], w:"قبل ما تفتح اجتماع مع الاستشاري.", r:"CB-03"},
+  {id:"CB-12", sl:"soil-compaction-test", kb:286, t:"فحص دمك التربة", s:"فحص بالموقع", k:"دمك", f:"pdf", d:"خطوات فحص دمك التربة بالموقع.", cat:"فحوصات", y:["compaction","دمك","تربة","soil","proctor","بروكتور","مخروط رملي","sand cone"], i:["المرجع من المختبر: الكثافة الجافة والرطوبة المثالية","طريقتان للقياس: المخروط الرملي والجهاز النووي","خطوات المخروط الرملي وحساب نسبة الدمك"], w:"لما تفحص دمك طبقة تربة بالموقع.", r:""},
+  {id:"CB-13", sl:"autocad-lisp-prompts", kb:247, t:"برومبتات جاهزة لأوامر أوتوكاد", s:"أدوات", k:"ليسب", f:"pdf", d:"برومبتات بتنسخها للذكاء الاصطناعي ليكتبلك أوامر AutoLISP.", cat:"", y:["autocad","اوتوكاد","lisp","ليسب","ذكاء اصطناعي","prompt"], i:["قالب برومبت تنسخه للذكاء الاصطناعي","ثلاث خطوات: صف الشغلة، احفظ وحمّل، جرّب","قائمة أمان قبل التجربة"], w:"لما بدك أمر أوتوكاد يوفر عليك شغلة مكررة.", r:""},
   {id:"CB-14", sl:"concrete-truck-checklist", kb:128, t:"قائمة فحص شاحنة الخرسانة", s:"فحص بالموقع", k:"شاحنة", f:"pdf", d:"ورقة تعبّيها لكل شاحنة: ورقة التوصيل، الهبوط، والعينات.", cat:"فحوصات", y:["شاحنة","خلاطة","ticket","delivery","تذكرة","ready mix","جاهزة"], i:["ورقة التوصيل","فحص الهبوط","العينات"], w:"لكل شاحنة خرسانة، قبل ما تنزل الخرسانة.", r:"CB-18"},
-  {id:"CB-15", sl:"quantity-calculator-excel", kb:12, t:"حاسبة كميات", s:"أدوات", k:"كميات", f:"xlsx", d:"ملف Excel للكميات الأساسية قبل ما تقابل المقاول.", cat:"", y:["كميات","حاسبة","excel","اكسل","boq","quantity","بلوك","لياسة","حفر"], i:["الخرسانة والحديد","البلوك","الحفر واللياسة"], w:"قبل ما تقابل المقاول، لتقدير الكميات الأساسية.", r:""},
-  {id:"CB-16", sl:"concrete-vibrator-steps", kb:168, t:"هزاز الصب", s:"فحص بالموقع", k:"هزاز", f:"pdf", d:"8 خطوات لاستعمال الهزاز الداخلي، من اختيار الرأس لسماكة الطبقة.", cat:"خرسانة", y:["vibrator","vibration","هز","دمك الخرسانة","ACI 309"], i:["8 خطوات لاستعمال الهزاز الداخلي","المسافة بين النقاط ومدة الهز","قليل الهز وكثيره: النتيجة بالخرسانة"], w:"وقت الصب، لما تشغّل الهزاز الداخلي.", r:"CB-19"},
+  {id:"CB-15", sl:"quantity-calculator-excel", kb:10, t:"حاسبة كميات", s:"أدوات", k:"كميات", f:"xlsx", d:"ملف Excel للكميات الأساسية قبل ما تقابل المقاول.", cat:"", y:["كميات","حاسبة","excel","اكسل","boq","quantity","بلوك","لياسة","حفر"], i:["الخرسانة والحديد","البلوك","الحفر واللياسة"], w:"قبل ما تقابل المقاول، لتقدير الكميات الأساسية.", r:""},
+  {id:"CB-16", sl:"concrete-vibrator-steps", kb:166, t:"هزاز الصب", s:"فحص بالموقع", k:"هزاز", f:"pdf", d:"8 خطوات لاستعمال الهزاز الداخلي، من اختيار الرأس لسماكة الطبقة.", cat:"خرسانة", y:["vibrator","vibration","هز","دمك الخرسانة","ACI 309"], i:["8 خطوات لاستعمال الهزاز الداخلي","المسافة بين النقاط ومدة الهز","قليل الهز وكثيره: النتيجة بالخرسانة"], w:"وقت الصب، لما تشغّل الهزاز الداخلي.", r:"CB-19"},
   {id:"CB-17", sl:"daily-site-report", kb:156, t:"التقرير اليومي", s:"ورقة بالموقع", k:"تقرير", f:"pdf", d:"نموذج تعبّيه بآخر اليوم: مين اشتغل، شو انعمل، وشو عطّل.", cat:"", y:["تقرير","daily report","report","يومي","سجل يومي"], a:"2026-12-23", i:["مين كان بالموقع: عمال ومعدات ومواد","الشغل المنجز والمشاكل والتأخير","الصور ومراجعة المدير"], w:"بآخر كل يوم عمل.", r:"CB-06"},
   {id:"CB-18", sl:"delivery-ticket-check", kb:166, t:"بطاقة فحص تذكرة الخلطة", s:"فحص بالموقع", k:"تذكرة", f:"pdf", d:"4 أشياء بتفحصها عالتذكرة قبل ما توقّع على الشاحنة.", cat:"فحوصات", y:["تذكرة","ticket","delivery ticket","شاحنة","ASTM C94","خلطة"], a:"2026-12-23", i:["4 أشياء بتفحصها عالتذكرة","خانة المياه المضافة بالموقع","النتيجة وتوقيع المهندس"], w:"قبل ما توقّع على الشاحنة.", r:"CB-14"},
   {id:"CB-19", sl:"concrete-curing-card", kb:163, t:"بطاقة المعالجة", s:"فحص بالموقع", k:"معالجة", f:"pdf", d:"3 قرارات للمعالجة وسجل يومي لسبعة أيام.", cat:"خرسانة", y:["curing","معالجة","رش","رطوبة","ACI 308"], a:"2026-12-23", i:["3 قرارات للمعالجة","المدة والحرارة حسب ACI 308.1","سجل يومي لسبعة أيام"], w:"بعد التشطيب، من لحظة ما يخلص الصب.", r:"CB-16"},
@@ -546,6 +581,11 @@ const catOf = x => isLink(x) ? "مواقع مفيدة" : (x.cat || "");
 FILES_.forEach((x,i) => { x._i = i; x._rank = (x.a || "0000-00-00") + ("000" + i).slice(-3); });
 const newestId = FILES_.reduce((m,x) => !m || x._rank > m._rank ? x : m, null).id;
 ALL.forEach(x => { x._hay = norm([x.t, x.k, x.id, catOf(x), (x.s || "").replace(/بالموقع/g, ""), (x.y||[]).join(" ")].join(" ")); });
+/* alphabetical (Arabic): ignore a leading «ال», diacritics and hamza forms; stable on ties */
+const AZC = (() => { try { return new Intl.Collator("ar", {sensitivity:"base", numeric:true, ignorePunctuation:true}); } catch(_){ return {compare:(a,b) => a < b ? -1 : a > b ? 1 : 0}; } })();
+const azKey = t => { let s = String(t || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").trim(); if (s.startsWith("ال") && s.length > 3) s = s.slice(2); return s; };
+ALL.forEach((x, i) => { x._az = azKey(x.t); x._o = i; });
+const azCmp = (a, b) => AZC.compare(a._az, b._az) || a._o - b._o;
 const CATS = ["الكل","خرسانة","حديد","فحوصات","قوالب","مواقع مفيدة"];
 const SUGGEST = ["هبوط","دمك","صب","حديد","شدة","تقرير"];
 
@@ -629,7 +669,8 @@ function compute(){
     (!alts.length || alts.every(a => a.some(w => x._hay.includes(w)))) &&
     !(featured && !term && x.id === featured);
   let files = FILES_.filter(pass), links = LINKS.filter(pass);
-  files = state.sort === "az" ? files.sort((a,b) => a.t.localeCompare(b.t,"ar")) : files.sort((a,b) => a._rank < b._rank ? 1 : -1);
+  if (state.sort === "az"){ files.sort(azCmp); links.sort(azCmp); }
+  else files.sort((a,b) => a._rank < b._rank ? 1 : -1);
   return {files, links, flat: [...new Set(alts.flat())]};
 }
 function hl(text, words){
@@ -660,6 +701,13 @@ function flip(mutate, keep){
     else el.animate([{opacity:0, transform:"translateY(10px)"},{opacity:1, transform:"none"}], {duration:220, easing:"ease-out"});
   });
 }
+/* navigation count only (how many results are on screen), never a trust number */
+function arCount(n, one, two, few, many){ if (n === 1) return one; if (n === 2) return two; if (n >= 3 && n <= 10) return n + " " + few; if (n % 100 >= 11 && n % 100 <= 99) return n + " " + many; return n + " " + one.split(" ")[0]; }
+function countTxt(nf, nl){
+  if (!nf && !nl) return "ما في نتائج";
+  const f = nf ? arCount(nf, "ملف واحد", "ملفان", "ملفات", "ملفاً") : "", l = nl ? arCount(nl, "موقع واحد", "موقعان", "مواقع", "موقعاً") : "";
+  return f && l ? f + " و" + l : (f || l);
+}
 let firstRender = true;
 function render(){
   const {files, links, flat} = compute();
@@ -674,6 +722,8 @@ function render(){
     if (!secEl.isConnected) grid.appendChild(secEl);
     [...files, ...links].forEach(x => { const t = cards.get(x.id).querySelector(".tgl,.ttl"); if (t) t.innerHTML = hl(x.t, flat); });
     const emp = !want.length; $("empty").classList.toggle("on", emp);
+    const ct = countTxt(files.length, links.length);
+    if ($("cnt").textContent !== ct) $("cnt").textContent = ct;
   };
   if (firstRender){ firstRender = false; apply();
     if (!RM.matches) want.slice(0,12).forEach((el,i) => el.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}], {duration:260, delay:i*40, easing:"ease-out", fill:"backwards"}));
@@ -692,7 +742,7 @@ function movePill(anim){
 function syncChips(anim){ [...chipsIn.querySelectorAll(".chip")].forEach(c => c.setAttribute("aria-pressed", c.dataset.c === state.cat)); movePill(anim); }
 function chipsHint(){ chipsWrap.classList.toggle("end", chipsEl.scrollWidth <= chipsEl.clientWidth + 4 || Math.abs(chipsEl.scrollLeft) + chipsEl.clientWidth >= chipsEl.scrollWidth - 6); }
 chipsEl.addEventListener("scroll", chipsHint, {passive:true});
-chipsIn.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.cat = b.dataset.c; store.set("cbCat", state.cat); syncChips(true); render(); keepInView(); });
+chipsIn.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b || b.dataset.c === state.cat) return; state.cat = b.dataset.c; store.set("cbCat", state.cat); syncChips(true); render(); writeUrl("push"); keepInView(); });
 function keepInView(){ const top = $("lib").getBoundingClientRect().top; if (top < toolsH()) $("lib").scrollIntoView({block:"start", behavior: RM.matches ? "auto" : "smooth"}); }
 const toolsH = () => $("tools").offsetHeight;
 function setToolsH(){ document.documentElement.style.setProperty("--toolsh", ($("tools").offsetHeight + 4) + "px"); }
@@ -701,26 +751,55 @@ function setToolsH(){ document.documentElement.style.setProperty("--toolsh", ($(
 function syncSeg(){ document.querySelectorAll("[data-sort]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sort === state.sort)); document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === state.view)); }
 document.addEventListener("click", e => {
   const s = e.target.closest("[data-sort]"), v = e.target.closest("[data-view]");
-  if (s){ state.sort = s.dataset.sort; store.set("cbSort", state.sort); syncSeg(); render(); }
-  if (v){ state.view = v.dataset.view; store.set("cbView", state.view); syncSeg(); render(); }
+  if (s && s.dataset.sort !== state.sort){ state.sort = s.dataset.sort; store.set("cbSort", state.sort); syncSeg(); render(); writeUrl("push"); }
+  if (v && v.dataset.view !== state.view){ state.view = v.dataset.view; store.set("cbView", state.view); syncSeg(); render(); writeUrl("push"); }
 });
+
+/* ---------- state in the URL: ?q=&cat=&sort=&view= (typing = replaceState, filters/sort/view = pushState) ---------- */
+const VALID = {cat: c => CATS.includes(c), sort: s => ["new","az"].includes(s), view: v => ["list","tiles"].includes(v)};
+const DEF = {cat:"الكل", sort:"new", view:"list"};
+function urlNow(){
+  const p = new URLSearchParams(), v = q.value.trim();
+  if (v) p.set("q", v.slice(0, 80));
+  ["cat","sort","view"].forEach(k => { if (state[k] !== DEF[k]) p.set(k, state[k]); });
+  const s = p.toString(); return location.pathname + (s ? "?" + s : "") + location.hash;
+}
+function writeUrl(mode, qs){
+  const u = urlNow(), same = u === location.pathname + location.search + location.hash;
+  try { history[mode === "push" && !same ? "pushState" : "replaceState"]({cb:1, qs: !!qs}, "", u); } catch(_){}
+}
+/* a new search gets its own history entry (so Back clears it); the following keystrokes only replace it */
+let urlT = null;
+function writeQ(now){
+  clearTimeout(urlT);
+  const go = () => { const st = history.state; writeUrl(st && st.qs ? "replace" : "push", true); };
+  if (now) go(); else urlT = setTimeout(go, 450);
+}
+/* initial: params beat saved preferences; popstate: a missing param means the default */
+function applyParams(initial){
+  const p = new URLSearchParams(location.search);
+  const pq = p.get("q"); if (pq != null || !initial) q.value = (pq || "").slice(0, 80);
+  ["cat","sort","view"].forEach(k => { const v = p.get(k); if (v != null && VALID[k](v)) state[k] = v; else if (!initial) state[k] = DEF[k]; });
+  $("clr").classList.toggle("on", !!q.value);
+}
+addEventListener("popstate", () => { applyParams(false); syncSeg(); syncChips(false); sugg.classList.remove("on"); render(); });
 
 /* search box */
 const sugg = $("sugg");
 SUGGEST.forEach(w => { const b = document.createElement("button"); b.type = "button"; b.className = "kwb"; b.textContent = w; sugg.appendChild(b); });
 $("emptyKws").innerHTML = SUGGEST.map(w => `<button type="button" class="kwb">${w}</button>`).join("");
 function onQ(){ $("clr").classList.toggle("on", !!q.value); sugg.classList.toggle("on", !q.value && document.activeElement === q); render(); }
-q.addEventListener("input", onQ);
+q.addEventListener("input", () => { onQ(); writeQ(false); });
 q.addEventListener("focus", () => { if (!q.value) sugg.classList.add("on"); });
 q.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== q) sugg.classList.remove("on"); }, 150));
 q.addEventListener("keydown", e => { if (e.key === "Enter") q.blur(); });
-$("clr").addEventListener("click", () => { q.value = ""; q.focus(); onQ(); });
+$("clr").addEventListener("click", () => { q.value = ""; q.focus(); onQ(); writeQ(true); });
 document.addEventListener("pointerdown", e => { if (e.target.closest(".sugg")) e.preventDefault(); });
 document.addEventListener("click", e => {
   const k = e.target.closest(".sugg .kwb, #emptyKws .kwb"); if (!k) return;
-  q.value = k.textContent; if (k.closest("#emptyKws")){ state.cat = "الكل"; store.set("cbCat", "الكل"); syncChips(true); } sugg.classList.remove("on"); onQ();
+  q.value = k.textContent; if (k.closest("#emptyKws")){ state.cat = "الكل"; store.set("cbCat", "الكل"); syncChips(true); } sugg.classList.remove("on"); onQ(); writeQ(true);
 });
-$("emptyClr").addEventListener("click", () => { q.value = ""; state.cat = "الكل"; store.set("cbCat","الكل"); syncChips(true); onQ(); });
+$("emptyClr").addEventListener("click", () => { q.value = ""; state.cat = "الكل"; store.set("cbCat","الكل"); syncChips(true); onQ(); writeUrl("push"); });
 $("emptyReq").addEventListener("click", () => { const t = $("reqT"); t.value = q.value.trim(); $("req").scrollIntoView({block:"start", behavior: RM.matches ? "auto" : "smooth"}); setTimeout(() => t.focus({preventScroll:true}), 350); });
 
 /* ---------- request a file + vote on the next one ---------- */
@@ -751,13 +830,17 @@ $("voteOpts").addEventListener("click", e => {
   const v = b.dataset.v; store.set("cbVote", v); track("vote", v); vib();
   setTimeout(() => loadVotes(v, v), 600);
 });
+function reqErr(msg){ const t = $("reqT"), e = $("reqErr"); e.textContent = msg || ""; e.hidden = !msg; if (msg) t.setAttribute("aria-invalid","true"); else t.removeAttribute("aria-invalid"); }
+$("reqT").addEventListener("input", () => { if (!$("reqErr").hidden) reqErr(""); });
 $("reqF").addEventListener("submit", e => {
   e.preventDefault(); const t = $("reqT"), v = t.value.trim().replace(/\s+/g, " ");
-  if (v.length < 3){ t.focus(); toast("اكتب موضوع الملف"); return; }
-  const last = store.get("cbReqT", 0); if (Date.now() - last < 20000){ toast("وصل طلبك، جرّب بعد شوي"); return; }
-  store.set("cbReqT", Date.now()); track("req", v.slice(0, 60), v.slice(0, 300));
-  t.value = ""; $("reqOk").hidden = false; vib();
+  if (v.length < 3){ reqErr(v ? "اكتب الموضوع بكلمتين على الأقل." : "اكتب موضوع الملف قبل ما تبعت."); t.focus(); return; }
+  const last = store.get("cbReqT", 0); if (Date.now() - last < 20000){ reqErr("طلبك السابق وصل. استنى شوي قبل ما تبعت طلب تاني."); return; }
+  reqErr(""); store.set("cbReqT", Date.now()); track("req", v.slice(0, 60), v.slice(0, 300));
+  t.value = ""; $("reqF").hidden = true; const ok = $("reqOk"); ok.hidden = false; vib();
+  setTimeout(() => ok.focus({preventScroll:true}), 30);
 });
+$("reqAgain").addEventListener("click", () => { $("reqOk").hidden = true; $("reqF").hidden = false; $("reqT").focus(); });
 
 /* ---------- toast ---------- */
 let toastT = null, toastUndo = null;
@@ -891,7 +974,7 @@ document.addEventListener("click", e => {
 });
 function openCard(idl){
   const x = FL[idl]; if (!x) return;
-  if (q.value || (state.cat !== "الكل" && catOf(x) !== state.cat)){ q.value = ""; $("clr").classList.remove("on"); state.cat = "الكل"; store.set("cbCat","الكل"); syncChips(true); }
+  if (q.value || (state.cat !== "الكل" && catOf(x) !== state.cat)){ q.value = ""; $("clr").classList.remove("on"); state.cat = "الكل"; store.set("cbCat","الكل"); syncChips(true); writeUrl("replace"); }
   if (featured === x.id){ featured = null; $("feat").classList.remove("on"); }
   render();
   const cw = cards.get(x.id); setOpen(cw, true);
@@ -984,7 +1067,7 @@ function openHash(){
   const hit = real ? findHit(h) : null;
   featured = hit ? hit.id : null;
   const feat = $("feat"), fc = $("featCard"), tag = $("featTag"); fc.innerHTML = "";
-  if (real){ if (state.cat !== "الكل" || q.value){ state.cat = "الكل"; q.value = ""; $("clr").classList.remove("on"); syncChips(false); } }
+  if (real){ if (state.cat !== "الكل" || q.value){ state.cat = "الكل"; q.value = ""; $("clr").classList.remove("on"); syncChips(false); } if (location.search) writeUrl("replace"); }
   if (hit){ tag.hidden = false; tag.textContent = "الملف يلي طلبته"; const fcw = makeCard(hit, true); fc.appendChild(fcw); feat.classList.add("on"); if (fcw.querySelector(".tgl")){ fcw.classList.add("open"); fcw.querySelector(".card").classList.add("open"); fcw.querySelector(".tgl").setAttribute("aria-expanded","true"); } }
   else if (real){
     tag.hidden = true; const m = document.createElement("div"); m.className = "miss";
@@ -1045,7 +1128,7 @@ q.addEventListener("input", () => { clearTimeout(qT); qT = setTimeout(sendQ, 150
 q.addEventListener("blur", sendQ);
 window.addEventListener("hashchange", () => { const h = hashNow(); if (h && h !== "lib" && !h.toLowerCase().startsWith("bag=")) track("hash", h, featured || "miss"); });
 
-q.value = ""; syncSeg(); syncChips(false); setToolsH(); chipsHint();
+q.value = ""; applyParams(true); syncSeg(); syncChips(false); setToolsH(); chipsHint();
 syncBag(); openHash();
 track("visit", firstHash.toLowerCase().startsWith("bag=") ? "bag" : firstHash, firstHash && firstHash !== "lib" ? (featured || "miss") : "");
 </script>
