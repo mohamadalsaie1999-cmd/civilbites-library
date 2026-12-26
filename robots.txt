@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /view/
+Disallow: /tools/
+
+Sitemap: https://civilbites.pages.dev/sitemap.xml
