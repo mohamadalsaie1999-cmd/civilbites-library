@@ -61,7 +61,9 @@ h1{font-size:clamp(26px,7.4vw,40px);font-weight:900;line-height:1.35;margin:4px 
 .after{display:none;margin:10px 0 0;font-size:14px;line-height:1.7;background:#FFF8D6;border:2px solid var(--k);border-radius:10px;padding:8px 10px}.after.on{display:block}
 h2.s{font-size:18px;font-weight:900;margin:0 0 8px}
 ul.in{margin:0;padding-inline-start:20px;line-height:1.9;font-size:15px}
-.big{display:block;margin:0 auto;max-width:420px;width:100%;border:2px solid var(--k);border-radius:12px;background:#fff}
+.bigw{display:flex;align-items:center;gap:14px;text-decoration:none}
+.big{flex:none;display:block;width:150px;height:auto;border:2px solid var(--k);border-radius:10px;background:#fff}
+.bigw span{font-size:14px;line-height:1.7;color:var(--g);font-weight:700}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .list a{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border:2px solid var(--k);border-radius:12px;background:#fff;text-decoration:none;font-weight:700;font-size:15px;line-height:1.5}
 .list a .code{flex:none}
@@ -155,7 +157,7 @@ function page(x) {
     <p class="after" id="after">وصلك الملف؟ ابعته لزميل ممكن يستفيد، وتابع الحساب ليوصلك الجديد.</p>
   </section>
   ${x.i && x.i.length ? `<section class="box"><h2 class="s">شو داخل الملف؟</h2><ul class="in">${x.i.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>` : ""}
-  <section class="box"><h2 class="s">أول صفحة من الملف</h2><img class="big" src="/pv/${x.id}.webp" alt="معاينة أول صفحة: ${esc(x.t)}" width="720" height="1018" loading="lazy" decoding="async"></section>
+  <section class="box"><h2 class="s">أول صفحة من الملف</h2><a class="bigw" href="/pv/${x.id}.webp" target="_blank" rel="noopener"><img class="big" src="/pv/${x.id}.webp" alt="معاينة أول صفحة: ${esc(x.t)}" width="150" height="212" loading="lazy" decoding="async"><span>اضغط على الصورة لتشوفها بحجم كامل.</span></a></section>
   ${rel ? `<section class="box"><h2 class="s">ملف مرتبط</h2><ul class="list"><li><a href="/f/${rel.sl}"><span class="code">${rel.id}</span><span>${esc(rel.t)}</span></a></li></ul></section>` : ""}
   <section class="box"><h2 class="s">ملفات تانية من المكتبة</h2><ul class="list">${others.map(o => `<li><a href="/f/${o.sl}"><span class="code">${o.id}</span><span>${esc(o.t)}</span></a></li>`).join("")}</ul></section>
   <a class="all" href="/">كل ملفات المكتبة (${FILES.length} ملف)</a>
