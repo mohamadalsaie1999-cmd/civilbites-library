@@ -1,0 +1,595 @@
+<!doctype html>
+<html data-c="compact" lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FFD60A">
+<title>حاسبة الردم والدمك | Civil Bites</title>
+<meta name="description" content="حاسبة كمية الردم وعدد طبقاته، وفحص نسبة الدمك من الكثافة الرطبة والرطوبة وMDD.">
+<meta name="robots" content="noindex"><!-- مخفية لحد يوم الإطلاق -->
+<link rel="canonical" href="https://civilbites.pages.dev/calculators/compact">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://civilbites.pages.dev/calculators/compact">
+<meta property="og:title" content="حاسبة الردم والدمك | Civil Bites"><meta property="og:description" content="حاسبة كمية الردم وعدد طبقاته، وفحص نسبة الدمك من الكثافة الرطبة والرطوبة وMDD.">
+<meta property="og:image" content="https://civilbites.pages.dev/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-180.png">
+<style>
+@font-face{font-family:"Noto Sans Arabic";font-weight:400;font-display:swap;src:url(/fonts/noto-sans-arabic-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Arabic";font-weight:700;font-display:swap;src:url(/fonts/noto-sans-arabic-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Arabic";font-weight:900;font-display:swap;src:url(/fonts/noto-sans-arabic-arabic-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans";font-weight:700;font-display:swap;src:url(/fonts/noto-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans";font-weight:900;font-display:swap;src:url(/fonts/noto-sans-latin-900-normal.woff2) format("woff2")}
+
+:root{--y:#FFD60A;--k:#111;--g:#595959;--f:#F2F2F0;--line:#EFEFEF;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;color:var(--k);background:#fff;-webkit-tap-highlight-color:transparent}
+button,input,select,a{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+[hidden]{display:none!important}
+.num{direction:ltr;unicode-bidi:isolate;font-family:"Noto Sans","Noto Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+.paper{background-color:#fff;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:20px 20px}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.wm{direction:ltr;text-decoration:none;font-family:"Noto Sans",sans-serif;font-weight:900;font-size:20px;letter-spacing:-.5px;min-height:44px;display:flex;align-items:center}
+.back{font-weight:700;font-size:15px;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+h2{font-size:17px;font-weight:900;margin:0 0 10px;line-height:1.5}
+/* الرئيسية */
+.door{background:var(--k);color:#fff;border-radius:24px;padding:22px 18px 18px;position:relative;margin-top:84px}
+.door img{position:absolute;left:10px;bottom:100%;width:132px;margin-bottom:-3px}
+.door h1{font-size:31px;font-weight:900;line-height:1.4;margin:0}
+.door p{font-size:15px;line-height:1.7;margin:2px 0 14px;color:#d6d6d6}
+.hail{position:absolute;right:2px;bottom:calc(100% + 14px);color:var(--k);font-weight:700;font-size:16px;line-height:1.6;max-width:calc(100% - 160px)}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kinds button{min-height:44px;padding:0 14px;border-radius:22px;background:#2b2b2b;font-weight:700;font-size:15px}
+.kinds [aria-pressed=true]{background:#fff;color:var(--k)}
+.ask{display:grid;grid-template-columns:1fr auto;gap:10px}
+.ask .in{background:#fff;color:var(--k)}
+.ask button{background:var(--y);color:var(--k);font-weight:900;font-size:17px;border-radius:14px;padding:0 20px;min-height:60px}
+.door :focus-visible{outline-color:var(--y)}
+.sect{margin-top:30px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tiles button{grid-column:span 2;background:var(--f);border-radius:18px;padding:14px 4px 10px;font-weight:700;font-size:15px;display:grid;justify-items:center;gap:8px;line-height:1.4}
+.tiles button:nth-child(n+4){grid-column:span 3;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:12px;padding:8px}
+.tiles svg{width:46px;height:46px}
+.tiles button:active{background:var(--y)}
+.run{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:var(--y);border-radius:18px;padding:12px 16px;min-height:60px;font-weight:900;text-align:right;margin-top:14px}
+.run small{font-weight:400;font-size:14px}
+.sv{display:grid;grid-template-columns:1fr 48px;border-bottom:1px solid #d9d9d9}
+.sv>button:first-child{text-align:right;padding:10px 0;min-height:56px}
+.sv b{display:block;font-size:16px;overflow-wrap:anywhere}
+.sv small{font-size:13px;color:var(--g)}
+.x{font-size:22px;font-weight:700;min-width:44px;min-height:44px}
+/* اللوحة: الرقمين فوق، والرسم تحتهم */
+.sheet{position:sticky;top:0;z-index:5;margin:0 -16px;padding:0 16px;background:#fff}
+.two{display:grid;grid-template-columns:1.12fr 1fr;border-radius:18px 18px 0 0;overflow:hidden}
+.two.one{grid-template-columns:1fr}
+.two>*{padding:9px 14px 8px;min-width:0;min-height:84px}
+.two .t{font-size:14px;font-weight:700;line-height:1.5;display:block}
+.me{background:var(--y)}
+.me .v{font-size:31px;font-weight:900;line-height:1.15;white-space:nowrap;direction:rtl}
+.v small,.him em{font-size:15px;font-weight:700;font-style:normal;margin-inline-start:5px;font-family:"Noto Sans Arabic",sans-serif}
+.me .s{font-size:12.5px;line-height:1.5;display:block}
+.him{background:var(--k);color:#fff;display:block;cursor:text}
+.him div{display:flex;align-items:baseline;border-bottom:2px solid #8a8a8a}
+.him input{width:100%;min-width:0;border:0;background:none;font-size:27px;font-weight:900;padding:0;height:42px;outline:none;color:#fff;font-family:"Noto Sans","Noto Sans Arabic",sans-serif}
+.him input::placeholder{color:#a8a8a8;font-size:16px;font-weight:400}
+.him div:focus-within{border-color:var(--y)}
+.dif{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--k);border-top:0;padding:4px 14px;min-height:44px;font-size:15px;font-weight:900;text-align:right}
+.dif>span:last-child{font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.draw{border:2px solid var(--k);border-top:0;border-radius:0 0 18px 18px;overflow:hidden;position:relative}
+.draw svg{display:block;width:100%;height:auto}
+.draw text{font-family:"Noto Sans Arabic","Noto Sans",sans-serif;font-weight:700;font-size:13px}
+.draw g[data-foc]{cursor:pointer}
+.tabs{display:flex;gap:4px;margin:16px 0 4px;border-bottom:2px solid var(--k)}
+.tabs button{flex:1;min-height:44px;font-weight:700;font-size:15px;border-radius:12px 12px 0 0;color:var(--g);white-space:nowrap}
+.tabs [aria-pressed=true]{background:var(--k);color:#fff}
+.it{display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:16px;margin-top:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:12px}
+label.fl{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:14px;font-weight:700;line-height:1.45;min-width:0}
+.in{display:flex;align-items:center;background:var(--f);border-radius:12px;min-height:52px;padding:0 14px;border:2px solid transparent}
+.in:focus-within{border-color:var(--k);background:#fff}
+.in.warn{border-color:var(--k);border-style:dashed;background:#fff}
+.in input{border:0;background:none;width:100%;min-width:0;font-size:20px;font-weight:700;min-height:48px;padding:0;outline:none;font-family:"Noto Sans","Noto Sans Arabic",sans-serif}
+.in input::placeholder{color:#6f6f6f;font-size:15px;font-weight:400}
+.in em{font-style:normal;font-size:14px;color:var(--g);white-space:nowrap}
+.in select{border:0;background:none;width:100%;min-height:48px;font-size:17px;font-weight:700;outline:none;padding:0 0 0 20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23111' stroke-width='2.4'/%3E%3C/svg%3E") left center no-repeat}
+.guard{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;margin-top:12px;border:2px dashed var(--k);border-radius:16px;padding:10px 12px;font-size:15px;line-height:1.6}
+.guard img{width:58px}
+.guard b{display:block}
+.guard button:not(.lk){background:var(--k);color:#fff;font-weight:700;border-radius:12px;min-height:44px;padding:0 16px;margin-top:6px}
+.guard .lk{margin-inline-start:14px}
+.links{display:flex;justify-content:space-between;gap:10px}
+.lk{font-weight:700;font-size:15px;min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.eq{font-size:15px;line-height:1.9;margin:14px 0 0;padding-inline-start:12px;border-inline-start:4px solid var(--y);overflow-wrap:anywhere}
+.eq div+div{margin-top:4px}
+.asm{margin-top:14px;font-size:14px;line-height:1.7}
+.asm p{margin:8px 0 0;color:var(--g)}
+.asm b{color:var(--k)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips button{min-height:44px;padding:0 11px;border-radius:22px;border:2px solid var(--k);background:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;gap:7px}
+.chips svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.qk{display:flex;gap:6px;margin-top:6px}
+.qk button{flex:1;min-height:44px;border-radius:10px;background:var(--f);font-weight:700;font-size:14px}
+.qk [aria-pressed=true]{background:var(--k);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.zero h2{font-size:22px}
+.zero .tiles button{background:#fff;border:2px solid var(--k);font-size:16px}
+.zero .tiles button:active{background:var(--y)}
+.wt{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 14px}
+.wt th,.wt td{text-align:center;padding:8px 4px;border-top:1px solid #d9d9d9}
+.wt th{font-size:13px;font-weight:700;border-top:0;color:var(--g)}
+.wt .on td{background:var(--y);font-weight:700}
+details+details{margin-top:0;border-top:0}
+#ext:not(:empty)+details{margin-top:0;border-top:0}
+#mis{margin:4px 0 16px;padding-inline-start:20px;font-size:15px;line-height:1.8}
+#mis li+li{margin-top:6px}
+.file{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:12px 16px;min-height:60px;border-radius:16px;background:var(--f);text-decoration:none;font-weight:700;font-size:15px;line-height:1.5}
+.file small{display:block;font-weight:400;font-size:13px;color:var(--g)}
+/* المقارنة */
+.cmp{margin-top:26px;scroll-margin-top:150px}
+.cmp h3{font-size:26px;font-weight:900;line-height:1.4;margin:0}
+.cmp p{font-size:15px;line-height:1.8;margin:2px 0 0}
+.axis{position:relative;height:104px;margin:14px 0 6px}
+.axis .ln{position:absolute;top:50px;left:0;right:0;height:4px;border-radius:2px;background:#d4d4d4}
+.axis .bd{position:absolute;top:41px;height:22px;min-width:6px;background:var(--y);border-radius:5px;border:2px solid var(--k)}
+.axis .pn{position:absolute;top:30px;width:4px;height:44px;margin-left:-2px;background:var(--k);border-radius:2px}
+.axis>span{position:absolute;font-size:13px;font-weight:700;white-space:nowrap;transform:translateX(-50%);line-height:22px}
+.axis .a{top:4px;background:var(--k);color:#fff;border-radius:11px;padding:0 10px;line-height:26px}
+.axis .b{top:74px}
+.say{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:end;margin-top:14px}
+.say img{width:124px;margin:0 -16px -4px -14px}
+.bub{background:var(--f);border-radius:18px 18px 18px 4px;padding:12px 16px 6px}
+.bub b{font-size:14px}
+.bub p{font-size:17px;font-weight:700;line-height:1.75}
+.rng{color:var(--g);font-size:13.5px!important;margin-top:10px!important}
+.list{margin-top:26px}
+.list div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:15px;border-top:1px solid #d9d9d9;line-height:1.5}
+.list b{white-space:nowrap}
+/* عداد الشاحنات */
+.trk{margin-top:22px}
+.trk .st{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:right;background:var(--f);border-radius:18px;padding:12px 16px;min-height:64px}
+.trk .st b{display:block;font-size:17px;font-weight:900}
+.trk .st small{font-size:14px;color:var(--g);line-height:1.5}
+.trk .hd{font-size:22px;font-weight:900;line-height:1.5}
+.pg{height:18px;border:2px solid var(--k);border-radius:9px;overflow:hidden;margin:8px 0;background:#fff}
+.pg i{display:block;height:100%;background:var(--y)}
+.trk .plus{width:100%;min-height:60px;border-radius:16px;background:var(--k);color:#fff;font-weight:900;font-size:18px;margin-top:8px}
+.tr{display:grid;grid-template-columns:1fr auto 108px;min-height:56px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #d9d9d9;font-size:15px}
+.tr>.lk:last-child{grid-column:2/-1}.tr .in{min-height:44px}.tr .in input{min-height:40px;font-size:17px}
+/* الأدوات */
+.acts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:26px}
+.acts button,.acts a{display:grid;justify-items:center;align-content:center;gap:6px;min-height:78px;border-radius:16px;background:var(--f);font-weight:700;font-size:13.5px;text-decoration:none}
+.acts svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.off{opacity:.4;pointer-events:none}
+.savebox{margin-top:12px}
+.savebox>div{display:grid;grid-template-columns:1fr auto;gap:8px}
+.savebox>div>button{padding:0 22px;background:var(--k);color:#fff;border-radius:12px;font-weight:700}
+.savebox p{font-size:14px;line-height:1.7;margin:8px 0 0;color:var(--g)}
+.savebox a{font-weight:700;color:var(--k);display:inline-block;padding:10px 0}
+details{margin-top:22px;border-top:2px solid var(--k);border-bottom:2px solid var(--k)}
+summary{font-weight:900;font-size:16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px}
+details[open] summary::after{content:"−"}
+details p{font-size:14px;line-height:1.9;margin:14px 0}
+.foot{font-size:13px;color:var(--g);line-height:1.8;margin:26px 0 0}
+.foot a{font-weight:700;color:var(--k)}
+.shot{position:fixed;inset:0;background:rgba(17,17,17,.94);z-index:20;display:grid;grid-template-rows:1fr auto;justify-items:center;gap:12px;padding:16px;color:#fff;text-align:center}
+.shot img{max-width:100%;max-height:100%;min-height:0;border-radius:10px;align-self:center}
+.shot .bt{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.shot .bt button{min-height:50px;padding:0 24px;border-radius:14px;font-weight:900;background:var(--y);color:var(--k)}
+.shot .bt button+button{background:#333;color:#fff}
+.shot p{margin:0;font-size:14px}
+.shot>*{min-height:0}
+.toast{position:fixed;inset-inline:16px;bottom:calc(18px + env(safe-area-inset-bottom));margin:auto;max-width:360px;text-align:center;background:var(--k);color:#fff;font-weight:700;padding:12px;border-radius:12px;opacity:0;visibility:hidden;transition:opacity .2s;z-index:30}
+.toast.on{opacity:1;visibility:visible}
+@media(max-width:345px){.door h1{font-size:27px}.me .v{font-size:26px}.him input{font-size:23px}.tabs button{font-size:14px}.ask button{padding:0 14px}.kinds{gap:6px}.kinds button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="paper">
+<div class="wrap">
+<header><a class="wm" href="https://civilbites.pages.dev/">civil bites</a><button class="back" id="back" hidden>كل الحاسبات</button></header>
+<main id="home">
+  <section class="door"><span class="hail">معك رقم ومش متأكد منه؟</span><img alt="" src="/calc-sabba-confused.svg">
+    <h1>كم قال المقاول؟</h1><p>اكتب رقمه، وبعده أبعادك. منطلّعلك الفرق وشو تسأله.</p>
+    <div class="kinds" role="group" aria-label="نوع الكمية"><button data-kind="concrete" aria-pressed="true">خرسانة</button><button data-kind="steel" aria-pressed="false">حديد</button><button data-kind="block" aria-pressed="false">بلوك</button><button data-kind="excav" aria-pressed="false">حفر</button></div>
+    <div class="ask"><div class="in"><input id="hcon" inputmode="decimal" autocomplete="off" aria-label="رقم المقاول" placeholder="مثلاً 18"><em id="hu">م³</em></div><button id="hgo">افحصه</button></div>
+  </section>
+  <button class="run" id="run" hidden></button>
+  <section class="sect zero"><h2>ما معك رقم؟ احسب من الصفر</h2><div class="tiles"><button data-go="concrete"><svg viewBox="0 0 56 56" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M6 24l22-11 22 11-22 11z" fill="#FFD60A"/><path d="M6 24v12l22 11V35M50 24v12L28 47"/></svg><span>خرسانة</span></button><button data-go="steel"><svg viewBox="0 0 56 56" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"><path d="M14 6v44M28 6v44M42 6v44"/><path d="M6 16h44M6 28h44M6 40h44" stroke="#111" stroke-width="7"/><path d="M6 16h44M6 28h44M6 40h44" stroke="#FFD60A" stroke-width="3"/></svg><span>حديد</span></button><button data-go="block"><svg viewBox="0 0 56 56" stroke="#111" stroke-width="3" fill="#fff"><path d="M5 9h22v12H5zM29 9h22v12H29zM5 37h22v12H5zM29 37h22v12H29zM5 23h10v12H5zM41 23h10v12H41z"/><path d="M17 23h22v12H17z" fill="#FFD60A"/></svg><span>بلوك ولياسة</span></button><button data-go="excav"><svg viewBox="0 0 56 56" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 16h28l-8 28H22z" fill="#FFD60A"/><path d="M3 16h11l8 28h12l8-28h11"/></svg><span>حفر</span></button><button data-go="compact"><svg viewBox="0 0 56 56" stroke="#111" stroke-width="3" fill="#fff" stroke-linejoin="round"><path d="M6 14h44v10H6z" fill="#FFD60A"/><path d="M6 24h44v10H6zM6 34h44v10H6z"/></svg><span>ردم ودمك</span></button></div></section>
+  <section class="sect" id="savedS"><h2>حساباتي</h2><div id="saved"></div></section>
+  <p class="foot">أرقام تقديرية للموقع، والمرجع دايماً المخططات ومواصفات المشروع. <a href="https://instagram.com/civilbites.ar" target="_blank" rel="noopener" class="num">@civilbites.ar</a></p>
+</main>
+<main id="calc" hidden>
+  <h1 class="sr" id="ct">حاسبة الردم والدمك | Civil Bites</h1>
+  <div class="sheet"><div class="two" id="two"><div class="me" id="res" aria-live="polite"></div><label class="him" id="him"><span class="t" id="conl">المقاول قال</span><div><input id="con" inputmode="decimal" autocomplete="off" placeholder="اكتب رقمه"><em id="conu"></em></div></label></div><button class="dif" id="dif" hidden></button></div>
+  <div class="draw paper" id="draw"></div>
+  <div id="form"></div>
+  <div id="guard"></div>
+  <div class="eq" id="eq"></div>
+  <section class="asm" id="asm"></section>
+  <section class="cmp" id="cmp"></section>
+  <div class="list" id="list"></div>
+  <section class="trk" id="trk"></section>
+  <div class="acts" id="acts">
+    <a id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8.4 8.4 0 1 1 8.300 18.800z"/></svg>واتساب</a>
+    <button id="txt"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>نسخ</button>
+    <button id="card"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 15l3-3 2 2 3-4M8 7h5"/></svg>صورة</button>
+    <button id="bill"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>إكسل</button>
+    <button id="save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>احفظها</button>
+  </div>
+  <div class="savebox" id="savebox" hidden><div><div class="in"><input id="sname" maxlength="40" aria-label="اسم الحسبة" placeholder="سقف الطابق التاني"></div><button id="sok">حفظ</button></div><p>بتنحفظ بهالمتصفح بس. بدك تفتحها من أي مكان؟ <a id="self" target="_blank" rel="noopener">ابعت رابطها لحالك</a></p></div>
+  <div id="ext"></div>
+  <details id="det"><summary>الفرضيات وطريقة الحساب</summary><div class="grid" id="opts"></div><p id="how"></p></details>
+  <details><summary>غلطات شائعة</summary><ul id="mis"></ul></details>
+  <a class="file" id="file"></a>
+</main>
+</div>
+<noscript><div class="wrap"><p>حاسبة كمية الردم وعدد طبقاته، وفحص نسبة الدمك من الكثافة الرطبة والرطوبة وMDD. الحاسبة بتحتاج JavaScript مفعّل بالمتصفح.</p></div></noscript>
+<div class="shot" id="shot" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* 0,125 = 0.125 ، 1,900 = 1900 ، والأرقام العربية مقبولة */
+function num(v){
+  v=String(v??"").replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).replace(/\s/g,"").replace(/\u066B/g,".").replace(/[\u066C\u060C]/g,",");
+  if(/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(v)) v=v.replace(/,/g,""); else v=v.replace(",",".");
+  return /^\d*\.?\d*$/.test(v)&&/\d/.test(v)?parseFloat(v):0;
+}
+const up=x=>Math.ceil(x-1e-9);
+const f=(n,d=2)=>(isFinite(n)?n:0).toLocaleString("en-US",{maximumFractionDigits:d});
+const N=(t)=>`<span class="num">${t}</span>`;
+const kgm=d=>Math.PI/4*d*d*7850/1e6;
+/* حقل: مفتاح، اسم، وحدة، المدى المعتاد [من، إلى]، نص مساعد */
+const F=(k,l,un,r,ph)=>({k,l,un,r,ph}), O=(k,l,o)=>({k,l,o});
+const DIA=[6,8,10,12,14,16,18,20,22,25,28,32,36,40].map(d=>[String(d),"Ø"+d]);
+const MIX=["3","4","5","6"].map(m=>[m,"1:"+m]);
+/* إسمنت ورمل من حجم مونة رطبة: الجاف ×1.33، كثافة الإسمنت 1440 كغ/م³، كيس 50 كغ (نفس ملف CB-26) */
+const mortar=(wet,mix)=>{const dry=wet*1.33;return{bags:dry/(1+mix)*1440/50,sand:dry*mix/(1+mix)}};
+
+const C={
+concrete:{t:"خرسانة",u:"م³",multi:"عنصر",seg:[["slab","بلاطة"],["foot","قاعدة"],["beam","جسر"],["col","عمود"],["circ","دائري"]],
+  fields:m=>({slab:[F("a","الطول","م",[.5,300]),F("b","العرض","م",[.5,300]),F("h","السماكة","سم",[5,100])],
+    foot:[F("a","الطول","م",[.3,100]),F("b","العرض","م",[.3,100]),F("h","السماكة","سم",[15,400])],
+    beam:[F("a","الطول","م",[.5,100]),F("b","عرض المقطع","سم",[10,200]),F("h","ارتفاع المقطع","سم",[15,400])],
+    col:[F("a","طول المقطع","سم",[12,300]),F("b","عرض المقطع","سم",[12,300]),F("h","الارتفاع","م",[.5,30])],
+    circ:[F("d","القطر","سم",[12,400]),F("h","الارتفاع","م",[.3,60])]})[m].concat(F("n","العدد","",[1,2000],"1")),
+  opts:[{...F("waste","الهدر","%",[0,25]),q:["3","5","7","10"]},F("truck","سعة الشاحنة","م³",[2,16]),F("rate","سرعة الصب","م³/س",[2,200])],def:{waste:"5",truck:"8",rate:"20"},
+  ex:{items:[{m:"slab",a:"11",b:"7",h:"20",n:"1"}],con:"18"},
+  run(s){let net=0;const eq=[];s.items.forEach(i=>{const n=num(i.n)||1,cm=k=>num(i[k])/100,m=k=>num(i[k]);let v,t;
+      if(i.m==="circ"){v=Math.PI*cm("d")**2/4*m("h");t=`π/4 × ${f(cm("d"),3)}² × ${f(m("h"),3)}`}
+      else{const d=i.m==="col"?[cm("a"),cm("b"),m("h")]:i.m==="beam"?[m("a"),cm("b"),cm("h")]:[m("a"),m("b"),cm("h")];v=d[0]*d[1]*d[2];t=d.map(x=>f(x,3)).join(" × ")}
+      v*=n;if(v){net+=v;eq.push(`${t}${n!==1?" × "+f(n):""} = ${f(v)}`)}});
+    const w=num(s.o.waste),tot=net*(1+w/100),c=num(s.o.truck),r=num(s.o.rate),q=c?up(tot/c):0,last=c?tot-(q-1)*c:0;
+    if(net)eq.push(`${f(net)} + ${f(w,1)}% = ${f(tot)}`);
+    return{net,tot,main:tot,eq,ml:`مع هدر ${f(w,1)}%`,sl:`الصافي ${f(net)} م³`,nl:"الصافي",tl:"مع الهدر",item:"خرسانة",dn:2,
+      rows:[["الصافي من الأبعاد",f(net)+" م³"],["عدد الشاحنات",c?f(q,0):"—"],...(q>1&&c-last>.01?[["آخر شاحنة فيها",f(last)+" م³ بس"]]:[]),["مدة الصب التقريبية",r?dur(tot/r):"—"],["شاحنة كل",r&&c?f(c/r*60,0)+" دقيقة":"—"]]}},
+  how:"الحجم = الطول × العرض × السماكة × العدد، وللدائري π/4 × القطر² × الارتفاع. الهدر 5% قيمة شائعة. سعة الشاحنة وسرعة الصب أرقام للبداية، اسأل المورّد وعدّلها."},
+steel:{t:"حديد",u:"طن",multi:"بند",seg:[["mesh","شبكة"],["stir","كانات"],["man","بالعدد"]],itemSeg:true,
+  fields:m=>m==="mesh"?[O("dia","القطر",DIA),F("s","التباعد","سم",[5,40]),F("a","طول البلاطة","م",[.3,300]),F("b","عرضها","م",[.3,300]),F("c","الغطاء","سم",[1,15],"من المخطط"),O("way","الاتجاه",[["2","باتجاهين"],["1","قضبان بالطول بس"]]),F("n","عدد الطبقات","",[1,10],"1")]
+    :m==="stir"?[O("dia","القطر",DIA),F("s","التباعد","سم",[4,40]),F("b","عرض المقطع","سم",[10,300]),F("h","ارتفاع المقطع","سم",[10,400]),F("c","الغطاء","سم",[1,15],"من المخطط"),F("k","طول الخطاف","سم",[4,50],"من المخطط"),F("L","طول العنصر","م",[.5,100]),F("n","عدد العناصر","",[1,2000],"1")]
+    :[O("dia","القطر",DIA),F("n","عدد القضبان","",[1,100000]),F("L","طول القضيب","م",[.2,24])],
+  opts:[{...F("waste","هدر وتراكب","%",[0,40]),q:["5","7","10","15"]},F("bar","طول القضيب التجاري","م",[5,18])],def:{waste:"5",bar:"12"},
+  ex:{items:[{m:"mesh",dia:"12",s:"15",a:"10",b:"7",c:"2.5",way:"2",n:"1"}],con:"1"},
+  run(s){let kg=0;const by={};s.items.forEach(i=>{const d=+i.dia||12,n=num(i.n),sp=num(i.s)/100;let len=0,txt="",need=[];
+      if(i.m==="man")len=n*num(i.L);
+      else if(i.c==="") need.push("الغطاء");
+      if(i.m==="stir"&&i.k==="") need.push("الخطاف");
+      if(!need.length&&sp>0){const c=num(i.c)/100;
+        if(i.m==="mesh"){const A=num(i.a)-2*c,Bb=num(i.b)-2*c,lay=n||1;if(A>0&&Bb>0){const n1=up(Bb/sp)+1,n2=i.way==="1"?0:up(A/sp)+1;len=(n1*A+n2*Bb)*lay;txt=n2?`${f(n1,0)} بالطول و${f(n2,0)} بالعرض (مقرّبة لفوق)`:`${f(n1,0)} قضيب`;if(lay>1)txt+=` لكل طبقة`}}
+        if(i.m==="stir"){const x=num(i.b)/100-2*c,y=num(i.h)/100-2*c,L=num(i.L),q=n||1;if(x>0&&y>0&&L>0){const one=2*(x+y)+2*num(i.k)/100,cnt=(up(L/sp)+1)*q;len=one*cnt;txt=`${f(cnt,0)} كانة، طول الوحدة ${f(one*100,0)} سم`}}}
+      i._=len*kgm(d);i.$=need.length?`اكتب ${need.join(" و")} من المخطط لتطلع النتيجة`:len?`${txt?txt+"، ":""}${f(i._,0)} كغ`:"";
+      if(len){kg+=i._;by[d]=(by[d]||0)+len}});
+    const w=num(s.o.waste),k=1+w/100,b=num(s.o.bar);
+    const eq=[];s.items.forEach(i=>{if(i.$)eq.push(i.$)});if(kg)eq.push(`${f(kg,0)} + ${f(w,1)}% = ${f(kg*k,0)} كغ`);
+    return{net:kg/1000,eq,tot:kg*k/1000,main:kg*k/1000,ml:`مع هدر وتراكب ${f(w,1)}%`,sl:`الصافي ${f(kg,0)} كغ`,nl:"الصافي",tl:"مع الهدر",item:"حديد تسليح",dn:3,
+      rows:[["الوزن الصافي",f(kg,0)+" كغ"],["الوزن مع الهدر",f(kg*k,0)+" كغ"],...Object.keys(by).map(Number).sort((a,b)=>a-b).map(d=>[`Ø${d}`,`${f(by[d]*kgm(d),0)} كغ${b?"، "+f(up(by[d]*k/b),0)+" قضيب":""}`])]}},
+  how:"وزن المتر = π/4 × القطر² × 7850. عدد القضبان = (المسافة بعد الغطاء ÷ التباعد) مقرّب لفوق + 1، حتى ما يزيد التباعد عن المطلوب. طول الكانة = محيطها بعد الغطاء + خطافين. الغطاء والخطاف والتراكب من المخطط والكود، فما حطينا أرقام من عنا."},
+block:{t:"بلوك ولياسة",u:"بلوكة",seg:null,
+  fields:()=>[F("L","مجموع طول الجدران","م",[.5,5000]),F("h","الارتفاع","م",[.4,12]),F("op","الأبواب والشبابيك","م²",[0,5000],"0"),O("face","وجه البلوكة مع الفاصل",[["0.08","40 × 20 سم"],["0.10125","45 × 22.5 سم"],["0.12","60 × 20 سم"]]),O("pl","اللياسة",[["2","وجهين"],["1","وجه واحد"],["0","بلا لياسة"]])],
+  opts:[{...F("waste","هدر البلوك","%",[0,25]),q:["3","5","7","10"]},O("mix","خلطة المونة",MIX),F("mr","مونة البناء لكل م²","م³",[.005,.06]),{...F("th","سماكة اللياسة","سم",[.5,5]),q:["1","1.5","2","2.5"]},O("pmix","خلطة اللياسة",MIX),F("pw","هدر اللياسة","%",[0,40])],def:{waste:"5",mix:"4",mr:"0.018",th:"1.5",pmix:"4",pw:"10"},
+  ex:{items:[{L:"14",h:"3",op:"4",face:"0.08",pl:"2"}],con:"560"},
+  run(s){const i=s.items[0],a=Math.max(num(i.L)*num(i.h)-num(i.op),0),o=s.o,net=a/(+i.face||.08),tot=net*(1+num(o.waste)/100);
+    const m=mortar(a*num(o.mr),+o.mix),pa=a*(+i.pl),pv=pa*num(o.th)/100*(1+num(o.pw)/100),p=mortar(pv,+o.pmix);i.$="";
+    return{eq:a?[`${f(num(i.L))} × ${f(num(i.h))} − ${f(num(i.op))} = ${f(a)} م²`,`${f(a)} ÷ ${+i.face} = ${f(up(net),0)} بلوكة`,`${f(up(net),0)} + ${f(num(o.waste),1)}% = ${f(up(tot),0)} (مقرّبة لفوق)`]:[],net:up(net),tot:up(tot),main:up(tot),ml:`مع هدر ${f(num(o.waste),1)}%`,sl:`جدار صافي ${f(a)} م²`,nl:"الصافي",tl:"مع الهدر",item:"بناء بلوك",dn:0,bill:[["بناء بلوك","م²",a],...(pa?[["لياسة","م²",pa]]:[])],
+      rows:[["بلوك بلا هدر",f(up(net),0)],["إسمنت للبناء",a?f(up(m.bags),0)+" كيس":"—"],["رمل للبناء",f(m.sand)+" م³"],...(pa?[["مساحة اللياسة",f(pa)+" م²"],["إسمنت للياسة",f(up(p.bags),0)+" كيس"],["رمل للياسة",f(p.sand)+" م³"]]:[])]}},
+  how:"عدد البلوك = المساحة بعد طرح الفتحات ÷ مساحة وجه البلوكة. كيس الإسمنت 50 كغ. كمية المونة تقديرية وبتزيد مع سماكة البلوك، ونسب الخلطة وسماكة اللياسة من مواصفات مشروعك. نفس طريقة ملف كميات البلوك بالمكتبة."},
+excav:{t:"حفر",u:"م³",seg:[["pit","حفرة"],["tr","خندق"]],
+  fields:m=>m==="tr"?[F("a","طول الخندق","م",[.5,20000]),F("b","عرض القاع","م",[.2,30]),F("h","العمق","م",[.2,20]),F("sl","ميل الجوانب، أفقي لكل 1","",[0,4],"0")]:[F("a","الطول","م",[.3,1000]),F("b","العرض","م",[.3,1000]),F("h","العمق","م",[.2,20]),F("x","مسافة عمل لكل جهة","م",[0,3],"0"),F("sl","ميل الجوانب، أفقي لكل 1","",[0,4],"0")],
+  opts:[O("soil","نوع التربة",[["25","عادية"],["15s","رمل"],["15g","حصى"],["40","طين"],["60","صخر مفتت"],["me","رقم من عندي"]]),F("sw","الانتفاش","%",[0,80]),F("truck","سعة الشاحنة","م³",[2,40]),F("bur","حجم الأساسات المدفونة","م³",null,"0"),F("shr","انكماش التربة بالدمك","%",[0,40])],def:{soil:"25",sw:"25",truck:"10",bur:"",shr:"10"},
+  ex:{items:[{m:"pit",a:"20",b:"6",h:"2",x:"",sl:""}],con:"300"},
+  run(s){const i=s.items[0],x=i.m==="tr"?0:num(i.x),L=num(i.a)+2*x,W=num(i.b)+2*x,h=num(i.h),k=num(i.sl),o=s.o;let v=0;
+    if(num(i.a)&&num(i.b)&&h)v=i.m==="tr"?L*h*(W+k*h):h/3*(L*W+(L+2*k*h)*(W+2*k*h)+Math.sqrt(L*W*(L+2*k*h)*(W+2*k*h)));
+    const sw=num(o.sw),tot=v*(1+sw/100),c=num(o.truck),bur=num(o.bur),fill=Math.max(v-bur,0),av=v*(1-Math.min(num(o.shr),60)/100),df=av-fill;i.$="";
+    const r=[["على الشاحنة بعد الانتفاش",f(tot)+" م³"],["عدد النقلات",c?f(up(tot/c),0):"—"]];
+    if(bur&&v)r.push(["ردم مطلوب مدموك",f(fill)+" م³"],[df>=0?"فائض مدموك":"ناقص مدموك",f(Math.abs(df))+" م³"]);
+    return{eq:v?[k?`القاع ${f(L)} × ${f(W)}، وفوق ${i.m==="tr"?f(L):f(L+2*k*h)} × ${f(W+2*k*h)}، بعمق ${f(h)}: ${f(v)} م³`:`${f(L)} × ${f(W)} × ${f(h)} = ${f(v)}`,`${f(v)} + ${f(sw,1)}% = ${f(tot)} بعد الانتفاش`]:[],net:v,tot,main:v,ml:"بالأرض، متل المخطط",sl:`بعد الانتفاش ${f(tot)} م³`,nl:"حجم المخطط",tl:"بعد الانتفاش",item:"حفر",dn:2,rows:r}},
+  how:"حجم المخطط هو الحفرة وهي بالأرض. لما تنحفر التربة بتنتفش، فحجمها على الشاحنة أكبر. النسبة بتختلف كتير حسب التربة، فاعتمد تقرير التربة. الانكماش 10% وسعة الشاحنة أرقام للبداية."},
+compact:{t:"ردم ودمك",u:"م³",seg:[["fill","كمية الردم"],["chk","فحص نسبة الدمك"]],
+  fields:m=>m==="chk"?[F("wet","الكثافة الرطبة بالحقل","كغ/م³",[1200,2700]),F("w","الرطوبة","%",[0,45]),F("mdd","أقصى كثافة جافة MDD","كغ/م³",[1200,2600]),F("req","النسبة المطلوبة","%",[80,105],"من المواصفة")]:[F("a","مساحة الردم","م²",[1,1000000]),F("t","السماكة بعد الدمك","م",[.05,20]),F("ly","سماكة الطبقة","سم",[5,60],"من المواصفة")],
+  opts:[F("sw","الانتفاش","%",[0,80]),F("shr","الانكماش عند الدمك","%",[0,40]),F("truck","سعة الشاحنة","م³",[2,40])],def:{sw:"25",shr:"10",truck:"10"},
+  ex:{items:[{m:"fill",a:"200",t:"0.6",ly:"20"}],con:""},
+  ex2:{items:[{m:"chk",wet:"2060",w:"9",mdd:"1950",req:"95"}],con:""},
+  run(s){const i=s.items[0],o=s.o;i.$="";
+    if(i.m==="chk"){const dry=num(i.wet)/(1+num(i.w)/100),m=num(i.mdd),p=m?dry/m*100:0,q=num(i.req),ok=p>=q-1e-9;
+      return{eq:p?[`${f(num(i.wet))} ÷ ${f(1+num(i.w)/100,3)} = ${f(dry,0)}`,`${f(dry,0)} ÷ ${f(m,0)} = ${f(p,1)}%`]:[],main:p,unit:"%",ml:"نسبة الدمك",sl:p&&q?(ok?`وصلت المطلوب (${f(q,1)}%)`:`أقل من المطلوب (${f(q,1)}%)`):"",bad:p&&q&&!ok,item:"نسبة الدمك",dn:1,nocmp:true,rows:[["الكثافة الجافة بالحقل",f(dry,0)+" كغ/م³"],["الكثافة الجافة المطلوبة",m&&q?f(m*q/100,0)+" كغ/م³":"—"]]}}
+    const v=num(i.a)*num(i.t),k=(1+num(o.sw)/100)/(1-Math.min(num(o.shr),60)/100),tot=v*k,ly=num(i.ly)/100,c=num(o.truck);
+    return{eq:v?[`${f(num(i.a))} × ${f(num(i.t))} = ${f(v)} مدموك`,`${f(v)} × ${f(1+num(o.sw)/100,2)} ÷ ${f(1-Math.min(num(o.shr),60)/100,2)} = ${f(tot)} سائب`]:[],net:v,tot,main:tot,ml:"تربة سائبة بتطلبها",sl:`مدموك ${f(v)} م³`,nl:"الحجم المدموك",tl:"للتربة السائبة",item:"ردم ودمك",dn:2,rows:[["الحجم المدموك",f(v)+" م³"],["عدد الطبقات",ly&&v?f(up(num(i.t)/ly),0):"—"],["سماكة الطبقة قبل الدمك",ly?f(ly*k*100,0)+" سم":"—"],["عدد النقلات",c?f(up(tot/c),0):"—"]]}},
+  how:"السائب = المدموك × (1 + الانتفاش) ÷ (1 − الانكماش). الكثافة الجافة = الرطبة ÷ (1 + الرطوبة)، ونسبة الدمك = الجافة ÷ MDD. الانتفاش والانكماش أرقام للبداية، والمرجع فحوصات المختبر."}
+};
+/* شو داخل الحسبة، غلطات شائعة، وملف المكتبة المرافق */
+const X={concrete:{lead:"حاسبة كمية الخرسانة بالمتر المكعب لبلاطة أو قاعدة أو جسر أو عمود، مع نسبة الهدر وعدد شاحنات الخلط.",inc:()=>"مش داخل: فتحات البلاطة، وتداخل العناصر مع بعض. اطرحها إذا كبيرة.",mis:["السماكة هون بالسنتيمتر: عشرين مو صفر فاصلة اثنين.", "البلاطة والجسر بيتداخلوا. لا تحسب نفس الخرسانة مرتين.", "رقم المقاول ممكن يكون مع هدر أو بلا. اسأله قبل ما تقارن."],file:["delivery-ticket-check", "بطاقة فحص تذكرة الخلطة", "4 أشياء بتفحصها قبل ما توقّع"]},
+steel:{lead:"حاسبة وزن حديد التسليح بالطن من القطر والتباعد والأبعاد: شبكة بلاطة، كانات، أو بالعدد.",inc:i=>i.m==="stir"?"داخل: خطافين لكل كانة. مش داخل: الحديد الطولي والكراسي.":i.m==="man"?"مش داخل: الوصلات والكراسي، إلا اللي بتغطيه نسبة الهدر والتراكب.":"داخل: قضبان الشبكة بس، والتراكب محسوب ضمن نسبة الهدر. مش داخل: الكراسي والخطافات والتسليح الإضافي.",mis:["عدد القضبان هو عدد المسافات زائد واحد.", "اطرح الغطاء من الجهتين، مو من جهة وحدة.", "إذا الشبكة طبقتين، لا تنسَ عدد الطبقات.", "طول التراكب من مخططات مشروعك. إذا كبير، ارفع النسبة."],file:["rebar-weight-table", "جدول أوزان الحديد", "ملف للطباعة مع المعادلة ومثال"]},
+block:{lead:"حاسبة عدد البلوك وكمية الإسمنت والرمل للبناء واللياسة من طول الجدران وارتفاعها.",inc:()=>"مش داخل: الأعتاب، والأعمدة المخفية، وحديد الربط.",mis:["اطرح مساحة الأبواب والشبابيك.", "مقاس وجه البلوكة هون مع فاصل المونة.", "اللياسة على وجهين بتضاعف المساحة."],file:["blockwork-mortar-quantities", "كميات البلوك والمونة", "مثال محلول وجدول جاهز"]},
+excav:{lead:"حاسبة كمية الحفر لحفرة أو خندق مع ميل الجوانب، وحجم التربة بعد الانتفاش، وعدد نقلات الشاحنات.",inc:i=>(num(i.sl)?`الجوانب مايلة ${f(num(i.sl))} لكل 1.`:"الجوانب عمودية، لأن الميل صفر.")+" الانتفاش مش داخل بحجم المخطط.",mis:["حجم الشاحنات أكبر من حجم المخطط، لأن التربة بتنتفش.", "لا تنسَ مسافة العمل حوالين الأساس.", "ميل الجوانب بيزيد الكمية. خده من مواصفات مشروعك وشروط السلامة."],file:["quantity-calculator-excel", "حاسبة الكميات Excel", "للكميات الأساسية قبل ما تقابل المقاول"]},
+compact:{lead:"حاسبة كمية الردم وعدد طبقاته، وفحص نسبة الدمك من الكثافة الرطبة والرطوبة وMDD.",inc:i=>i.m==="chk"?"النسبة المطلوبة من مواصفات مشروعك، والحكم لتقرير المختبر.":"الانتفاش والانكماش تقديريين، وبيختلفوا حسب نوع التربة.",mis:["السماكة المطلوبة هي بعد الدمك، مو قبله.", "قارن الكثافة الجافة مع MDD، مو الرطبة.", "التربة اللي بتطلبها سائبة، فكميتها أكبر من حجم الردم."],file:["soil-compaction-test", "فحص دمك التربة", "خطوات الفحص بالموقع"]}};
+function dur(h){const m=Math.round(h*60);return m<60?m+" دقيقة":Math.floor(m/60)+" س"+(m%60?" "+m%60+" د":"")}
+const blank=k=>{const m=C[k].seg?C[k].seg[0][0]:"",i={m};fix(k,i);return i};
+function fix(k,i){C[k].fields(i.m).forEach(x=>{if(i[x.k]==null)i[x.k]=x.o?(x.k==="dia"?"12":x.o[0][0]):""})}
+const fresh=k=>({k,items:[blank(k)],o:{...C[k].def},con:""});
+let S=null,R=null;
+/* التخزين على الجهاز فقط */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}}};
+let saved=store.get("cb-calc-saved",[]);if(!Array.isArray(saved))saved=[];
+const clean=s=>({k:s.k,items:s.items.map(i=>Object.fromEntries(Object.entries(i).filter(([a])=>a!=="_"&&a!=="$"))),o:s.o,con:s.con});
+/* قبول حالة من رابط أو تخزين: مفاتيح معروفة وقيم قصيرة فقط */
+function safe(d){
+  if(!d||!Object.prototype.hasOwnProperty.call(C,d.k)||!Array.isArray(d.items)||!d.items.length)return null;
+  const c=C[d.k],s=fresh(d.k),pick=(x,v)=>x.o?(x.o.some(q=>q[0]===String(v))?String(v):null):(/^[\d.,\u0660-\u066C\u06F0-\u06F9]{0,12}$/.test(String(v??""))?String(v??""):null);
+  s.items=d.items.slice(0,c.multi?20:1).map(i=>{const m=c.seg?(c.seg.some(q=>q[0]===i.m)?i.m:c.seg[0][0]):"",r={m};c.fields(m).forEach(x=>{const v=pick(x,i[x.k]);if(v!=null)r[x.k]=v});fix(d.k,r);return r});
+  c.opts.forEach(x=>{const v=pick(x,(d.o||{})[x.k]);if(v!=null&&(d.o||{})[x.k]!=null)s.o[x.k]=v});
+  s.con=pick({},d.con)||"";return s;
+}
+/* عدّاد الموقع المجهول، بيشتغل على الموقع الفعلي بس */
+const track=(ev,id,v)=>{if(location.hostname!=="civilbites.pages.dev")return;try{let vid=localStorage.getItem("cbV")||"";navigator.sendBeacon("/api/e",new Blob([JSON.stringify({ev,id,v:v||"",vid,sid:track.s=track.s||Math.random().toString(36).slice(2,10),ref:"",iab:/Instagram|FBAN|FBAV/.test(navigator.userAgent)?1:0})],{type:"text/plain"}))}catch(_){}};
+
+/* ---------- الواجهة ---------- */
+let act=0,foc="";
+const field=(x,v,at,at2="")=>`<label class="fl"${at2}>${x.l}<div class="in">${x.o?`<select ${at}="${x.k}">${x.o.map(q=>`<option value="${q[0]}"${q[0]===v?" selected":""}>${q[1]}</option>`).join("")}</select>`:`<input ${at}="${x.k}" inputmode="decimal" autocomplete="off" value="${esc(v??"")}"${x.ph?` placeholder="${x.ph}"`:""}>${x.un?`<em>${x.un}</em>`:""}`}</div>${x.q?`<span class="qk">${x.q.map(q=>`<button type="button" data-q="${q}" data-qk="${x.k}" aria-pressed="${num(v)===num(q)}">${N(q)}</button>`).join("")}</span>`:""}</label>`;
+/* كل معادلة أو نسبة بتنقرا من الشمال لليمين حتى جوّا جملة عربية */
+const ltr=t=>String(t).replace(/[\dπ][\d.,×÷−+=%\/π²\s]*[\d%²]|\d/g,m=>N(m));
+const UN=k=>k==="block"?"بلوكة":C[k].u;
+function form(){
+  const c=C[S.k];act=Math.min(act,S.items.length-1);
+  $("#form").innerHTML=S.items.map((i,n)=>`<div class="item" data-i="${n}">${S.items.length>1?`<div class="it"><span>${c.multi} ${n+1}</span><button class="x" data-rm aria-label="احذف ${c.multi} ${n+1}">×</button></div>`:""}${c.seg?`<div class="tabs"${S.items.length>1?' style="margin-top:0"':""}>${c.seg.map(q=>`<button data-m="${q[0]}" aria-pressed="${q[0]===i.m}">${q[1]}</button>`).join("")}</div>`:""}<div class="grid">${c.fields(i.m).map(x=>field(x,i[x.k],"data-f")).join("")}</div></div>`).join("")+`<div class="links">${c.multi?`<button class="lk" id="add">+ ${c.multi} تاني</button>`:"<span></span>"}<button class="lk" id="ex">جرّب مثال</button></div>`;
+  $("#opts").innerHTML=c.opts.map(x=>field(x,S.o[x.k],"data-o")).join("");
+  $("#how").textContent=c.how;const x=X[S.k];$("#ct").textContent=x.lead;$("#mis").innerHTML=x.mis.map(q=>`<li>${q}</li>`).join("");$("#file").href="https://civilbites.pages.dev/f/"+x.file[0];$("#file").innerHTML=`<span>${x.file[1]}<small>${x.file[2]}، مجاناً من المكتبة</small></span><span aria-hidden="true">‹</span>`;$("#con").value=S.con;$("#conu").textContent=UN(S.k);calc();
+}
+/* حرّاس الغلطات: رقم برّا المدى المعتاد، وأقرب تصحيح منطقي إله */
+function guards(){
+  const out=[];
+  const chk=(x,v,where,n)=>{if(!x.r||x.o||!String(v??"").trim())return;const q=num(v),bad=q===0&&!/^[0٠.,]+$/.test(String(v).trim());
+    if(bad)return out.push({x,where,n,q:v,no:1});
+    if(q>=x.r[0]&&q<=x.r[1]||q===0)return;
+    const fix=(/[,\u066C\u060C]/.test(v)?[.001]:[]).concat([100,.01,1000,.001,10,.1]).map(z=>+(q*z).toPrecision(6)).find(z=>z>=x.r[0]&&z<=x.r[1]);out.push({x,where,n,q,fix})};
+  S.items.forEach((i,n)=>C[S.k].fields(i.m).forEach(x=>chk(x,i[x.k],"f",n)));C[S.k].opts.forEach(x=>chk(x,S.o[x.k],"o",0));
+  return out.filter(g=>!OK[gk(g)]);
+}
+let G=[],OK={};
+let hot0=null,hotT=0;
+const gk=g=>[g.where,g.n,g.x.k,g.q].join();
+function calc(){
+  const c=C[S.k];R=c.run(S);G=guards();const hold=G.length>0;if(hold)R.main=0;const typing=hold&&hot0&&G.length===1&&!G[0].no&&hot0===G[0].where+G[0].n+G[0].x.k;if(typing)G=[];const u=R.unit||c.u,has=R.main>0;
+  $("#res").innerHTML=`<span class="t">حسبتك</span><div class="v"><span class="num">${has?f(R.main,R.dn):hold?"؟":"0"}</span><small>${u}</small></div><span class="s">${has?ltr(R.sl&&R.nocmp?R.sl:R.ml):typing?"كمّل الرقم":hold?"صحّح الرقم المنقّط أول":"عبّي الأبعاد"}</span>`;
+  $("#him").hidden=!!R.nocmp;$("#two").classList.toggle("one",!!R.nocmp);
+  /* الأرقام الغريبة */
+  $$(".in.warn").forEach(e=>e.classList.remove("warn"));
+  G.forEach(g=>{const e=g.where==="f"?$(`[data-i="${g.n}"] [data-f="${g.x.k}"]`):$(`[data-o="${g.x.k}"]`);e&&e.closest(".in").classList.add("warn")});
+  const g=G[0],un=g&&g.x.un?" "+g.x.un:"";
+  const amb=[];$$("#form input").forEach(e=>{if(/^[1-9]\d{0,2}[,\u066C\u060C]\d{3}$/.test(e.value.trim()))amb.push(`${e.value} قريناها ${num(e.value)}. إذا قصدك كسر، استعمل النقطة.`)});
+  $("#guard").innerHTML=g?`<div class="guard" role="alert"><img alt="" src="/calc-sabba-doubt.svg"><div>${g.no?`<b>${g.x.l}: ما قدرنا نقرا هالرقم</b>اكتبه أرقام بس.`:`<b>${g.x.l} ${N(f(g.q,3))}${un}؟</b>${g.fix!=null?`<button data-fix>قصدي ${N(f(g.fix,3))}${un}</button>`:"رقم غير معتاد. "}<button class="lk" data-sure>لأ، الرقم صح</button>`}</div></div>`:amb.length?`<div class="guard"><img alt="" src="/calc-sabba-doubt.svg"><div>${esc(amb[0])}</div></div>`:"";
+  $("#eq").hidden=!has||!(R.eq&&R.eq.length);$("#eq").innerHTML=(R.eq||[]).map(e=>`<div>${ltr(e)}</div>`).join("");
+  $("#draw").innerHTML=draw();
+  /* الفرضيات ظاهرة جنب النتيجة، وكل وحدة بتتعدّل بكبسة */
+  const show={concrete:["waste","truck"],steel:["waste"],block:["waste","th","pw"],excav:["sw","truck"],compact:S.items[0].m==="chk"?[]:["sw","shr"]}[S.k].filter(q=>!(S.k==="block"&&q!=="waste"&&S.items[0].pl==="0"));
+  $("#asm").hidden=!has;$("#asm").innerHTML=`${show.length?`<div class="chips"><b>على فرض:</b>${show.map(q=>{const x=c.opts.find(z=>z.k===q);return`<button data-as="${q}" aria-label="عدّل ${x.l}">${{truck:"الشاحنة",th:"اللياسة",sw:"الانتفاش",shr:"الانكماش",waste:"الهدر"}[q]||x.l} ${N(f(num(S.o[q]))+(x.un==="%"?"%":""))}${x.un&&x.un!=="%"?" "+x.un:""}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button>`}).join("")}</div>`:""}<p>${ltr(X[S.k].inc(S.items[act]||S.items[0]))}</p><p><b>رقم تقديري.</b> المرجع مخططات ومواصفات مشروعك.</p>`;
+  const bar=S.k==="steel"?num(S.o.bar)||12:0,used=S.k==="steel"?S.items.map(i=>+i.dia):[],op=$("#ext details")&&$("#ext details").open;
+  $("#ext").innerHTML=bar?`<details${op?" open":""}><summary>جدول أوزان الحديد</summary><table class="wt"><tr><th>القطر</th><th>كغ بالمتر</th><th>وزن قضيب ${N(f(bar))} م</th></tr>${DIA.filter(d=>+d[0]<=32).map(d=>`<tr${used.includes(+d[0])?' class="on"':""}><td>${N(d[1])}</td><td>${N(kgm(+d[0]).toFixed(3))}</td><td>${N(f(kgm(+d[0])*bar,1))} كغ</td></tr>`).join("")}</table></details>`:"";
+  $$("[data-qk]").forEach(e=>e.setAttribute("aria-pressed",num(S.o[e.dataset.qk])===num(e.dataset.q)));
+  compare(u);
+  $("#list").hidden=!has;$("#list").innerHTML=R.rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+  trk();
+  $("#acts").classList.toggle("off",!has);
+  if(has){$("#wa").href=waURL(lines());$("#self").href=waURL([`${R.item} ${f(R.main,R.dn)} ${u}`,link()])}else $("#wa").removeAttribute("href");
+}
+/* نص كامل بينفهم لحاله حتى لو ما انفتح الرابط */
+function lines(){const c=C[S.k],u=R.unit||c.u,un=x=>x.un?(x.un==="%"?"%":" "+x.un):"";
+  const dims=S.items.map((i,n)=>(S.items.length>1?`${c.multi} ${n+1}، `:"")+(c.seg?c.seg.find(q=>q[0]===i.m)[1]+": ":"الأبعاد: ")+c.fields(i.m).filter(x=>x.o||num(i[x.k])).map(x=>x.o?`${x.l} ${x.o.find(q=>q[0]===i[x.k])[1]}`:`${x.l} ${f(num(i[x.k]),3)}${un(x)}`).join("، "));
+  return[`${R.item}: ${f(R.main,R.dn)} ${u} (${R.ml})`,...dims,...R.rows.filter(r=>r[1]!=="—").map(r=>`${r[0]}: ${r[1]}`),"رقم تقديري، والمرجع مخططات ومواصفات المشروع.","",`افتح نفس الحسبة: ${link()}`]}
+const waURL=a=>"https://wa.me/?text="+encodeURIComponent(a.join("\n"));
+/* المقارنة: الأصفر دايماً حسبتك، والأسود دايماً المقاول */
+let Q="";
+function compare(u){
+  const p=num(S.con),el=$("#cmp"),d=$("#dif");Q="";
+  if(R.nocmp||!p||!(R.main>0)){d.hidden=true;el.hidden=true;return}
+  el.hidden=false;d.hidden=false;u=UN(S.k);
+  const near=x=>x>0&&Math.abs(p-x)/x<=.02,hi=Math.max(R.net,R.tot),lo=Math.min(R.net,R.tot),v=x=>f(x,R.dn)+" "+u,q=x=>N(f(x,R.dn))+" "+u,pc=(a,b)=>f(Math.abs(a-b)/b*100,1)+"%",W=S.k==="excav"||S.k==="compact"?"الانتفاش":"الهدر",soil=W==="الانتفاش";
+  let h,t,sh;
+  if(S.k==="steel"&&p>hi*100&&p<hi*1000*3){d.innerHTML=`<span>رقمه شكله بالكيلو</span><span data-kg>حوّله لطن</span>`;el.innerHTML=`<h3>${N(f(p))} طن؟</h3><p>الأقرب إنه الرقم بالكيلوغرام، يعني ${N(f(p/1000,3))} طن.</p><button class="lk" data-kg>حوّله لطن</button>`;return}
+  const far=p>hi*5||p<lo/5;
+  if(far){sh="الفرق كبير كتير";h="الفرق كبير كتير";t="قبل ما تسأله، راجع الوحدة والأبعاد عندك وعنده.";Q=`رقمك ${v(p)}، وحسبتي حوالي ${v(R.main)}. خلينا نتأكد من الوحدة والأبعاد: على شو حسبت؟`}
+  else if(near(R.tot)&&!near(R.net)&&S.k==="excav"){sh="قريب، بس بعد الانتفاش";h="رقمه بعد الانتفاش";t=`رقمه بيطابق الحجم على الشاحنة، مش حجم المخطط ${q(R.net)}.`;Q=`رقمك ${v(p)} قريب من الحجم بعد الانتفاش. القياس المعتمد عنا بالأرض ولا على الشاحنة؟`}
+  else if(near(R.tot)){sh="قريب من حسبتك";h="قريب من حسبتك";t=`بيطابق حسبتك ${R.tl}، ${q(R.tot)}.`;Q=`رقمك ${v(p)} قريب من حسبتي. كم نسبة ${W} اللي حطيتها؟`}
+  else if(near(R.net)){sh="قريب من الصافي";h=`قريب من ${R.nl}`;t=`بيطابق ${R.nl}، ${q(R.net)}.`;Q=soil?`رقمك ${v(p)} قريب من حسبتي. القياس المعتمد عنا قبل الانتفاش ولا بعده؟`:`رقمك ${v(p)} قريب من الصافي. حاسب الهدر فيه ولا بدون؟`}
+  else if(p>hi){sh=`أعلى بـ ${q(p-hi)}`;h=sh;t=`رقمه ${N(pc(p,hi))} فوق حسبتك ${R.tl}.`;Q=`حسبت الكمية ${v(hi)} ${R.tl}، ورقمك ${v(p)}. على أي أبعاد حسبت، وكم نسبة ${W} عندك؟`}
+  else if(p<lo){sh=`أقل بـ ${q(lo-p)}`;h=sh;t=`رقمه ${N(pc(p,lo))} تحت ${R.nl}.`;Q=`حسبت ${R.nl} ${v(lo)}، ورقمك ${v(p)}. في عنصر مش داخل بحسبتك، أو بُعد مختلف؟`}
+  else{sh="بين الرقمين";h="بين الرقمين";t=`فوق ${R.nl} بـ ${q(p-lo)}، وتحت حسبتك ${R.tl} بـ ${q(hi-p)}.`;Q=`رقمك ${v(p)}، وحسبتي بين ${v(lo)} و${v(hi)}. كم نسبة ${W} اللي حطيتها؟`}
+  d.innerHTML=`<span>${sh}</span><span>شو تسأله؟</span>`;
+  /* مقياس حقيقي: نفس المحور للتلاتة */
+  const a0=Math.min(p,lo),a1=Math.max(p,hi),pad=Math.max((a1-a0)*.35,a1*.02),mn=a0-pad,mx=a1+pad,X=z=>(z-mn)/(mx-mn)*100,cl=z=>Math.max(13,Math.min(87,z)),mid=X((lo+hi)/2);
+  el.innerHTML=`<h3>${h.startsWith("أعلى")||h.startsWith("أقل")?"الفرق وشو تسأله":h}</h3><p>${t}</p>${far?"":`<div class="axis num" aria-hidden="true"><i class="ln"></i><i class="bd" style="left:${X(lo)}%;width:${X(hi)-X(lo)}%"></i><i class="pn" style="left:${X(p)}%"></i><span class="a" style="left:${cl(X(p))}%" dir="rtl">المقاول ${N(f(p,R.dn))}</span><span class="b" style="left:${Math.max(24,Math.min(76,mid))}%" dir="rtl">حسبتك من ${N(f(lo,R.dn))} لـ ${N(f(hi,R.dn))}</span></div>`}
+  <div class="say"><div class="bub"><b>اسأله هيك</b><p>${Q}</p><button class="lk" id="cq">انسخ السؤال</button></div><img alt="" src="/calc-sabba-pointing.svg"></div><p class="rng">ممكن الفرق يكون من طريقة القياس، فراجعوا الطريقة المعتمدة بمشروعكم.</p>`;
+}
+/* ---------- الرسم الحي ---------- */
+const VW=340,VH=178;
+const cmz=(v,d)=>v>0?v:d;
+function lab(x,y,k,name,val,un){const t=val?`${val}${un?" "+un:""}`:name,w=Math.max(34,[...t].length*7.6+16),on=foc===k;
+  x=Math.max(w/2+4,Math.min(VW-w/2-4,x));return`<g data-foc="${k}"><rect x="${x-w/2}" y="${y-12}" width="${w}" height="24" rx="12" fill="${on?"#111":"#fff"}" stroke="#111" stroke-width="${on||!val?0:1.500}"/><text x="${x}" y="${y+4.600}" text-anchor="middle" direction="rtl" fill="${on?"#fff":val?"#111":"#595959"}">${esc(t)}</text></g>`}
+const L_=(x1,y1,x2,y2,w=1.5,c="#111")=>`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
+const poly=(p,fill,w=2.5)=>`<path d="M${p.map(q=>q.map(z=>z.toFixed(1)).join(" ")).join("L")}Z" fill="${fill}" stroke="#111" stroke-width="${w}" stroke-linejoin="round"/>`;
+function dimH(x1,x2,y,t){return L_(x1,y,x2,y)+L_(x1-3,y+4,x1+3,y-4,2)+L_(x2-3,y+4,x2+3,y-4,2)+t}
+function dimV(y1,y2,x,t){return L_(x,y1,x,y2)+L_(x-3,y1+4,x+3,y1-4,2)+L_(x-3,y2+4,x+3,y2-4,2)+t}
+function draw(){
+  const i=S.items[act]||S.items[0],c=C[S.k],fl=Object.fromEntries(c.fields(i.m).map(x=>[x.k,x])),n=k=>num(i[k]);
+  const lb=(x,y,k,name)=>lab(x,y,k,name||fl[k].l,n(k)?f(n(k),3):"",fl[k].un);
+  let o="";
+  if(S.k==="concrete"&&i.m!=="circ"){
+    const D={slab:[8,6,.25],foot:[3,3,1],beam:[6,.5,.9],col:[.5,.5,2.2]}[i.m],s=i.m==="slab"||i.m==="foot"?[1,1,.01]:i.m==="beam"?[1,.01,.01]:[.01,.01,1];
+    let d=["a","b","h"].map((k,z)=>cmz(n(k)*s[z],D[z]));const M=Math.max(...d);d=d.map((v,z)=>Math.max(v,M*(z===2&&i.m!=="col"?.09:.16)));
+    const [a,b,h]=d,P0=(x,y,z)=>[(x-y)*.866,(x+y)*.42-z],W=(a+b)*.866,H=(a+b)*.42+h,k=Math.min(224/W,(i.m==="col"?128:112)/H),ox=VW/2-(a-b)*.866/2*k,oy=(VH-H*k)/2+h*k-(i.m==="col"?6:9),P=(x,y,z)=>{const q=P0(x,y,z);return[ox+q[0]*k,oy+q[1]*k]};
+    const T=S.trk||[],done=sumT(T),fr=S.trk?Math.min(done/(R.tot||1),1):1;
+    o+=poly([P(0,b,0),P(a,b,0),P(a,b,h),P(0,b,h)],"#fff")+poly([P(a,b,0),P(a,0,0),P(a,0,h),P(a,b,h)],"#e4e4e0")+poly([P(0,0,h),P(a,0,h),P(a,b,h),P(0,b,h)],fr>=1?"#FFD60A":"#fff");
+    if(fr>0&&fr<1)o+=poly([P(0,0,h),P(a*fr,0,h),P(a*fr,b,h),P(0,b,h)],"#FFD60A",1.5);
+    const p=P(a/2,b,0),q=P(a,b/2,0),r=P(0,b,h/2);
+    o+=lb(p[0]-20,Math.min(p[1]+17,VH-14),"a")+lb(q[0]+26,Math.min(q[1]+17,VH-14),"b")+lb(r[0]-34,r[1]-(i.m==="col"||i.m==="foot"?0:12),"h");
+  }else if(S.k==="concrete"){
+    const d=cmz(n("d")/100,.6),h=cmz(n("h"),3),k=Math.min(110/h,150/d),w=Math.max(d*k,26),H=Math.max(h*k,24),x=VW/2,y=(VH-H)/2+6,e=Math.max(w*.17,5);
+    o+=`<path d="M${x-w/2} ${y}V${y+H}A${w/2} ${e} 0 0 0 ${x+w/2} ${y+H}V${y}" fill="#fff" stroke="#111" stroke-width="2.5"/><ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="${e}" fill="#FFD60A" stroke="#111" stroke-width="2.5"/>`+dimV(y,y+H,x-w/2-16,lb(x-w/2-56,y+H/2,"h"))+lb(x+w/2+46,y,"d");
+  }else if(S.k==="steel"&&i.m==="mesh"){
+    const a=cmz(n("a"),10),b=cmz(n("b"),7),k=Math.min(210/a,112/b),w=Math.max(a*k,40),h=Math.max(b*k,34),x=(VW-w)/2+16,y=14,sp=n("s")/100,cv=5,nx=Math.min(sp?up((a-2*n("c")/100)/sp)+1:12,22),ny=Math.min(sp?up((b-2*n("c")/100)/sp)+1:8,14);
+    o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#111" stroke-width="2.5"/>`;
+    for(let z=0;z<ny;z++){const yy=y+cv+(h-2*cv)*(ny>1?z/(ny-1):.5);o+=L_(x+cv,yy,x+w-cv,yy,3.4)+L_(x+cv,yy,x+w-cv,yy,1.6,"#FFD60A")}
+    if(i.way!=="1")for(let z=0;z<nx;z++){const xx=x+cv+(w-2*cv)*(nx>1?z/(nx-1):.5);o+=L_(xx,y+cv,xx,y+h-cv,1.6)}
+    o+=dimH(x,x+w,y+h+20,lb(x+w/2,y+h+20,"a"))+dimV(y,y+h,x-18,lb(x-40,y+h/2,"b"))+lab(x+w/2,y+h/2,"s","التباعد",n("s")?"كل "+f(n("s")):"","سم");
+  }else if(S.k==="steel"&&i.m==="stir"){
+    const b=cmz(n("b"),30),h=cmz(n("h"),50),k=Math.min(80/b,116/h),w=Math.max(b*k,26),H=Math.max(h*k,26),x=64,y=(150-H)/2+4,cv=Math.max(4,Math.min(n("c")*k,w/4,H/4));
+    o+=`<rect x="${x}" y="${y}" width="${w}" height="${H}" fill="#e4e4e0" stroke="#111" stroke-width="2.5"/><rect x="${x+cv}" y="${y+cv}" width="${w-2*cv}" height="${H-2*cv}" rx="4" fill="#fff" stroke="#111" stroke-width="5"/><rect x="${x+cv}" y="${y+cv}" width="${w-2*cv}" height="${H-2*cv}" rx="4" fill="none" stroke="#FFD60A" stroke-width="2.200"/>`+L_(x+cv,y+cv,x+cv+10,y+cv+11,3);
+    o+=lb(x-24,y+H/2,"h","الارتفاع")+lb(x+w/2,Math.min(y+H+20,VH-14),"b","العرض");
+    const X=182,WW=138,Y=52,HH=54,m=n("s")&&n("L")?Math.min(up(n("L")*100/n("s"))+1,20):10;
+    o+=`<rect x="${X}" y="${Y}" width="${WW}" height="${HH}" fill="#fff" stroke="#111" stroke-width="2.5"/>`;for(let z=0;z<m;z++){const xx=X+6+(WW-12)*(m>1?z/(m-1):.5);o+=L_(xx,Y+5,xx,Y+HH-5,3.2)+L_(xx,Y+5,xx,Y+HH-5,1.4,"#FFD60A")}
+    o+=dimH(X,X+WW,Y+HH+22,lb(X+WW/2,Y+HH+22,"L","الطول"))+lab(X+WW/2,Y-20,"s","التباعد",n("s")?"كل "+f(n("s")):"","سم");
+  }else if(S.k==="steel"){
+    const m=Math.max(1,Math.min(n("n")||5,9)),y0=86-m*6;for(let z=0;z<m;z++)o+=L_(40,y0+z*12,300,y0+z*12,8)+L_(40,y0+z*12,300,y0+z*12,4.500,"#FFD60A");
+    o+=dimH(40,300,Math.min(y0+m*12+14,154),lb(170,Math.min(y0+m*12+14,154),"L"))+lab(170,Math.max(y0-22,14),"n","العدد",n("n")?"العدد "+f(n("n"),0):"","");
+  }else if(S.k==="block"){
+    const Lw=cmz(n("L"),10),h=cmz(n("h"),3),asp=Math.max(1.3,Math.min(Lw/h,2.6)),H=Math.min(112,236/asp),w=H*asp,x=(VW-w)/2+16,y=14,r=Math.max(4,Math.min(Math.round(h/.2),12)),bh=H/r,bw=bh*2.1;
+    o+=`<clipPath id="wl"><rect x="${x}" y="${y}" width="${w}" height="${H}"/></clipPath><rect x="${x}" y="${y}" width="${w}" height="${H}" fill="#FFD60A"/><g clip-path="url(#wl)">`;
+    for(let z=0;z<=r;z++){o+=L_(x,y+z*bh,x+w,y+z*bh,1.3);if(z<r)for(let q=x+(z%2?bw/2:bw);q<x+w;q+=bw)o+=L_(q,y+z*bh,q,y+z*bh+bh,1.3)}o+="</g>";
+    const fr=Math.min(n("op")/(Lw*h),.6);if(n("op")){const ww=Math.sqrt(fr*w*H*1.2),hh=Math.min(fr*w*H/ww,H*.8);o+=`<rect x="${x+(w-ww)/2}" y="${y+(H-hh)/2}" width="${ww}" height="${hh}" fill="#fff" stroke="#111" stroke-width="2.5"/>`+lab(x+w/2,y+H/2,"op","فتحات",f(n("op")),"م²")}
+    o+=`<rect x="${x}" y="${y}" width="${w}" height="${H}" fill="none" stroke="#111" stroke-width="2.5"/>`+dimH(x,x+w,y+H+22,lb(x+w/2,y+H+22,"L","الطول"))+dimV(y,y+H,x-18,lb(x-40,y+H/2,"h"));
+  }else if(S.k==="excav"){
+    const x0=i.m==="tr"?0:n("x"),b=cmz(n("b"),4)+2*x0,h=cmz(n("h"),2),sl=n("sl"),top=b+2*sl*h,k=Math.min(230/top,84/h),bw=Math.max(b*k,34),H=Math.max(h*k,26),tw=Math.min(bw+2*sl*H,280),cx=VW/2,y=34,l=cx-tw/2,rr=cx+tw/2,bl=cx-bw/2,br=cx+bw/2;
+    o+=`<path d="M0 ${y}H${l}L${bl} ${y+H}H${br}L${rr} ${y}H${VW}V${VH}H0Z" fill="#e4e4e0"/>`+poly([[l,y],[rr,y],[br,y+H],[bl,y+H]],"#FFD60A")+L_(0,y,l,y,2.5)+L_(rr,y,VW,y,2.5);
+    o+=dimH(bl,br,Math.min(y+H+22,VH-16),lb(cx,Math.min(y+H+22,VH-16),"b",i.m==="tr"?"عرض القاع":"العرض"))+dimV(y,y+H,cx,lb(cx,y+H/2,"h"))+lab(VW-62,y-17,"a",i.m==="tr"?"طول الخندق":"الطول",n("a")?"بطول "+f(n("a")):"","م");
+    if(sl)o+=lab(Math.max(l-4,34),y+H/2+4,"sl","الميل",f(sl)+" لكل 1","");
+  }else if(i.m==="chk"){
+    const p=R.main,q=n("req"),lo=80,hi=105,X=z=>24+Math.max(0,Math.min(1,(z-lo)/(hi-lo)))*292;
+    o+=`<rect x="24" y="78" width="292" height="24" rx="6" fill="#fff" stroke="#111" stroke-width="2.5"/>`;if(q)o+=`<rect x="${X(q)}" y="79.300" width="${Math.max(0,314.7-X(q))}" height="21.400" fill="#FFD60A"/>`+L_(X(q),70,X(q),110,2.5);
+    [80,85,90,95,100,105].forEach(z=>o+=`<text x="${X(z)}" y="124" text-anchor="middle">${z}</text>`);o+=lab(q?X(q):170,150,"req","المطلوب",q?"المطلوب "+f(q,1)+"%":"","");
+    if(p)o+=L_(X(p),56,X(p),106,5)+lab(X(p),42,"_","",f(p,1)+"%","");
+  }else{
+    const t=cmz(n("t"),.6),ly=n("ly")/100,m=ly?Math.max(1,Math.min(up(t/ly),10)):3,H=94,y=22;for(let z=0;z<m;z++)o+=`<rect x="74" y="${y+z*H/m}" width="230" height="${H/m}" fill="${z%2?"#fff":"#FFD60A"}" stroke="#111" stroke-width="2"/>`;
+    o+=dimV(y,y+H,56,lb(38,y+H/2,"t","السماكة"))+lb(189,y+H+24,"a","المساحة")+(ly?lab(189,y+H/2,"ly","",up(t/ly)>1?`${f(up(t/ly),0)} طبقات`:"طبقة وحدة",""):lab(189,y+H/2,"ly","سماكة الطبقة","",""));
+  }
+  return`<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="رسم ${c.t}">${o}</svg>`;
+}
+/* ---------- عدّاد الشاحنات: للصب وللحفر ---------- */
+const sumT=a=>a.reduce((q,t)=>q+(t.rj?0:num(t.v)),0);
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+function trk(){
+  const el=$("#trk"),ok=(S.k==="concrete"||S.k==="excav")&&R.main>0&&num(S.o.truck)>0,ex=S.k==="excav";el.hidden=!ok;if(!ok)return;
+  if(!S.trk){el.innerHTML=`<button class="st" data-t="go"><span><b>${ex?"يوم الحفر؟ عدّ النقلات":"يوم الصب؟ عدّ الشاحنات"}</b><small>كبسة لكل شاحنة، وبتعرف كم باقي</small></span><b aria-hidden="true">‹</b></button>`;return}
+  if(el.contains(document.activeElement)&&document.activeElement.dataset.tv!=null&&el.querySelector(".hd")){trkHead(el);return}
+  el.innerHTML=`<div class="hd"></div><div class="pg"><i></i></div><p style="margin:0;font-size:15px;line-height:1.7"></p><button class="plus" data-t="add">+ ${ex?"طلعت شاحنة":"وصلت شاحنة"}</button>${S.trk.map((t,n)=>({t,n})).reverse().map(({t,n})=>`<div class="tr"><span>${n+1}، الساعة ${N(hm(t.t))}${n?` <span style="color:#595959">بعد ${Math.max(0,Math.round((t.t-S.trk[n-1].t)/6e4))} د</span>`:""}</span>${t.rj?`<button class="lk" data-rj="${n}">مرفوضة، رجّعها</button>`:`<button class="lk" data-rj="${n}">رفض</button><div class="in"><input data-tv="${n}" inputmode="decimal" aria-label="حمولة الشاحنة ${n+1}" value="${esc(t.v)}"><em>م³</em></div>`}</div>`).join("")}<div class="links">${S.trk.length?`<button class="lk" data-t="undo">احذف آخر وحدة</button>`:"<span></span>"}<button class="lk" data-t="end">سكّر العدّاد</button></div>`;trkHead(el);
+}
+function trkHead(el){const done=sumT(S.trk),left=R.tot-done,c=num(S.o.truck),ex=S.k==="excav";
+  el.querySelector(".hd").innerHTML=`${ex?"طلع":"وصل"} ${N(f(done))} من ${N(f(R.tot))} م³`;el.querySelector(".pg i").style.width=Math.min(done/R.tot*100,100)+"%";
+  el.querySelector("p").innerHTML=left>.005?`باقي ${N(f(left))} م³، يعني ${up(left/c)===1?(left<c-.005?"شاحنة وحدة مش مليانة":"شاحنة وحدة"):`${N(f(up(left/c),0))} شاحنات`}.`:`وصلت لكمية الحسبة${left<-.005?`، وزيادة ${N(f(-left))} م³`:""}.`}
+const keepT=()=>store.set("cb-calc-trk",S.trk?{s:clean(S),t:S.trk}:null);
+/* ---------- بطاقة صورة: بلا رقم المقاول ---------- */
+async function card(){
+  const W=1080,H=1350,cv=document.createElement("canvas"),x=cv.getContext("2d");cv.width=W;cv.height=H;const A='"Noto Sans Arabic","Noto Sans",sans-serif';
+  try{await Promise.all([400,700,900].map(w=>document.fonts.load(`${w} 40px "Noto Sans Arabic"`,"حسبة")).concat(document.fonts.load('900 40px "Noto Sans"',"12")))}catch(_){}
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.strokeStyle="#ececec";x.lineWidth=2;for(let z=0;z<=H;z+=54){x.beginPath();x.moveTo(0,z);x.lineTo(W,z);x.moveTo(z,0);x.lineTo(z,H);x.stroke()}
+  const tx=(t,px,py,w,sz,al,col="#111",dir="rtl")=>{x.direction=dir;x.textAlign=al;x.fillStyle=col;x.font=`${w} ${sz}px ${A}`;x.fillText(t,px,py)};
+  const i=S.items[0],sg=C[S.k].seg&&S.items.length===1?C[S.k].seg.find(q=>q[0]===i.m)[1]:"";
+  tx("civil bites",70,110,900,44,"left","#111","ltr");tx(C[S.k].t+(sg?"، "+sg:""),W-70,112,900,52,"right");
+  const of=foc,oa=act,ot=S.trk;foc="";act=0;S.trk=null;const box=document.createElement("div");box.innerHTML=draw();foc=of;act=oa;S.trk=ot;
+  const sv=box.firstChild,ts=[...sv.querySelectorAll("text")].map(t=>({t:t.textContent,x:+t.getAttribute("x"),y:+t.getAttribute("y")}));sv.querySelectorAll("text").forEach(t=>t.remove());
+  sv.setAttribute("xmlns","http://www.w3.org/2000/svg");sv.setAttribute("width",940);sv.setAttribute("height",492);
+  const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv.outerHTML)});
+  x.fillStyle="#FFD60A";x.fillRect(70,160,940,240);x.strokeStyle="#111";x.lineWidth=5;x.strokeRect(70,160,940,240);
+  tx(R.nocmp?R.item:"الكمية",W-104,258,700,42,"right");tx(R.nocmp&&R.sl?R.sl:R.ml,W-104,330,400,36,"right");
+  const u=R.unit||C[S.k].u,nn=f(R.main,R.dn);tx(nn,104,332,900,136,"left","#111","ltr");const w=x.measureText(nn).width;tx(u,104+w+20,332,700,48,"left");
+  const DW=740,DH=DW*VH/VW,DX=(W-DW)/2,DY=430,k=DW/VW;if(im.naturalWidth)x.drawImage(im,DX,DY,DW,DH);ts.forEach(t=>tx(t.t,DX+t.x*k,DY+t.y*k,700,13*k,"center"));
+  R.rows.filter(r=>r[1]!=="—").slice(0,4).forEach((r,n)=>{const y=888+n*72;tx(r[0],W-80,y,400,34,"right");tx(r[1],80,y,700,34,"left");x.fillStyle="#d4d4d4";x.fillRect(70,y+22,940,2)});
+  const as=C[S.k].opts.filter(q=>!q.o&&q.un&&num(S.o[q.k])&&!(S.k==="block"&&(q.k==="mr"||(i.pl==="0"&&(q.k==="th"||q.k==="pw"))))).slice(0,3).map(q=>`${q.l} ${f(num(S.o[q.k]))}${q.un==="%"?"%":" "+q.un}`).join("، ");
+  if(as&&!R.nocmp)tx("على فرض: "+as,W/2,1196,700,28,"center");
+  tx("رقم تقديري، والمرجع المخططات ومواصفات المشروع",W/2,1246,400,27,"center","#595959");tx("civilbites.pages.dev/calculators",W/2,1304,700,32,"center","#111","ltr");
+  const url=cv.toDataURL("image/png"),el=$("#shot");let file=null;try{file=new File([await(await new Promise(r=>cv.toBlob(r,"image/png"))).arrayBuffer()],"civilbites-hisba.png",{type:"image/png"})}catch(_){}
+  const can=file&&navigator.canShare&&navigator.canShare({files:[file]});
+  el.innerHTML=`<img alt="بطاقة النتيجة" src="${url}"><div><p>اضغط مطوّل على الصورة لتحفظها. رقم المقاول مش عليها.</p><div class="bt">${can?`<button data-s="go">شاركها</button>`:""}<button data-s="x">رجوع</button></div></div>`;el.hidden=false;
+  el.onclick=async e=>{const b=e.target.closest("[data-s]");if(!b)return;if(b.dataset.s==="go"){try{await navigator.share({files:[file]})}catch(_){}}else{el.hidden=true;el.innerHTML=""}};
+}
+/* ---------- تنقّل وأحداث ---------- */
+function open(s,push=true){S=s;act=0;foc="";$("#home").hidden=true;$("#calc").hidden=false;$("#back").hidden=false;$("#savebox").hidden=true;$("#det").open=false;form();scrollTo(0,0);if(push)try{history.pushState({c:1},"")}catch(_){}track("open","calc/"+s.k)}
+function home(){S=null;$("#home").hidden=false;$("#calc").hidden=true;$("#back").hidden=true;list();scrollTo(0,0)}
+const live=()=>{const d=store.get("cb-calc-trk",null),s=d&&d.s&&safe(d.s);if(!s||!Array.isArray(d.t))return null;s.trk=d.t.slice(0,300).filter(t=>t&&isFinite(t.t)).map(t=>({t:+t.t,v:String(num(t.v)),rj:t.rj?1:0}));return s};
+function list(){
+  $("#savedS").hidden=!saved.length;
+  $("#saved").innerHTML=saved.map((s,n)=>`<div class="sv"><button data-open="${n}"><b>${esc(s.name)}</b><small>${s.s&&C[s.s.k]?C[s.s.k].t:""}، ${esc(s.r)}</small></button><button class="x" data-del="${n}" aria-label="احذف ${esc(s.name)}">×</button></div>`).join("");
+  const l=live(),r=$("#run");r.hidden=!l;if(l){const t=C[l.k].run(l).tot,dn=sumT(l.trk);r.innerHTML=`<span>العدّاد شغال<br><small>${N(f(dn))} من ${N(f(t))} م³</small></span><span>كمّل ‹</span>`}
+}
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1900)};
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(_){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
+const link=()=>{const d=clean(S);delete d.con;const b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");return"https://civilbites.pages.dev/calculators?s="+b};
+let kind="concrete";
+const first=()=>{const e=$("#form input");if(e)e.focus({preventScroll:true})};
+function hgo(){const s=fresh(kind);s.con=/^[\d.,\u0660-\u066C\u06F0-\u06F9]{0,12}$/.test($("#hcon").value.trim())?$("#hcon").value.trim():"";if(!num(s.con)){$("#hcon").focus();return toast("اكتب رقمه أول")}open(s);first()}
+document.addEventListener("click",async e=>{
+  if(e.target.closest("#wa[href]")&&S)return track("wa","calc/"+S.k);
+  const fg=e.target.closest("[data-foc]");if(fg&&S){const x=$(`[data-i="${act}"] [data-f="${fg.dataset.foc}"]`);return x&&x.focus()}
+  const t=e.target.closest("button,[data-kg]");if(!t)return;const d=t.dataset;
+  if(d.kind){kind=d.kind;$$("[data-kind]").forEach(b=>b.setAttribute("aria-pressed",b===t));$("#hu").textContent=UN(kind);return}
+  if(t.id==="hgo")return hgo();
+  if(t.id==="run"){const l=live();if(l){open(l);$("#trk").scrollIntoView({block:"center"})}return}
+  if(d.go)return open(fresh(d.go));
+  if(d.open!=null){const s=safe(saved[d.open].s);return s&&open(s)}
+  if(d.del!=null){saved.splice(d.del,1);store.set("cb-calc-saved",saved);return list()}
+  if(t.id==="back"){try{if(history.state&&history.state.c)return history.back()}catch(_){}return home()}
+  if(!S)return;const c=C[S.k],box=t.closest(".item");
+  if(d.kg!=null||e.target.closest("#dif")&&$("#dif [data-kg]")){S.con=String(+(num(S.con)/1000).toFixed(3));$("#con").value=S.con;return calc()}
+  if(t.id==="dif")return $("#cmp").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  if(t.id==="cq"){const ok=await copy(Q);return toast(ok?"انتسخ السؤال":"ما قدرنا ننسخ من هالمتصفح")}
+  if(d.sure!=null){OK[gk(G[0])]=1;return calc()}
+  if(d.fix!=null){const g=G[0],v=String(g.fix);if(g.where==="f")S.items[g.n][g.x.k]=v;else S.o[g.x.k]=v;return form()}
+  if(d.rj!=null){const z=S.trk[d.rj];z.rj=z.rj?0:1;keepT();return calc()}
+  if(d.t){if(d.t==="go")S.trk=[];if(d.t==="add"){const left=R.tot-sumT(S.trk),cap=num(S.o.truck);S.trk.push({t:Date.now(),v:f(left>.005?Math.min(cap,left):cap).replace(/,/g,"")})}if(d.t==="undo")S.trk.pop();if(d.t==="end")S.trk=null;keepT();if(d.t==="go")track("open","calc/trk");return calc()}
+  if(d.m){act=+box.dataset.i;const i=S.items[act];const n={m:d.m};if(i.dia)n.dia=i.dia;fix(S.k,n);S.items[act]=n;return form()}
+  if(t.id==="add"){const l=S.items[S.items.length-1],i={m:l.m};if(l.dia)i.dia=l.dia;fix(S.k,i);S.items.push(i);act=S.items.length-1;form();$$("#form .item").pop().scrollIntoView({block:"center"});return}
+  if(d.rm!=null){S.items.splice(box.dataset.i,1);act=0;return form()}
+  if(t.id==="ex"){const m=S.items[0].m,x=S.k==="compact"&&m==="chk"?c.ex2:c.ex;S=safe({k:S.k,...JSON.parse(JSON.stringify(x))});form();scrollTo(0,0);return toast("هاد مثال، بدّل الأرقام بأرقامك")}
+  if(d.as){const D=$("#det");D.open=true;const e=$(`[data-o="${d.as}"]`);e.closest(".fl").scrollIntoView({block:"center"});e.focus({preventScroll:true});e.select&&e.select();return}
+  if(d.qk){e.preventDefault();S.o[d.qk]=d.q;$(`[data-o="${d.qk}"]`).value=d.q;return calc()}
+  if(t.id==="txt"){const ok=await copy(lines().join("\n"));track("share","calc/"+S.k,"text");return toast(ok?"انتسخت النتيجة كاملة":"ما قدرنا ننسخ من هالمتصفح")}
+  if(t.id==="card"){track("share","calc/"+S.k,"card");return card()}
+  if(t.id==="bill"){const L=R.nocmp?[[R.item,"%",R.main]]:R.bill||[[R.item,c.u,R.net]];const ok=await copy(L.map(r=>[r[0],r[1],(+r[2]).toFixed(Math.max(R.dn,2)),"كمية صافية من الأبعاد"].slice(0,R.nocmp?3:4).join("\t")).join("\n"));track("share","calc/"+S.k,"bill");return toast(ok?"انتسخت الكمية الصافية كسطر. الصقها بالإكسل":"ما قدرنا ننسخ من هالمتصفح")}
+  if(t.id==="save"){$("#savebox").hidden=false;$("#sname").value="";$("#sname").focus();return}
+  if(t.id==="sok"){const n=$("#sname").value.trim()||c.t+" "+(saved.length+1);saved.unshift({name:n,s:clean(S),r:f(R.main,R.dn)+" "+(R.unit||c.u)});saved=saved.slice(0,20);const ok=store.set("cb-calc-saved",saved);$("#savebox").hidden=true;track("save","calc/"+S.k);return toast(ok?"انحفظت بحساباتي":"انحفظت لحد ما تسكّر الصفحة")}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="hcon")hgo()});
+document.addEventListener("focusin",e=>{if(!S)return;const d=e.target.dataset||{};if(d.f){act=+e.target.closest(".item").dataset.i;foc=d.f}else foc="";$("#draw").innerHTML=draw()});
+document.addEventListener("input",e=>{if(!S)return;const t=e.target,d=t.dataset;
+  if(d.f)S.items[t.closest(".item").dataset.i][d.f]=t.value;
+  else if(d.tv!=null){S.trk[d.tv].v=t.value;keepT()}
+  else if(d.o){S.o[d.o]=t.value;if(d.o==="soil"&&t.value!=="me"){S.o.sw=String(parseInt(t.value));$('[data-o="sw"]').value=S.o.sw}if(d.o==="sw"&&S.o.soil){S.o.soil="me";$('[data-o="soil"]').value="me"}}
+  else if(t.id==="con")S.con=t.value;else return;
+  hot0=d.f?"f"+t.closest(".item").dataset.i+d.f:d.o?"o0"+d.o:null;clearTimeout(hotT);hotT=setTimeout(()=>{hot0=null;if(S)calc()},700);calc()});
+document.addEventListener("focusout",()=>{if(hot0){hot0=null;clearTimeout(hotT);if(S)calc()}});
+addEventListener("popstate",()=>{if(S)home()});
+list();
+/* يرجّع الحسبة إذا تحدّثت المعاينة */
+const hot=window.claude&&window.claude.hot;if(hot){hot.snapshot&&hot.snapshot(()=>S?clean(S):null);hot.ready&&hot.ready(d=>{const s=safe(d);if(s)open(s,false)})}
+/* رابط مباشر: ?c=excav بيفتح حاسبة، و?s= بيفتح حسبة معبّاية، و&ex=1 بيعبّي مثال الريل */
+try{const q=new URLSearchParams(location.search),s=q.get("s"),k=q.get("c")||document.documentElement.dataset.c;
+  if(s){const d=safe(JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))))));if(d)open(d,false)}
+  else if(k&&Object.prototype.hasOwnProperty.call(C,k))open(q.has("ex")?safe({k,...C[k].ex}):fresh(k),false);
+  track("visit","calc",s?"shared":k||"")}catch(_){}
+</script>
+</body>
+</html>
