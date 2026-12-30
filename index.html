@@ -317,6 +317,11 @@ body.dr-open .toast.on{transform:none}
 .pact .ab .abl{display:inline!important}
 .tiles .pact .ab{flex:1 1 40%}
 .feat .card.open .pn{animation:none}
+/* 30/12: زر التحميل قبل التفاصيل ببطاقة رابط الرسالة، ومسافة التمرير من scroll-padding بس */
+.feat .pn{margin-top:6px}
+.feat,.bar2,.req{scroll-margin-top:0!important}.cw{scroll-margin-top:4px!important}
+@media (max-width:345px){.bar2{gap:6px}.seg button{padding:0 8px;font-size:13px;gap:4px}.seg svg{width:15px;height:15px}}
+.cnt button{font:inherit;font-weight:900;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px;text-decoration-color:var(--y);min-height:44px;padding:0 2px}
 /* empty state actions */
 .eact{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .empty .clr3{min-height:48px;padding:0 18px;border:2px solid var(--k);border-radius:12px;font-weight:900;background:#fff}
@@ -598,6 +603,8 @@ const SUGGEST = ["هبوط","دمك","صب","حديد","شدة","تقرير"];
 const IAB = /Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(navigator.userAgent);
 if (IAB) $("iab").classList.add("on");
 
+const DL = IAB ? {go:"افتح الملف", ok:"انفتح الملف", all:"افتح الكل", allOk:"انفتحت الملفات"} : {go:"حمّل مجاناً", ok:"تم التحميل", all:"حمّل الكل", allOk:"تم التحميل"};
+if (IAB) ["dAll","dBar"].forEach(i => $(i).querySelector(".lb").textContent = DL.all);
 const sizeTxt = x => x.u ? "رابط" : (x.f.toUpperCase() + (x.kb ? " · " + (x.kb >= 1000 ? (x.kb/1000).toFixed(1)+" MB" : x.kb+" KB") : ""));
 const I = {
   save:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></svg>',
@@ -638,14 +645,15 @@ function makeCard(x, inFeat){
         ${lk ? `<div class="licon" aria-hidden="true">${ICONS[x.id] || ICONS.def}</div>`
              : `<button class="thumbb" type="button" tabindex="-1" aria-hidden="true" data-tgl><img class="thumb" src="thumb-${x.id}.webp" alt="أول صفحة من ${esc(x.t)}" width="86" height="121" loading="${inFeat ? "eager" : "lazy"}" decoding="async" draggable="false"></button>`}
       </div>
-      ${pn}
+      ${inFeat ? "" : pn}
       <div class="acts">
         ${lk ? `<a class="dl" href="${x.u}" target="_blank" rel="noopener"><span class="lb">افتح الموقع</span></a>`
-             : `<a class="dl" href="${href}" ${IAB ? 'target="_blank" rel="noopener"' : `download="${x.id}.${x.f}"`} data-lb="حمّل مجاناً"><span class="fill"></span><span class="lb">حمّل مجاناً</span></a>`}
+             : `<a class="dl" href="${href}" ${IAB ? 'target="_blank" rel="noopener"' : `download="${x.id}.${x.f}"`} data-lb="${DL.go}"><span class="fill"></span><span class="lb">${DL.go}</span></a>`}
         <a class="wa" href="${waHref(x)}" target="_blank" rel="noopener" data-id="${id}" aria-label="ابعت ${esc(x.t)} عالواتساب">${I.wa}</a>
         ${lk ? shBtn : (exp ? "" : svBtn)}
       </div>
       ${lk ? "" : `<div class="after">شاركه مع زميل مهندس ممكن يستفيد، وتابع الحساب ليوصلك الجديد.</div>`}
+      ${inFeat ? pn : ""}
     </article>`;
   return cw;
 }
@@ -674,10 +682,17 @@ function compute(){
   const pass = x => (state.cat === "الكل" || catOf(x) === state.cat) &&
     (!alts.length || alts.every(a => a.some(w => x._hay.includes(w)))) &&
     !(featured && !term && x.id === featured);
-  let files = FILES_.filter(pass), links = LINKS.filter(pass);
+  let files = FILES_.filter(pass), links = LINKS.filter(pass), near = false;
+  /* ما في ملف بكل الكلمات: اعرض يلي بيطابق أكتر عدد منها (كلمة من حرفين بتنحسب بس إذا إلها مرادف، متل «صب») */
+  if (!files.length && !links.length && toks.length > 1){
+    const big = alts.filter((a, i) => toks[i].length > 2 || a.length > 1);
+    const sc = x => state.cat === "الكل" || catOf(x) === state.cat ? big.filter(a => a.some(w => (w.length > 2 || toks.includes(w)) && x._hay.includes(w))).length : 0;
+    const top = Math.max(0, ...ALL.map(sc));
+    if (top){ near = true; files = FILES_.filter(x => sc(x) === top); links = LINKS.filter(x => sc(x) === top); }
+  }
   if (state.sort === "az"){ files.sort(azCmp); links.sort(azCmp); }
   else files.sort((a,b) => a._rank < b._rank ? 1 : -1);
-  return {files, links, flat: [...new Set(alts.flat())]};
+  return {files, links, near, flat: [...new Set(alts.flat())]};
 }
 function hl(text, words){
   if (!words.length) return esc(text);
@@ -716,7 +731,7 @@ function countTxt(nf, nl){
 }
 let firstRender = true;
 function render(){
-  const {files, links, flat} = compute();
+  const {files, links, near, flat} = compute();
   const showSec = files.length > 0 && links.length > 0;
   const want = files.map(x => cards.get(x.id)); if (showSec) want.push(secEl); links.forEach(x => want.push(cards.get(x.id)));
   const wantSet = new Set(want);
@@ -729,7 +744,8 @@ function render(){
     [...files, ...links].forEach(x => { const t = cards.get(x.id).querySelector(".tgl,.ttl"); if (t) t.innerHTML = hl(x.t, flat); });
     const emp = !want.length; $("empty").classList.toggle("on", emp);
     const ct = countTxt(files.length, links.length);
-    if ($("cnt").textContent !== ct) $("cnt").textContent = ct;
+    if (near) $("cnt").innerHTML = `ما في ملف بكل كلماتك. الأقرب: ${ct}، أو <button type="button" id="nearReq">اطلب هالملف</button>`;
+    else if ($("cnt").textContent !== ct) $("cnt").textContent = ct;
   };
   if (firstRender){ firstRender = false; apply();
     if (!RM.matches) want.slice(0,12).forEach((el,i) => el.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}], {duration:260, delay:i*40, easing:"ease-out", fill:"backwards"}));
@@ -788,7 +804,7 @@ function applyParams(initial){
   ["cat","sort","view"].forEach(k => { const v = p.get(k); if (v != null && VALID[k](v)) state[k] = v; else if (!initial) state[k] = DEF[k]; });
   $("clr").classList.toggle("on", !!q.value);
 }
-addEventListener("popstate", () => { applyParams(false); syncSeg(); syncChips(false); sugg.classList.remove("on"); render(); });
+addEventListener("popstate", () => { if ($("drawer").classList.contains("on")){ closeDrawer(); return; } applyParams(false); syncSeg(); syncChips(false); sugg.classList.remove("on"); render(); });
 
 /* search box */
 const sugg = $("sugg");
@@ -806,7 +822,9 @@ document.addEventListener("click", e => {
   q.value = k.textContent; if (k.closest("#emptyKws")){ state.cat = "الكل"; store.set("cbCat", "الكل"); syncChips(true); } sugg.classList.remove("on"); onQ(); writeQ(true);
 });
 $("emptyClr").addEventListener("click", () => { q.value = ""; state.cat = "الكل"; store.set("cbCat","الكل"); syncChips(true); onQ(); writeUrl("push"); });
-$("emptyReq").addEventListener("click", () => { const t = $("reqT"); t.value = q.value.trim(); $("req").scrollIntoView({block:"start", behavior: RM.matches ? "auto" : "smooth"}); setTimeout(() => t.focus({preventScroll:true}), 350); });
+const askFile = () => { const t = $("reqT"); t.value = q.value.trim(); $("req").scrollIntoView({block:"start", behavior: RM.matches ? "auto" : "smooth"}); setTimeout(() => t.focus({preventScroll:true}), 350); };
+$("emptyReq").addEventListener("click", askFile);
+$("cnt").addEventListener("click", e => { if (e.target.closest("#nearReq")) askFile(); });
 
 /* ---------- request a file + vote on the next one ---------- */
 /* لتغيير خيارات التصويت: عدّل VOTE (id ثابت لكل خيار، لأن الأصوات محفوظة عليه) */
@@ -904,14 +922,17 @@ function renderBag(){
 $("bl").addEventListener("click", e => { const r = e.target.closest("[data-rm]"); if (r) removeBag(r.dataset.rm); });
 $("bagChips").addEventListener("click", e => { const r = e.target.closest("[data-rm]"); if (r) removeBag(r.dataset.rm); });
 let lastFocus = null;
-function openDrawer(){ lastFocus = document.activeElement; renderBag(); $("ov").classList.add("on"); const d = $("drawer"); d.classList.add("on"); document.body.classList.add("dr-open"); d.setAttribute("aria-hidden","false"); d.style.transform = ""; setTimeout(() => $("dT").focus(), 30); }
+function openDrawer(){ if (!$("drawer").classList.contains("on")) try { history.pushState({...(history.state || {}), dr:1}, ""); } catch(_){}
+  lastFocus = document.activeElement; renderBag(); $("ov").classList.add("on"); const d = $("drawer"); d.classList.add("on"); document.body.classList.add("dr-open"); d.setAttribute("aria-hidden","false"); d.style.transform = ""; setTimeout(() => $("dT").focus(), 30); }
 function closeDrawer(){ const d = $("drawer"); if (!d.classList.contains("on")) return; d.classList.remove("on"); document.body.classList.remove("dr-open"); d.setAttribute("aria-hidden","true"); d.style.transform = ""; $("ov").classList.remove("on"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-$("bagOpen").addEventListener("click", openDrawer); $("ov").addEventListener("click", closeDrawer); $("dX").addEventListener("click", closeDrawer);
+/* الحقيبة إلها خطوة بسجل المتصفح: زر الرجوع بالتلفون بيسكّرها وما بيطلع من الصفحة */
+const dismissDrawer = () => { if ($("drawer").classList.contains("on") && history.state && history.state.dr) history.back(); else closeDrawer(); };
+$("bagOpen").addEventListener("click", openDrawer); $("ov").addEventListener("click", dismissDrawer); $("dX").addEventListener("click", dismissDrawer);
 /* drag the drawer down to close */
 (() => { let s = null; const d = $("drawer"), h = $("dh");
   h.addEventListener("pointerdown", e => { if (e.target.closest(".x")) return; s = {y:e.clientY, pid:e.pointerId}; h.setPointerCapture(e.pointerId); d.classList.add("drag"); });
   h.addEventListener("pointermove", e => { if (!s) return; const dy = Math.max(0, e.clientY - s.y); d.style.transform = `translateY(${dy}px)`; });
-  const end = e => { if (!s) return; const dy = e.clientY - s.y; s = null; d.classList.remove("drag"); if (dy > 90) closeDrawer(); else d.style.transform = ""; };
+  const end = e => { if (!s) return; const dy = e.clientY - s.y; s = null; d.classList.remove("drag"); if (dy > 90) dismissDrawer(); else d.style.transform = ""; };
   h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
 })();
 $("dShare").addEventListener("click", () => { if (!bag.length) return; shareUrl(location.origin + location.pathname + "#bag=" + bag.map(i => i.toLowerCase()).join(","), "ملفات من مكتبة Civil Bites", "تم نسخ رابط الحقيبة"); });
@@ -950,12 +971,12 @@ async function downloadAll(){
     } catch(_) {}
   }
   if (!ok){
-    if (ids.length > 1) toast("عم ينزّل ملفاتك واحد ورا الثاني");
+    if (ids.length > 1) toast(IAB ? "عم نفتح ملفاتك واحد ورا الثاني" : "عم ينزّل ملفاتك واحد ورا الثاني");
     for (const id of ids){ const x = FM[id], a = document.createElement("a"); a.href = (IAB ? "view" : "files") + "/" + x.id + "." + x.f; if (IAB) a.target = "_blank"; else a.download = x.id + "." + x.f; document.body.appendChild(a); a.click(); a.remove(); await sleep(700); }
   }
-  btns.forEach(b => { b.classList.remove("busy"); b.classList.add("done"); b.querySelector(".lb").innerHTML = I.check + "تم التحميل"; });
+  btns.forEach(b => { b.classList.remove("busy"); b.classList.add("done"); b.querySelector(".lb").innerHTML = I.check + DL.allOk; });
   vib(); dlAllBusy = false;
-  setTimeout(() => btns.forEach(b => { b.classList.remove("done"); b.querySelector(".lb").textContent = "حمّل الكل"; }), 5000);
+  setTimeout(() => btns.forEach(b => { b.classList.remove("done"); b.querySelector(".lb").textContent = DL.all; }), 5000);
 }
 $("dAll").addEventListener("click", downloadAll); $("dBar").addEventListener("click", downloadAll);
 function importBag(str){
@@ -989,7 +1010,7 @@ function openCard(idl){
 
 /* ---------- download button: short honest start indicator, then confirmation ---------- */
 function finishDl(a){
-  a.classList.remove("busy"); a.classList.add("done"); a.querySelector(".lb").innerHTML = I.check + "تم التحميل"; vib();
+  a.classList.remove("busy"); a.classList.add("done"); a.querySelector(".lb").innerHTML = I.check + DL.ok; vib();
   const af = a.closest(".card").querySelector(".after"); if (af) af.classList.add("on");
   clearTimeout(a._t); a._t = setTimeout(() => { a.classList.remove("done"); a.querySelector(".lb").textContent = a.dataset.lb; }, 6000);
 }
@@ -1068,7 +1089,7 @@ function findHit(h){
 }
 function openHash(){
   let h; try { h = decodeURIComponent(location.hash.slice(1)); } catch(_){ h = location.hash.slice(1); }
-  if (h.toLowerCase().startsWith("bag=")){ importBag(h.slice(4)); history.replaceState(null, "", location.pathname + location.search); h = ""; }
+  if (h.toLowerCase().startsWith("bag=")){ const bg = h.slice(4); history.replaceState(null, "", location.pathname + location.search); importBag(bg); h = ""; }
   const real = h && h !== "lib";
   const hit = real ? findHit(h) : null;
   featured = hit ? hit.id : null;
@@ -1088,7 +1109,7 @@ window.addEventListener("hashchange", openHash);
 /* ---------- keyboard, scroll, misc ---------- */
 document.addEventListener("keydown", e => {
   if (e.key === "Escape"){
-    if ($("drawer").classList.contains("on")) closeDrawer();
+    if ($("drawer").classList.contains("on")) dismissDrawer();
     else { const o = document.querySelector(".cw.open"); if (o) setOpen(o, false); else if (document.activeElement === q) q.blur(); }
   } else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){ e.preventDefault(); q.focus(); }
 });
@@ -1129,7 +1150,7 @@ document.addEventListener("click", e => {
   const g = t.closest(".tgl, [data-tgl]"); if (g && !g.closest(".cw.open")) track("open", cwId(g));
 }, true);
 let qT = null, qLast = "";
-const sendQ = () => { clearTimeout(qT); const v = q.value.trim().slice(0, 60); if (v.length < 2 || v === qLast) return; qLast = v; const r = compute(); track("search", v, r.files.length + r.links.length); };
+const sendQ = () => { clearTimeout(qT); const v = q.value.trim().slice(0, 60); if (v.length < 2 || v === qLast) return; qLast = v; const r = compute(); track("search", v, r.near ? 0 : r.files.length + r.links.length); };
 q.addEventListener("input", () => { clearTimeout(qT); qT = setTimeout(sendQ, 1500); });
 q.addEventListener("blur", sendQ);
 window.addEventListener("hashchange", () => { const h = hashNow(); if (h && h !== "lib" && !h.toLowerCase().startsWith("bag=")) track("hash", h, featured || "miss"); });
