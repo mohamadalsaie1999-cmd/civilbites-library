@@ -437,7 +437,7 @@ const cleanI=i=>Object.fromEntries(Object.entries(i).filter(([a])=>a!=="_"&&a!==
 function draft(k){const d=drafts[k],s=d&&safe(d);if(!s)return null;if(!s.items.some(i=>C[k].fields(i.m).some(x=>!x.o&&!x.opt&&i[x.k])))return null;s.alt={};for(const m in d.alt||{}){const z=safe({k,items:[{...d.alt[m],m}]});if(z&&z.items[0].m===m)s.alt[m]=z.items[0]}return s}
 /* شو ناقص بالاسم، بدل «عبّي الأبعاد» */
 function missing(){const c=C[S.k];for(const i of S.items){const l=c.fields(i.m).filter(x=>!x.o&&!x.opt&&!String(i[x.k]??"").trim()).map(x=>x.l);if(l.length)return l}return[]}
-const field=(x,v,at,at2="")=>`<label class="fl"${at2}>${x.l}<div class="in">${x.o?`<select ${at}="${x.k}">${x.o.map(q=>`<option value="${q[0]}"${q[0]===v?" selected":""}>${q[1]}</option>`).join("")}</select>`:`<input ${at}="${x.k}" inputmode="decimal" autocomplete="off" value="${esc(v??"")}"${x.ph?` placeholder="${x.ph}"`:""}>${x.un?`<em>${x.un}</em>`:""}`}</div>${x.q?`<span class="qk">${x.q.map(q=>`<button type="button" data-q="${q}" data-qk="${x.k}" aria-pressed="${num(v)===num(q)}">${N(q)}</button>`).join("")}</span>`:""}</label>`;
+const field=(x,v,at,at2="")=>`<label class="fl"${at2}>${x.l}<div class="in">${x.o?`<select ${at}="${x.k}">${x.o.map(q=>`<option value="${q[0]}"${q[0]===v?" selected":""}>${q[1]}</option>`).join("")}</select>`:`<input ${at}="${x.k}" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(v??"")}"${x.ph?` placeholder="${x.ph}"`:""}>${x.un?`<em>${x.un}</em>`:""}`}</div>${x.q?`<span class="qk">${x.q.map(q=>`<button type="button" data-q="${q}" data-qk="${x.k}" aria-pressed="${num(v)===num(q)}">${N(q)}</button>`).join("")}</span>`:""}</label>`;
 /* كل معادلة أو نسبة بتنقرا من الشمال لليمين حتى جوّا جملة عربية */
 const ltr=t=>String(t).replace(/Ø\d+|[\dπ][\d.,×÷−+=%\/π²\s]*[\d%²]|\d/g,m=>N(m));
 const UN=k=>k==="block"?"بلوكة":C[k].u;
@@ -626,8 +626,8 @@ async function card(){
   tx("رقم تقديري، والمرجع المخططات ومواصفات المشروع",W/2,1246,400,27,"center","#595959");tx("civilbites.pages.dev/calculators",W/2,1304,700,32,"center","#111","ltr");
   const url=cv.toDataURL("image/png"),el=$("#shot");let file=null;try{file=new File([await(await new Promise(r=>cv.toBlob(r,"image/png"))).arrayBuffer()],"civilbites-hisba.png",{type:"image/png"})}catch(_){}
   const can=file&&navigator.canShare&&navigator.canShare({files:[file]});
-  el.innerHTML=`<img alt="بطاقة النتيجة" src="${url}"><div><p>اضغط مطوّل على الصورة لتحفظها. رقم المقاول مش عليها.</p><div class="bt">${can?`<button data-s="go">شاركها</button>`:""}<button data-s="x">رجوع</button></div></div>`;el.hidden=false;
-  el.onclick=async e=>{const b=e.target.closest("[data-s]");if(!b)return;if(b.dataset.s==="go"){try{await navigator.share({files:[file]})}catch(_){}}else{el.hidden=true;el.innerHTML=""}};
+  el.innerHTML=`<img alt="بطاقة النتيجة" src="${url}"><div><p>اضغط مطوّل على الصورة لتحفظها. رقم المقاول مش عليها.</p><div class="bt">${can?`<button data-s="go">شاركها</button>`:""}<button data-s="x">رجوع</button></div></div>`;if(el.hidden)layer();el.hidden=false;
+  el.onclick=async e=>{const b=e.target.closest("[data-s]");if(!b)return;if(b.dataset.s==="go"){try{await navigator.share({files:[file]})}catch(_){}}else unlayer()};
 }
 /* ---------- ورقة A4 للطباعة أو PDF، وجدول كميات من كل الحسابات المحفوظة ---------- */
 const exOf=(k,m)=>{const c=C[k],z=m&&c.ex[m]?m:Object.keys(c.ex)[0];return{k,items:[{m:z,...c.ex[z][0]}],o:{...c.def},con:c.ex[z][1]}};
@@ -642,9 +642,13 @@ function paper(all=false){
   <table class="pt"><tr><th>م</th><th>البند</th><th>الوحدة</th><th>الكمية</th></tr>${rows.map(([b,q],n)=>`<tr><td>${N(n+1)}</td><td>${b[0]}${q.n?`، ${esc(q.n)}`:""}</td><td>${b[1]}</td><td><b>${N((+b[2]).toFixed(b[3]))}</b></td></tr>`).join("")}</table>
   ${L.map(q=>`<h2>${C[q.s.k].t}${q.n?`، ${esc(q.n)}`:""}</h2><ul>${dimsF(q.s).map(z=>`<li>${ltr(esc(z))}</li>`).join("")}${all?"":q.r.rows.map(z=>`<li>${ltr(fm(z[0]+": "+z[1]))}</li>`).join("")}<li>الفرضيات: ${ltr(fm(asm(q)))||"لا يوجد"}</li><li>طريقة القياس: ${C[q.s.k].meas}</li></ul>`).join("")}
   <p class="sm">الأرقام تقديرية، والمرجع مخططات المشروع ومواصفاته وطريقة القياس المعتمدة في العقد.</p>
-  <div class="sig"><div>إعداد</div><div>مراجعة</div><div>اعتماد</div></div></div>`;el.hidden=false;el.scrollTop=0;document.body.style.overflow="hidden";
+  <div class="sig"><div>إعداد</div><div>مراجعة</div><div>اعتماد</div></div></div>`;if(el.hidden)layer();el.hidden=false;el.scrollTop=0;document.body.style.overflow="hidden";
 }
-async function paperAct(p){if(p==="x"){$("#paper").hidden=true;document.body.style.overflow="";return}if(p==="all")return paper(!PP.all);
+/* الصورة والورقة إلهم خطوة بسجل المتصفح: زر الرجوع بالتلفون بيسكّرهم وبيضل بنفس الحسبة */
+const layer=()=>{try{history.pushState({c:1,ov:1},"")}catch(_){}};
+const shut=()=>{const a=$("#shot"),b=$("#paper"),on=!a.hidden||!b.hidden;a.hidden=b.hidden=true;a.innerHTML="";document.body.style.overflow="";return on};
+const unlayer=()=>{if(history.state&&history.state.ov)history.back();else shut()};
+async function paperAct(p){if(p==="x")return unlayer();if(p==="all")return paper(!PP.all);
   if(p==="copy"){const ok=await copy([["م","البند","الوحدة","الكمية"],...PP.rows.map(([b,q],n)=>[n+1,b[0]+(q.n?"، "+q.n:""),b[1],(+b[2]).toFixed(b[3])])].map(r=>r.join("\t")).join("\n"));return toast(ok?"انتسخ الجدول. الصقه بالإكسل":"ما قدرنا ننسخ من هالمتصفح")}
   if(p==="print"){track("share","calc/paper","print");try{window.print()}catch(_){toast("الطباعة مش متاحة بهالمتصفح")}}}
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.pf;if(k&&PP)PP[k]=e.target.value});
@@ -700,7 +704,9 @@ document.addEventListener("click",async e=>{
   if(t.id==="save"){$("#savebox").hidden=false;$("#sname").value="";$("#sname").focus();return}
   if(t.id==="sok"){const n=$("#sname").value.trim()||c.t+" "+(saved.length+1);saved.unshift({name:n,s:clean(S),r:f(R.show??R.main,R.dn)+" "+(R.unit||c.u)});saved=saved.slice(0,20);const ok=store.set("cb-calc-saved",saved);$("#savebox").hidden=true;track("save","calc/"+S.k);return toast(ok?"انحفظت بحساباتي":"انحفظت لحد ما تسكّر الصفحة")}
 });
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="hcon")hgo()});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.target.id==="hcon")return hgo();
+  /* «التالي» بلوحة المفاتيح بينقل للخانة يلي بعدها، وآخر خانة بتسكّرها */
+  if(e.target.matches("#form input")){e.preventDefault();const l=$$("#form input").filter(x=>x.offsetParent),n=l[l.indexOf(e.target)+1];n?(n.focus(),n.select()):e.target.blur()}else if(e.target.id==="con"||e.target.dataset.o)e.target.blur()});
 document.addEventListener("focusin",e=>{if(!S)return;const d=e.target.dataset||{};if(d.f){act=+e.target.closest(".item").dataset.i;foc=d.f}else foc="";$("#draw").innerHTML=draw()});
 document.addEventListener("input",e=>{if(!S)return;const t=e.target,d=t.dataset;
   if(d.f)S.items[t.closest(".item").dataset.i][d.f]=t.value;
@@ -710,7 +716,7 @@ document.addEventListener("input",e=>{if(!S)return;const t=e.target,d=t.dataset;
   if(!d.tv)keepD();
   hot0=d.f?"f"+t.closest(".item").dataset.i+d.f:d.o?"o0"+d.o:null;clearTimeout(hotT);hotT=setTimeout(()=>{hot0=null;if(S)calc()},700);calc()});
 document.addEventListener("focusout",()=>{if(hot0){hot0=null;clearTimeout(hotT);if(S)calc()}});
-addEventListener("popstate",()=>{if(!$("#paper").hidden){paperAct("x");try{history.pushState({c:1},"")}catch(_){}return}if(S)home()});
+addEventListener("popstate",e=>{if(shut())return;if(S&&!(e.state&&e.state.c))home()});
 list();
 /* يرجّع الحسبة إذا تحدّثت المعاينة */
 const hot=window.claude&&window.claude.hot;if(hot){hot.snapshot&&hot.snapshot(()=>S?clean(S):null);hot.ready&&hot.ready(d=>{const s=safe(d);if(s)open(s,false)})}
