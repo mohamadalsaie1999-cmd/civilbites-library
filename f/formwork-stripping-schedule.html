@@ -121,9 +121,10 @@ footer a{color:var(--k);font-weight:900;text-decoration:none;direction:ltr}
     fetch("/api/e", {method:"POST", body, keepalive:true}).catch(()=>{}); } catch(_){} };
   track("visit", "f/" + SL, ID);
   const a = document.getElementById("dl");
-  if (IAB){ document.getElementById("iab").classList.add("on"); a.href = a.dataset.view; a.removeAttribute("download"); a.target = "_blank"; a.rel = "noopener"; }
-  const done = () => { a.classList.remove("busy"); a.classList.add("done"); a.querySelector(".lb").textContent = "تم التحميل"; document.getElementById("after").classList.add("on");
-    setTimeout(() => { a.classList.remove("done"); a.querySelector(".lb").textContent = "حمّل مجاناً"; }, 6000); };
+  if (IAB){ document.getElementById("iab").classList.add("on"); a.href = a.dataset.view; a.removeAttribute("download"); a.target = "_blank"; a.rel = "noopener"; a.querySelector(".lb").textContent = "افتح الملف"; }
+  const LB = IAB ? ["افتح الملف", "انفتح الملف"] : ["حمّل مجاناً", "تم التحميل"];
+  const done = () => { a.classList.remove("busy"); a.classList.add("done"); a.querySelector(".lb").textContent = LB[1]; document.getElementById("after").classList.add("on");
+    setTimeout(() => { a.classList.remove("done"); a.querySelector(".lb").textContent = LB[0]; }, 6000); };
   a.addEventListener("click", async e => {
     track("dl", ID, "page");
     if (IAB){ setTimeout(done, 900); return; }
