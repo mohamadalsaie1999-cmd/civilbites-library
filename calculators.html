@@ -25,6 +25,8 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;font-variant-numeric:tabular-nums;font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;color:var(--k);background:#fff;-webkit-tap-highlight-color:transparent}
 button,input,select,a{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+button:active,.acts a:active{transform:scale(.97)}
+button,.acts a{user-select:none;-webkit-user-select:none}
 button{background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--k);outline-offset:2px}
 [hidden]{display:none!important}
@@ -267,6 +269,7 @@ details p{font-size:14px;line-height:1.9;margin:14px 0}
 <div class="toast" id="toast" role="status"><span></span><button hidden></button></div>
 <script>
 "use strict";
+document.addEventListener("touchstart",()=>{},{passive:true});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 

@@ -491,6 +491,7 @@ h1::after{height:10px;background:linear-gradient(var(--y),var(--y)) center/100% 
 </div>
 
 <script>
+document.addEventListener("touchstart",()=>{},{passive:true}); // iOS Safari: بدون مستمع لمس ما بيشتغل ‎:active
 /* لإضافة ملف جديد: زيد سطر بمصفوفة FILES (id وt وd وk وcat، وi وw وr لقسم «شو داخل الملف» إن توفرت، وa لتاريخ الإضافة)، وارفع الملف لمجلد files بنفس الاسم، وصورة thumb-CB-XX.webp. شارة «جديد» تظهر تلقائياً لأحدث ملف. */
 const FILES = [
   {id:"CB-01", sl:"before-concrete-pour-checklist", kb:340, t:"قبل الصب", s:"فحص بالموقع", k:"صب", f:"pdf", d:"قائمة تراجعها قبل ما تبلّش الصب.", cat:"حديد", y:["حديد","تسليح","rebar","تفتيش","فحص قبل الصب"], i:["فحص المواد عند التسليم وأثناء التخزين","فحص التركيب قبل الصب: تسعة بنود","ورقة موقع للطباعة بمربعات التأشير"], w:"قبل ما تبلّش الصب، لما يخلص تركيب الحديد.", r:"CB-10"},
