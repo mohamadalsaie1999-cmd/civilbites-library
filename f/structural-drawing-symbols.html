@@ -35,6 +35,8 @@
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;color:var(--k);background:#fff;background-image:linear-gradient(#EFEFEF 1px,transparent 1px),linear-gradient(90deg,#EFEFEF 1px,transparent 1px);background-size:28px 28px;-webkit-tap-highlight-color:transparent}
 a,button{color:inherit;font:inherit;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+.dl:active,.wa:active,.follow:active,.all:active,.list a:active,.cta a:active,button:active{transform:scale(.97)}
+button,.dl,.wa,.follow,.all,.cta a{user-select:none;-webkit-user-select:none}
 :focus-visible{outline:3px solid var(--k);outline-offset:2px;box-shadow:0 0 0 6px var(--y)}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .hdr{background:var(--k);color:#fff}
@@ -110,6 +112,7 @@ footer a{color:var(--k);font-weight:900;text-decoration:none;direction:ltr}
   <footer><span>ملفات تعليمية، والمواصفات المعتمدة للمشروع هي المرجع.</span><a href="https://www.instagram.com/civilbites.ar" target="_blank" rel="noopener">@civilbites.ar</a></footer>
 </main>
 <script>
+document.addEventListener("touchstart",()=>{},{passive:true}); // iOS Safari: بدون مستمع لمس ما بيشتغل ‎:active
 (() => {
   const ID = "CB-24", SL = "structural-drawing-symbols";
   const IAB = /Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(navigator.userAgent);
