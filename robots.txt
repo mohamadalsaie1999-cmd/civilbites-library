@@ -3,5 +3,6 @@ Allow: /
 Disallow: /api/
 Disallow: /view/
 Disallow: /tools/
+Disallow: /calc/
 
 Sitemap: https://civilbites.pages.dev/sitemap.xml

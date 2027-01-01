@@ -161,8 +161,14 @@ mark{background:var(--y);color:inherit;padding:0;border-radius:0}
 .ab svg{width:20px;height:20px;fill:none;stroke:var(--k);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ab[aria-pressed="true"]{background:var(--y)}
 .ab[aria-pressed="true"] svg{fill:var(--k)}
-.after{display:none;font-size:13.5px;line-height:1.75;color:#222;background:#FFF8D6;border:2px solid var(--k);border-radius:10px;padding:8px 10px}
-.after.on{display:block;animation:pnin .25s ease-out}
+.pd{display:none;background:#FFF8D6;border:2px solid var(--k);border-radius:12px;padding:8px 10px 10px}
+.pd.on{display:grid;gap:8px;animation:pnin .25s ease-out}
+.pdh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14.5px;line-height:1.6}
+.pdx{flex:none;width:44px;height:44px;margin:-4px 0;margin-inline-end:-8px;display:grid;place-items:center;background:none;border:0}.pdx svg{width:18px;height:18px;fill:none;stroke:var(--k);stroke-width:2.6;stroke-linecap:round}
+.card .pd .wa{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:15px;text-decoration:none}
+.pd small{font-size:13px;font-weight:700;color:#444}.pd .rel{background:#fff;text-decoration:none}
+.tiles .pdh{align-items:flex-start;font-size:13px}.tiles .pd .code{display:none}.tiles .pd .wa{font-size:13.5px}
+.pn p.upd{font-size:12.5px;color:#5f5f5f;font-weight:700}
 /* links: a little different */
 .cw.lk .card{border-style:solid;border-inline-start:8px solid var(--y)}
 .ext2{font-size:12px;font-weight:900;border:2px dashed var(--k);border-radius:6px;padding:1px 8px}
@@ -212,6 +218,7 @@ mark{background:var(--y);color:inherit;padding:0;border-radius:0}
 .note span{color:#ddd;font-size:14px;line-height:1.7}
 footer{border-top:2px solid var(--k);padding:14px 0 calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#555}
 footer a{color:var(--k);font-weight:900;text-decoration:none}
+footer{align-items:center}.fl{display:flex;gap:16px}.fl a{display:inline-block;padding:6px 0}
 /* toast */
 .toast{position:fixed;left:12px;right:12px;margin:0 auto;bottom:calc(16px + env(safe-area-inset-bottom) + var(--bagoff));max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--k);color:#fff;border:2px solid #fff;border-radius:12px;padding:8px 14px;font-weight:700;transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;z-index:100}
 .toast.on{transform:none;opacity:1;pointer-events:auto}
@@ -436,7 +443,7 @@ h1::after{height:10px;background:linear-gradient(var(--y),var(--y)) center/100% 
 
   <p class="cnt" id="cnt" aria-live="polite" aria-atomic="true"></p>
   <main class="grid list" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></main>
-  <div class="empty" id="empty"><p>ما لقينا ملف بهالكلمة. جرّب كلمة تانية من هدول:</p><div class="kws" id="emptyKws"></div><div class="eact"><button class="clr2" type="button" id="emptyReq">اطلب هالملف</button><button class="clr3" type="button" id="emptyClr">امسح البحث</button></div></div>
+  <div class="empty" id="empty"><p>ما لقينا ملف بهالكلمة. يمكن يفيدك واحد من هدول:</p><div class="kws" id="emptyKws"></div><div class="eact"><button class="clr2" type="button" id="emptyReq">اطلب هالملف</button><button class="clr3" type="button" id="emptyClr">امسح البحث</button></div></div>
 
   <section class="req" id="req" aria-labelledby="reqH">
     <h2 id="reqH">شو الملف يلي بدك ياه؟</h2>
@@ -467,6 +474,7 @@ h1::after{height:10px;background:linear-gradient(var(--y),var(--y)) center/100% 
 
   <footer>
     <span>ملفات تعليمية، والمواصفات المعتمدة للمشروع هي المرجع.</span>
+    <span class="fl"><a href="/about">عن المكتبة</a><a href="/privacy">الخصوصية</a></span>
     <a class="ltr" href="https://www.instagram.com/civilbites.ar" target="_blank" rel="noopener">@civilbites.ar</a>
   </footer>
 </div>
@@ -492,35 +500,37 @@ h1::after{height:10px;background:linear-gradient(var(--y),var(--y)) center/100% 
 
 <script>
 document.addEventListener("touchstart",()=>{},{passive:true}); // iOS Safari: بدون مستمع لمس ما بيشتغل ‎:active
-/* لإضافة ملف جديد: زيد سطر بمصفوفة FILES (id وt وd وk وcat، وi وw وr لقسم «شو داخل الملف» إن توفرت، وa لتاريخ الإضافة)، وارفع الملف لمجلد files بنفس الاسم، وصورة thumb-CB-XX.webp. شارة «جديد» تظهر تلقائياً لأحدث ملف. */
+/* FILES = المصدر الوحيد لبيانات الملفات: الرئيسية وصفحات f/ وsitemap.xml كلها منه.
+   aliases = كلمات بحث بديلة (ما بتظهر للزائر). r = ملفان مرتبطان بنفس الشغل. up = تاريخ آخر تعديل فعلي على الملف نفسه (= lastmod بالـsitemap)، ما بيتغير إلا إذا تغيّر الملف.
+   لإضافة ملف جديد: زيد سطر بمصفوفة FILES (id وt وd وk وcat وaliases وr وup، وi وw لقسم «شو داخل الملف» إن توفرت، وa لتاريخ الإضافة)، وارفع الملف لمجلد files بنفس الاسم، وصورة thumb-CB-XX.webp. شارة «جديد» تظهر تلقائياً لأحدث ملف. */
 const FILES = [
-  {id:"CB-01", sl:"before-concrete-pour-checklist", kb:340, t:"قبل الصب", s:"فحص بالموقع", k:"صب", f:"pdf", d:"قائمة تراجعها قبل ما تبلّش الصب.", cat:"حديد", y:["حديد","تسليح","rebar","تفتيش","فحص قبل الصب"], i:["فحص المواد عند التسليم وأثناء التخزين","فحص التركيب قبل الصب: تسعة بنود","ورقة موقع للطباعة بمربعات التأشير"], w:"قبل ما تبلّش الصب، لما يخلص تركيب الحديد.", r:"CB-10"},
-  {id:"CB-02", sl:"slump-test-steps", kb:199, t:"خطوات اختبار الهبوط", s:"فحص بالموقع", k:"هبوط", f:"pdf", d:"8 خطوات بالترتيب، من ترطيب المخروط لتسجيل النتيجة.", cat:"فحوصات", y:["slump","هبوط","ASTM C143","مخروط"], i:["8 خطوات بالترتيب، من ترطيب المخروط للتسجيل","قياسات المخروط وطريقة الدك","تسجيل الهبوط والوقت ودرجة الحرارة"], w:"لما توصل شاحنة خرسانة وبدك تتأكد من ليونة الخلطة.", r:"CB-14"},
-  {id:"CB-03", sl:"rfi-request-for-information", kb:201, t:"طلب المعلومات RFI", s:"ورقة بالموقع", k:"RFI", f:"pdf", d:"إيمتى بتكتب طلب معلومات، وشو لازم يكون فيه.", cat:"", y:["RFI","استفسار","طلب معلومات","request for information"], i:["بيانات الطلب: المشروع والتاريخ ومن وإلى","وصف السؤال والمرجع والمرفقات","اقتراحك وخانة الرد"], w:"لما المخططات أو المواصفات تكون ناقصة أو غير واضحة أو متعارضة.", r:"CB-11"},
-  {id:"CB-04", sl:"site-terms-glossary", kb:229, t:"مصطلحات الموقع", s:"مصطلح بثانية", k:"مصطلحات", f:"pdf", d:"المصطلحات يلي رح تسمعها بالموقع من أول يوم.", cat:"", y:["مصطلحات","glossary","terms","قاموس"], i:["6 مصطلحات بالعربي والإنجليزي","RFI وSubmittal والمخططات التنفيذية","القوالب وقائمة الملاحظات والمخططات بعد التنفيذ"], w:"لما تسمع مصطلح بالموقع وما تعرف شو يعني.", r:"CB-06"},
-  {id:"CB-05", sl:"reading-construction-drawings", kb:644, t:"قراءة المخططات", s:"ورقة بالموقع", k:"مخطط", f:"pdf", d:"كيف تقرأ المخطط لما تستلمه أول مرة.", cat:"", y:["مخطط","مخططات","drawings","plans","معماري","إنشائي"], i:["7 أنواع مخططات: معماري، إنشائي، MEP وغيرها","المقطع والواجهة ومخطط الأساسات","التوقيع على الأرض ومخطط ما بعد التنفيذ"], w:"لما تستلم مجموعة مخططات جديدة وبدك تعرف كل مخطط شو بيوريك.", r:"CB-04"},
-  {id:"CB-06", sl:"first-day-on-site", kb:185, t:"أول يوم بالموقع", s:"ورقة بالموقع", k:"موقع", f:"pdf", d:"5 أشياء لأول يوم: السلامة، المخططات، RFI، السجل اليومي، والأسئلة.", cat:"", y:["اول يوم","مهندس جديد","موقع"], i:["السلامة والمخططات والمواصفات","طلب المعلومات والسجل اليومي","الأسئلة قبل ما تنفذ أي شي مش واضح"], w:"أول يوم لك بالموقع.", r:"CB-17"},
-  {id:"CB-07", sl:"concrete-cover-table", kb:173, t:"جدول الغطاء الخرساني", s:"فحص بالموقع", k:"غطا", f:"pdf", d:"جدول الحد الأدنى للغطاء حسب ACI 318-19، بالإنش والسم.", cat:"خرسانة", y:["cover","غطاء","غطا","ACI 318","تسليح"], i:["الحد الأدنى للغطاء حسب ACI 318-19","القيم بالإنش وبالسم حسب الحالة وقطر الأسياخ","كيف يُقاس الغطاء: للحافة الخارجية للكانة"], w:"قبل الصب، لما تتأكد من غطاء الحديد.", r:"CB-01"},
-  {id:"CB-08", sl:"site-levelling", kb:367, t:"المنسوب", s:"فحص بالموقع", k:"منسوب", f:"pdf", d:"كيف تفهم المناسيب وتتأكد منها بالموقع.", cat:"فحوصات", y:["منسوب","مناسيب","level","survey","مساحة","ليفل"], i:["المصطلحات: BM وBS وHI وFS وRL وTP","المعادلتان وخطوات الحساب","مثال محلول بجهازين وجدول Level Book للطباعة"], w:"لما عندك نقطة منسوبها معروف وبدك منسوب نقطة تانية.", r:""},
-  {id:"CB-09", sl:"concrete-test-specimens", kb:314, t:"حفظ عينات الخرسانة", s:"فحص بالموقع", k:"عينة", f:"pdf", d:"كيف تحفظ عينات الخرسانة من الموقع للمختبر، مع سجل للطباعة.", cat:"فحوصات", y:["عينات","مكعبات","اسطوانات","cylinders","specimen","cubes","مختبر"], i:["ليش حفظ العينة بيغيّر النتيجة","المرحلة الأولى: أول 48 ساعة بالموقع والنقل للمختبر","المعالجة القياسية وسجل العينة وقائمة فحص للطباعة"], w:"لما تاخد عينات خرسانة من الصب وبدك توصلها للمختبر سليمة.", r:"CB-14"},
-  {id:"CB-10", sl:"rebar-types", kb:314, t:"أنواع التسليح", s:"مصطلح بثانية", k:"حديد", f:"pdf", d:"5 أنواع حديد على الموقع، مع ورقة استلام جاهزة للطباعة.", cat:"حديد", y:["تسليح","rebar","شبك","ملحوم","reinforcement","اسياخ"], i:["الحديد المضلّع والشبك الملحوم","الحديد المطلي والستانلس ستيل","ألياف GFRP وورقة استلام للطباعة"], w:"لما يوصل حديد للموقع وبدك تعرف نوعه.", r:"CB-01"},
-  {id:"CB-11", sl:"site-documents", kb:217, t:"مستندات الموقع", s:"ورقة بالموقع", k:"مستندات", f:"pdf", d:"المستندات الأساسية بالموقع، وشو دور كل وحدة.", cat:"", y:["مستندات","اوراق","submittal","shop drawing","method statement","طلب فحص"], i:["رسومات التصنيع واعتماد المواد","طلب المعلومات وطريقة التنفيذ","طلب فحص: شو هو ومين يرسله لمين"], w:"قبل ما تفتح اجتماع مع الاستشاري.", r:"CB-03"},
-  {id:"CB-12", sl:"soil-compaction-test", kb:286, t:"فحص دمك التربة", s:"فحص بالموقع", k:"دمك", f:"pdf", d:"خطوات فحص دمك التربة بالموقع.", cat:"فحوصات", y:["compaction","دمك","تربة","soil","proctor","بروكتور","مخروط رملي","sand cone"], i:["المرجع من المختبر: الكثافة الجافة والرطوبة المثالية","طريقتان للقياس: المخروط الرملي والجهاز النووي","خطوات المخروط الرملي وحساب نسبة الدمك"], w:"لما تفحص دمك طبقة تربة بالموقع.", r:""},
-  {id:"CB-13", sl:"autocad-lisp-prompts", kb:247, t:"برومبتات جاهزة لأوامر أوتوكاد", s:"أدوات", k:"ليسب", f:"pdf", d:"برومبتات بتنسخها للذكاء الاصطناعي ليكتبلك أوامر AutoLISP.", cat:"", y:["autocad","اوتوكاد","lisp","ليسب","ذكاء اصطناعي","prompt"], i:["قالب برومبت تنسخه للذكاء الاصطناعي","ثلاث خطوات: صف الشغلة، احفظ وحمّل، جرّب","قائمة أمان قبل التجربة"], w:"لما بدك أمر أوتوكاد يوفر عليك شغلة مكررة.", r:""},
-  {id:"CB-14", sl:"concrete-truck-checklist", kb:128, t:"قائمة فحص شاحنة الخرسانة", s:"فحص بالموقع", k:"شاحنة", f:"pdf", d:"ورقة تعبّيها لكل شاحنة: ورقة التوصيل، الهبوط، والعينات.", cat:"فحوصات", y:["شاحنة","خلاطة","ticket","delivery","تذكرة","ready mix","جاهزة"], i:["ورقة التوصيل","فحص الهبوط","العينات"], w:"لكل شاحنة خرسانة، قبل ما تنزل الخرسانة.", r:"CB-18"},
-  {id:"CB-15", sl:"quantity-calculator-excel", kb:10, t:"حاسبة كميات", s:"أدوات", k:"كميات", f:"xlsx", d:"ملف Excel للكميات الأساسية قبل ما تقابل المقاول.", cat:"", y:["كميات","حاسبة","excel","اكسل","boq","quantity","بلوك","لياسة","حفر"], i:["الخرسانة والحديد","البلوك","الحفر واللياسة"], w:"قبل ما تقابل المقاول، لتقدير الكميات الأساسية.", r:""},
-  {id:"CB-16", sl:"concrete-vibrator-steps", kb:166, t:"هزاز الصب", s:"فحص بالموقع", k:"هزاز", f:"pdf", d:"8 خطوات لاستعمال الهزاز الداخلي، من اختيار الرأس لسماكة الطبقة.", cat:"خرسانة", y:["vibrator","vibration","هز","دمك الخرسانة","ACI 309"], i:["8 خطوات لاستعمال الهزاز الداخلي","المسافة بين النقاط ومدة الهز","قليل الهز وكثيره: النتيجة بالخرسانة"], w:"وقت الصب، لما تشغّل الهزاز الداخلي.", r:"CB-19"},
-  {id:"CB-17", sl:"daily-site-report", kb:156, t:"التقرير اليومي", s:"ورقة بالموقع", k:"تقرير", f:"pdf", d:"نموذج تعبّيه بآخر اليوم: مين اشتغل، شو انعمل، وشو عطّل.", cat:"", y:["تقرير","daily report","report","يومي","سجل يومي"], a:"2026-12-23", i:["مين كان بالموقع: عمال ومعدات ومواد","الشغل المنجز والمشاكل والتأخير","الصور ومراجعة المدير"], w:"بآخر كل يوم عمل.", r:"CB-06"},
-  {id:"CB-18", sl:"delivery-ticket-check", kb:166, t:"بطاقة فحص تذكرة الخلطة", s:"فحص بالموقع", k:"تذكرة", f:"pdf", d:"4 أشياء بتفحصها عالتذكرة قبل ما توقّع على الشاحنة.", cat:"فحوصات", y:["تذكرة","ticket","delivery ticket","شاحنة","ASTM C94","خلطة"], a:"2026-12-23", i:["4 أشياء بتفحصها عالتذكرة","خانة المياه المضافة بالموقع","النتيجة وتوقيع المهندس"], w:"قبل ما توقّع على الشاحنة.", r:"CB-14"},
-  {id:"CB-19", sl:"concrete-curing-card", kb:163, t:"بطاقة المعالجة", s:"فحص بالموقع", k:"معالجة", f:"pdf", d:"3 قرارات للمعالجة وسجل يومي لسبعة أيام.", cat:"خرسانة", y:["curing","معالجة","رش","رطوبة","ACI 308"], a:"2026-12-23", i:["3 قرارات للمعالجة","المدة والحرارة حسب ACI 308.1","سجل يومي لسبعة أيام"], w:"بعد التشطيب، من لحظة ما يخلص الصب.", r:"CB-16"},
-  {id:"CB-20", sl:"formwork-stripping-schedule", kb:158, t:"جدول فك الشدة", s:"فحص بالموقع", k:"شدة", f:"pdf", d:"ترتيب الفك وجدول تسجيل لكل عنصر، والمدد من مواصفات مشروعك.", cat:"قوالب", y:["formwork","شدة","قالب","قوالب","فك","بلاطة","كمرة","slab","دعامات"], a:"2026-12-23", i:["ترتيب الفك: الجوانب ثم القاع ثم الدعامات","سجل فك لكل عنصر","المدة تكتبها من مواصفات مشروعك"], w:"قبل ما تفك أي شدة.", r:"CB-19"},
-  {id:"CB-21", sl:"wir-mir-inspection-forms", kb:201, t:"نموذجا WIR وMIR", s:"ورقة بالموقع", k:"طلب", f:"pdf", d:"نموذجان فاضيان: طلب فحص شغل وطلب فحص مادة.", cat:"فحوصات", y:["WIR","MIR","طلب فحص","inspection request","استشاري"], a:"2026-12-23", i:["نموذج طلب فحص شغل WIR","نموذج طلب فحص مادة MIR","خانة رد الاستشاري"], w:"قبل ما تبعت طلب فحص للاستشاري.", r:"CB-11"},
-  {id:"CB-22", sl:"rebar-weight-table", kb:234, t:"جدول أوزان الحديد", s:"ورقة بالموقع", k:"أوزان", f:"pdf", d:"وزن المتر لكل الأقطار من 6 لـ 32 مم، مع المعادلة ومثال محسوب.", cat:"حديد", y:["اوزان","أوزان","وزن الحديد","rebar weight","kg/m","تسليح","قطر"], a:"2026-12-26", i:["جدول الأقطار من 6 لـ 32 مم: المساحة وكغ/م ووزن قضيب 12 م","المعادلة d² ÷ 162","مثال عمود محسوب","تنبيه: الوزن الاسمي والتراكب والهالك"], w:"لما بدك تقدّر وزن حديد عنصر أو تراجع كمية بسرعة.", r:"CB-10"},
-  {id:"CB-23", sl:"payment-application-review", kb:221, t:"مراجعة المستخلص", s:"ورقة بالموقع", k:"مستخلص", f:"pdf", d:"8 بنود بتفحصهم قبل ما يمرّ مستخلص المقاول من تحت إيدك.", cat:"", y:["مستخلص","مستخلصات","payment","IPC","دفعة","invoice","فاتورة المقاول"], a:"2026-12-26", i:["الكمية التراكمية وأوامر التغيير","المدفوع سابقاً والكمية المقبولة","الخصومات حسب العقد","خانة المراجِع والتوقيع"], w:"لما يوصلك مستخلص المقاول الشهري للمراجعة.", r:"CB-21"},
-  {id:"CB-24", sl:"structural-drawing-symbols", kb:219, t:"رموز المخطط الإنشائي", s:"ورقة بالموقع", k:"رموز", f:"pdf", d:"5 رموز بأي مخطط إنشائي: المحاور، المنسوب، القطاع، التفصيلة، وسحابة التعديل.", cat:"", y:["رموز","رمز","symbols","legend","مخطط","محاور","قطاع","تفصيلة","revision"], a:"2026-12-26", i:["المحاور وإشارة المنسوب","سهم القطاع ودايرة التفصيلة","سحابة التعديل ورقم الإصدار"], w:"لما تستلم مخطط إنشائي وبدك تقراه صح.", r:"CB-05"},
-  {id:"CB-25", sl:"work-acceptance-checklist", kb:207, t:"قائمة استلام 4 أعمال", s:"ورقة بالموقع", k:"استلام", f:"pdf", d:"بنود فحص البلوك والكهربا والسباكة واللياسة، ولكل عمل بند واحد بيوقّف الاستلام.", cat:"", y:["استلام","استلا","تسليم","acceptance","checklist","بلوك","لياسة","كهرباء","كهربا","سباكة","تشطيب"], a:"2026-12-28", i:["البلوك والكهربا قبل اللياسة","السباكة واختبار الضغط","اللياسة وفحص الصوت الفاضي"], w:"لما المقاول يطلب منك تستلم شغل قبل ما يتغطى.", r:"CB-01"},
-  {id:"CB-26", sl:"blockwork-mortar-quantities", kb:204, t:"كميات البلوك والمونة", s:"ورقة بالموقع", k:"بلوك", f:"pdf", d:"كم بلوكة وكم مونة لغرفة أو جدار، مع مثال محلول وجدول جاهز.", cat:"", y:["بلوك","بلوكة","بلوك 10","طابوق","مونة","اسمنت","كميات","block","mortar","quantity"], a:"2026-12-28", i:["حساب عدد البلوك خطوة بخطوة","جدول حسب مساحة الجدار","تقدير المونة والإسمنت"], w:"قبل ما تطلب بلوك ومونة لغرفة أو جدار.", r:"CB-15"},
-  {id:"CB-27", sl:"waterproofing-selection-guide", kb:208, t:"أي عزل لأي مكان؟", s:"ورقة بالموقع", k:"عزل", f:"pdf", d:"اختيار مبدئي للعزل المائي للأساس والحمّام والسطح، ومقارنة الأنواع.", cat:"", y:["عزل","عزل مائي","انواع العزل","waterproofing","بيتومين","membrane","حمام","سطح","اساس"], a:"2026-12-28", i:["جدول الاختيار حسب المكان","6 أسئلة قبل ما تختار","مقارنة الأنواع وفحص قبل التغطية"], w:"لما بدك تختار أو تراجع نظام العزل المائي.", r:"CB-01"}
+  {id:"CB-01", sl:"before-concrete-pour-checklist", kb:340, t:"قبل الصب", s:"فحص بالموقع", k:"صب", f:"pdf", d:"قائمة تراجعها قبل ما تبلّش الصب.", cat:"حديد", aliases:["حديد","تسليح","rebar","تفتيش","فحص قبل الصب","قبل الصبة","تشييك الحديد","استلام حديد","فحص الحديد","checklist","pre pour"], i:["فحص المواد عند التسليم وأثناء التخزين","فحص التركيب قبل الصب: تسعة بنود","ورقة موقع للطباعة بمربعات التأشير"], w:"قبل ما تبلّش الصب، لما يخلص تركيب الحديد.", r:["CB-10","CB-07"], up:"2026-12-21"},
+  {id:"CB-02", sl:"slump-test-steps", kb:199, t:"خطوات اختبار الهبوط", s:"فحص بالموقع", k:"هبوط", f:"pdf", d:"8 خطوات بالترتيب، من ترطيب المخروط لتسجيل النتيجة.", cat:"فحوصات", aliases:["slump","هبوط","ASTM C143","مخروط","سلمب","اختبار الهبوط","فحص الخرسانة","slump test","ليونة","قوام","workability"], i:["8 خطوات بالترتيب، من ترطيب المخروط للتسجيل","قياسات المخروط وطريقة الدك","تسجيل الهبوط والوقت ودرجة الحرارة"], w:"لما توصل شاحنة خرسانة وبدك تتأكد من ليونة الخلطة.", r:["CB-14","CB-09"], up:"2026-12-21"},
+  {id:"CB-03", sl:"rfi-request-for-information", kb:201, t:"طلب المعلومات RFI", s:"ورقة بالموقع", k:"RFI", f:"pdf", d:"إيمتى بتكتب طلب معلومات، وشو لازم يكون فيه.", cat:"", aliases:["RFI","استفسار","طلب معلومات","request for information","طلب معلومه","سؤال للاستشاري","آر اف آي"], i:["بيانات الطلب: المشروع والتاريخ ومن وإلى","وصف السؤال والمرجع والمرفقات","اقتراحك وخانة الرد"], w:"لما المخططات أو المواصفات تكون ناقصة أو غير واضحة أو متعارضة.", r:["CB-11","CB-21"], up:"2026-12-21"},
+  {id:"CB-04", sl:"site-terms-glossary", kb:229, t:"مصطلحات الموقع", s:"مصطلح بثانية", k:"مصطلحات", f:"pdf", d:"المصطلحات يلي رح تسمعها بالموقع من أول يوم.", cat:"", aliases:["مصطلحات","glossary","terms","قاموس","مصطلح","مصطلحات هندسية","معاني","ترجمة","انجليزي","dictionary","abbreviations","اختصارات"], i:["6 مصطلحات بالعربي والإنجليزي","RFI وSubmittal والمخططات التنفيذية","القوالب وقائمة الملاحظات والمخططات بعد التنفيذ"], w:"لما تسمع مصطلح بالموقع وما تعرف شو يعني.", r:["CB-06","CB-05"], up:"2026-12-21"},
+  {id:"CB-05", sl:"reading-construction-drawings", kb:644, t:"قراءة المخططات", s:"ورقة بالموقع", k:"مخطط", f:"pdf", d:"كيف تقرأ المخطط لما تستلمه أول مرة.", cat:"", aliases:["مخطط","مخططات","drawings","plans","معماري","إنشائي","رسومات","رسومات تنفيذية","قراءة مخطط","blueprint","shop drawings","لوحات"], i:["7 أنواع مخططات: معماري، إنشائي، MEP وغيرها","المقطع والواجهة ومخطط الأساسات","التوقيع على الأرض ومخطط ما بعد التنفيذ"], w:"لما تستلم مجموعة مخططات جديدة وبدك تعرف كل مخطط شو بيوريك.", r:["CB-04","CB-24"], up:"2026-12-21"},
+  {id:"CB-06", sl:"first-day-on-site", kb:185, t:"أول يوم بالموقع", s:"ورقة بالموقع", k:"موقع", f:"pdf", d:"5 أشياء لأول يوم: السلامة، المخططات، RFI، السجل اليومي، والأسئلة.", cat:"", aliases:["اول يوم","مهندس جديد","موقع","مهندس حديث التخرج","خريج","تدريب","متدرب","fresh engineer","first day","سلامة","safety"], i:["السلامة والمخططات والمواصفات","طلب المعلومات والسجل اليومي","الأسئلة قبل ما تنفذ أي شي مش واضح"], w:"أول يوم لك بالموقع.", r:["CB-17","CB-04"], up:"2026-12-21"},
+  {id:"CB-07", sl:"concrete-cover-table", kb:173, t:"جدول الغطاء الخرساني", s:"فحص بالموقع", k:"غطا", f:"pdf", d:"جدول الحد الأدنى للغطاء حسب ACI 318-19، بالإنش والسم.", cat:"خرسانة", aliases:["cover","غطاء","غطا","ACI 318","تسليح","غطاء خرساني","الغطاء","كفر","concrete cover","spacer","بسكوت"], i:["الحد الأدنى للغطاء حسب ACI 318-19","القيم بالإنش وبالسم حسب الحالة وقطر الأسياخ","كيف يُقاس الغطاء: للحافة الخارجية للكانة"], w:"قبل الصب، لما تتأكد من غطاء الحديد.", r:["CB-01","CB-10"], up:"2026-12-21"},
+  {id:"CB-08", sl:"site-levelling", kb:367, t:"المنسوب", s:"فحص بالموقع", k:"منسوب", f:"pdf", d:"كيف تفهم المناسيب وتتأكد منها بالموقع.", cat:"فحوصات", aliases:["منسوب","مناسيب","level","survey","مساحة","ليفل","levelling","leveling","ميزان","رفع مساحي","BM","benchmark","مسح"], i:["المصطلحات: BM وBS وHI وFS وRL وTP","المعادلتان وخطوات الحساب","مثال محلول بجهازين وجدول Level Book للطباعة"], w:"لما عندك نقطة منسوبها معروف وبدك منسوب نقطة تانية.", r:["CB-24","CB-05"], up:"2026-12-21"},
+  {id:"CB-09", sl:"concrete-test-specimens", kb:314, t:"حفظ عينات الخرسانة", s:"فحص بالموقع", k:"عينة", f:"pdf", d:"كيف تحفظ عينات الخرسانة من الموقع للمختبر، مع سجل للطباعة.", cat:"فحوصات", aliases:["عينات","مكعبات","اسطوانات","cylinders","specimen","cubes","مختبر","عينات خرسانة","كيوب","كسر المكعبات","test cubes","sampling"], i:["ليش حفظ العينة بيغيّر النتيجة","المرحلة الأولى: أول 48 ساعة بالموقع والنقل للمختبر","المعالجة القياسية وسجل العينة وقائمة فحص للطباعة"], w:"لما تاخد عينات خرسانة من الصب وبدك توصلها للمختبر سليمة.", r:["CB-14","CB-02"], up:"2026-12-21"},
+  {id:"CB-10", sl:"rebar-types", kb:314, t:"أنواع التسليح", s:"مصطلح بثانية", k:"حديد", f:"pdf", d:"5 أنواع حديد على الموقع، مع ورقة استلام جاهزة للطباعة.", cat:"حديد", aliases:["تسليح","rebar","شبك","ملحوم","reinforcement","اسياخ","انواع الحديد","شيش","سيخ","mesh","استلام حديد","GFRP"], i:["الحديد المضلّع والشبك الملحوم","الحديد المطلي والستانلس ستيل","ألياف GFRP وورقة استلام للطباعة"], w:"لما يوصل حديد للموقع وبدك تعرف نوعه.", r:["CB-01","CB-22"], up:"2026-12-21"},
+  {id:"CB-11", sl:"site-documents", kb:217, t:"مستندات الموقع", s:"ورقة بالموقع", k:"مستندات", f:"pdf", d:"المستندات الأساسية بالموقع، وشو دور كل وحدة.", cat:"", aliases:["مستندات","اوراق","submittal","shop drawing","method statement","طلب فحص","وثائق","ورقيات","سبمتل","documents","اعتماد مواد","MIR","WIR"], i:["رسومات التصنيع واعتماد المواد","طلب المعلومات وطريقة التنفيذ","طلب فحص: شو هو ومين يرسله لمين"], w:"قبل ما تفتح اجتماع مع الاستشاري.", r:["CB-03","CB-21"], up:"2026-12-21"},
+  {id:"CB-12", sl:"soil-compaction-test", kb:286, t:"فحص دمك التربة", s:"فحص بالموقع", k:"دمك", f:"pdf", d:"خطوات فحص دمك التربة بالموقع.", cat:"فحوصات", aliases:["compaction","دمك","تربة","soil","proctor","بروكتور","مخروط رملي","sand cone","حدل","ردم","طبقات الردم","نسبة الدمك","density","كثافة","field density"], i:["المرجع من المختبر: الكثافة الجافة والرطوبة المثالية","طريقتان للقياس: المخروط الرملي والجهاز النووي","خطوات المخروط الرملي وحساب نسبة الدمك"], w:"لما تفحص دمك طبقة تربة بالموقع.", r:["CB-21","CB-08"], up:"2026-12-21"},
+  {id:"CB-13", sl:"autocad-lisp-prompts", kb:247, t:"برومبتات جاهزة لأوامر أوتوكاد", s:"أدوات", k:"ليسب", f:"pdf", d:"برومبتات بتنسخها للذكاء الاصطناعي ليكتبلك أوامر AutoLISP.", cat:"", aliases:["autocad","اوتوكاد","lisp","ليسب","ذكاء اصطناعي","prompt","اوتوليسب","autolisp","cad","كاد","chatgpt","ai"], i:["قالب برومبت تنسخه للذكاء الاصطناعي","ثلاث خطوات: صف الشغلة، احفظ وحمّل، جرّب","قائمة أمان قبل التجربة"], w:"لما بدك أمر أوتوكاد يوفر عليك شغلة مكررة.", r:["CB-05","CB-24"], up:"2026-12-21"},
+  {id:"CB-14", sl:"concrete-truck-checklist", kb:128, t:"قائمة فحص شاحنة الخرسانة", s:"فحص بالموقع", k:"شاحنة", f:"pdf", d:"ورقة تعبّيها لكل شاحنة: ورقة التوصيل، الهبوط، والعينات.", cat:"فحوصات", aliases:["شاحنة","خلاطة","ticket","delivery","تذكرة","ready mix","جاهزة","خرسانة","استلام الخرسانة","خرسانة جاهزة","فحص الشاحنة","mixer","truck","باطون"], i:["ورقة التوصيل","فحص الهبوط","العينات"], w:"لكل شاحنة خرسانة، قبل ما تنزل الخرسانة.", r:["CB-18","CB-02"], up:"2026-12-21"},
+  {id:"CB-15", sl:"quantity-calculator-excel", kb:10, t:"حاسبة كميات", s:"أدوات", k:"كميات", f:"xlsx", d:"ملف Excel للكميات الأساسية قبل ما تقابل المقاول.", cat:"", aliases:["كميات","حاسبة","excel","اكسل","boq","quantity","بلوك","لياسة","حفر","مسح كميات","حصر كميات","حصر","جدول كميات","حساب كميات","quantity surveying","QS","takeoff","تكعيب","حساب كمية الخرسانة","حساب الحديد"], i:["الخرسانة والحديد","البلوك","الحفر واللياسة"], w:"قبل ما تقابل المقاول، لتقدير الكميات الأساسية.", r:["CB-26","CB-22"], up:"2026-12-21"},
+  {id:"CB-16", sl:"concrete-vibrator-steps", kb:166, t:"هزاز الصب", s:"فحص بالموقع", k:"هزاز", f:"pdf", d:"8 خطوات لاستعمال الهزاز الداخلي، من اختيار الرأس لسماكة الطبقة.", cat:"خرسانة", aliases:["vibrator","vibration","هز","دمك الخرسانة","ACI 309","هزاز الخرسانة","رجاج","تعشيش","honeycomb","consolidation"], i:["8 خطوات لاستعمال الهزاز الداخلي","المسافة بين النقاط ومدة الهز","قليل الهز وكثيره: النتيجة بالخرسانة"], w:"وقت الصب، لما تشغّل الهزاز الداخلي.", r:["CB-19","CB-01"], up:"2026-12-21"},
+  {id:"CB-17", sl:"daily-site-report", kb:156, t:"التقرير اليومي", s:"ورقة بالموقع", k:"تقرير", f:"pdf", d:"نموذج تعبّيه بآخر اليوم: مين اشتغل، شو انعمل، وشو عطّل.", cat:"", aliases:["تقرير","daily report","report","يومي","سجل يومي","تقرير يومي","يوميات","site diary","DPR","dsr"], a:"2026-12-23", i:["مين كان بالموقع: عمال ومعدات ومواد","الشغل المنجز والمشاكل والتأخير","الصور ومراجعة المدير"], w:"بآخر كل يوم عمل.", r:["CB-06","CB-11"], up:"2026-12-23"},
+  {id:"CB-18", sl:"delivery-ticket-check", kb:166, t:"بطاقة فحص تذكرة الخلطة", s:"فحص بالموقع", k:"تذكرة", f:"pdf", d:"4 أشياء بتفحصها عالتذكرة قبل ما توقّع على الشاحنة.", cat:"فحوصات", aliases:["تذكرة","ticket","delivery ticket","شاحنة","ASTM C94","خلطة","بون الخرسانة","ورقة التوصيل","بوليصة","batch ticket"], a:"2026-12-23", i:["4 أشياء بتفحصها عالتذكرة","خانة المياه المضافة بالموقع","النتيجة وتوقيع المهندس"], w:"قبل ما توقّع على الشاحنة.", r:["CB-14","CB-02"], up:"2026-12-23"},
+  {id:"CB-19", sl:"concrete-curing-card", kb:163, t:"بطاقة المعالجة", s:"فحص بالموقع", k:"معالجة", f:"pdf", d:"3 قرارات للمعالجة وسجل يومي لسبعة أيام.", cat:"خرسانة", aliases:["curing","معالجة","رش","رطوبة","ACI 308","معالجة الخرسانة","سقاية","رش الخرسانة","ترطيب","خيش"], a:"2026-12-23", i:["3 قرارات للمعالجة","المدة والحرارة حسب ACI 308.1","سجل يومي لسبعة أيام"], w:"بعد التشطيب، من لحظة ما يخلص الصب.", r:["CB-16","CB-20"], up:"2026-12-23"},
+  {id:"CB-20", sl:"formwork-stripping-schedule", kb:158, t:"جدول فك الشدة", s:"فحص بالموقع", k:"شدة", f:"pdf", d:"ترتيب الفك وجدول تسجيل لكل عنصر، والمدد من مواصفات مشروعك.", cat:"قوالب", aliases:["formwork","شدة","قالب","قوالب","فك","بلاطة","كمرة","slab","دعامات","فك القوالب","طوبار","خشب","shuttering","stripping","striking","props"], a:"2026-12-23", i:["ترتيب الفك: الجوانب ثم القاع ثم الدعامات","سجل فك لكل عنصر","المدة تكتبها من مواصفات مشروعك"], w:"قبل ما تفك أي شدة.", r:["CB-19","CB-09"], up:"2026-12-23"},
+  {id:"CB-21", sl:"wir-mir-inspection-forms", kb:201, t:"نموذجا WIR وMIR", s:"ورقة بالموقع", k:"طلب", f:"pdf", d:"نموذجان فاضيان: طلب فحص شغل وطلب فحص مادة.", cat:"فحوصات", aliases:["WIR","MIR","طلب فحص","inspection request","استشاري","IR","ITP","طلب استلام","استلام","نموذج فحص","work inspection request","material inspection request","RFWI"], a:"2026-12-23", i:["نموذج طلب فحص شغل WIR","نموذج طلب فحص مادة MIR","خانة رد الاستشاري"], w:"قبل ما تبعت طلب فحص للاستشاري.", r:["CB-11","CB-25"], up:"2026-12-23"},
+  {id:"CB-22", sl:"rebar-weight-table", kb:234, t:"جدول أوزان الحديد", s:"ورقة بالموقع", k:"أوزان", f:"pdf", d:"وزن المتر لكل الأقطار من 6 لـ 32 مم، مع المعادلة ومثال محسوب.", cat:"حديد", aliases:["اوزان","أوزان","وزن الحديد","rebar weight","kg/m","تسليح","قطر","وزن","وزن المتر","جدول الحديد","bar weight","unit weight","شيش","اقطار"], a:"2026-12-26", i:["جدول الأقطار من 6 لـ 32 مم: المساحة وكغ/م ووزن قضيب 12 م","المعادلة d² ÷ 162","مثال عمود محسوب","تنبيه: الوزن الاسمي والتراكب والهالك"], w:"لما بدك تقدّر وزن حديد عنصر أو تراجع كمية بسرعة.", r:["CB-10","CB-15"], up:"2026-12-26"},
+  {id:"CB-23", sl:"payment-application-review", kb:221, t:"مراجعة المستخلص", s:"ورقة بالموقع", k:"مستخلص", f:"pdf", d:"8 بنود بتفحصهم قبل ما يمرّ مستخلص المقاول من تحت إيدك.", cat:"", aliases:["مستخلص","مستخلصات","payment","IPC","دفعة","invoice","فاتورة المقاول","خلاص","خلاصة","شهادة دفع","مقاول","payment certificate","فاتورة"], a:"2026-12-26", i:["الكمية التراكمية وأوامر التغيير","المدفوع سابقاً والكمية المقبولة","الخصومات حسب العقد","خانة المراجِع والتوقيع"], w:"لما يوصلك مستخلص المقاول الشهري للمراجعة.", r:["CB-21","CB-15"], up:"2026-12-26"},
+  {id:"CB-24", sl:"structural-drawing-symbols", kb:219, t:"رموز المخطط الإنشائي", s:"ورقة بالموقع", k:"رموز", f:"pdf", d:"5 رموز بأي مخطط إنشائي: المحاور، المنسوب، القطاع، التفصيلة، وسحابة التعديل.", cat:"", aliases:["رموز","رمز","symbols","legend","مخطط","محاور","قطاع","تفصيلة","revision","رموز المخططات","رسومات","اشارات","grid","section","detail","انشائي","structural"], a:"2026-12-26", i:["المحاور وإشارة المنسوب","سهم القطاع ودايرة التفصيلة","سحابة التعديل ورقم الإصدار"], w:"لما تستلم مخطط إنشائي وبدك تقراه صح.", r:["CB-05","CB-08"], up:"2026-12-26"},
+  {id:"CB-25", sl:"work-acceptance-checklist", kb:207, t:"قائمة استلام 4 أعمال", s:"ورقة بالموقع", k:"استلام", f:"pdf", d:"بنود فحص البلوك والكهربا والسباكة واللياسة، ولكل عمل بند واحد بيوقّف الاستلام.", cat:"", aliases:["استلام","استلا","تسليم","acceptance","checklist","بلوك","لياسة","كهرباء","كهربا","سباكة","تشطيب","استلام اعمال","قائمة استلام","محضر استلام","فحص","فحص اعمال","بلاستر","محارة","قصارة","plaster","طابوق","snag","handover"], a:"2026-12-28", i:["البلوك والكهربا قبل اللياسة","السباكة واختبار الضغط","اللياسة وفحص الصوت الفاضي"], w:"لما المقاول يطلب منك تستلم شغل قبل ما يتغطى.", r:["CB-01","CB-21"], up:"2026-12-28"},
+  {id:"CB-26", sl:"blockwork-mortar-quantities", kb:204, t:"كميات البلوك والمونة", s:"ورقة بالموقع", k:"بلوك", f:"pdf", d:"كم بلوكة وكم مونة لغرفة أو جدار، مع مثال محلول وجدول جاهز.", cat:"", aliases:["بلوك","بلوكة","بلوك 10","طابوق","مونة","اسمنت","كميات","block","mortar","quantity","طوب","عدد البلوك","حساب البلوك","blockwork","masonry","بناء"], a:"2026-12-28", i:["حساب عدد البلوك خطوة بخطوة","جدول حسب مساحة الجدار","تقدير المونة والإسمنت"], w:"قبل ما تطلب بلوك ومونة لغرفة أو جدار.", r:["CB-15","CB-25"], up:"2026-12-28"},
+  {id:"CB-27", sl:"waterproofing-selection-guide", kb:208, t:"أي عزل لأي مكان؟", s:"ورقة بالموقع", k:"عزل", f:"pdf", d:"اختيار مبدئي للعزل المائي للأساس والحمّام والسطح، ومقارنة الأنواع.", cat:"", aliases:["عزل","عزل مائي","انواع العزل","waterproofing","بيتومين","membrane","حمام","سطح","اساس","تسريب","رطوبة","ايبوكسي","لفائف","bitumen","insulation","قبو","خزان"], a:"2026-12-28", i:["جدول الاختيار حسب المكان","6 أسئلة قبل ما تختار","مقارنة الأنواع وفحص قبل التغطية"], w:"لما بدك تختار أو تراجع نظام العزل المائي.", r:["CB-01","CB-25"], up:"2026-12-28"}
 ];
 const LINKS = [
   {id:"L-01", t:"أحمال الأرضيات",          s:"مواقع مفيدة", k:"احمال", f:"رابط", u:"https://www.engineeringtoolbox.com/floor-loads-uniformly-concentrated-d_2200.html", d:"جدول أحمال الأرضيات حسب الاستعمال، من Engineering ToolBox."},
@@ -529,6 +539,16 @@ const LINKS = [
   {id:"L-04", t:"افتح الرسمة بدون أوتوكاد", s:"مواقع مفيدة", k:"رسمة",  f:"رابط", u:"https://viewer.autodesk.com/", d:"افتح رسمة DWG بالمتصفح وقيس عليها، من Autodesk Viewer."},
   {id:"L-05", t:"تلات أدوات للمكتب",       s:"مواقع مفيدة", k:"ادوات", f:"رابط", u:"https://drafni.com/", d:"ترتيب لوحات أوتوكاد على الـ Layouts، أوزان الحديد وخطة القص، ولوحة تسليح الجسر وحصر الحديد. من Drafni."}
 ];
+
+/* @shared: tools/gen-pages.mjs بيقرأ هالقسم متل ما هو، فنص المشاركة والتاريخ والروابط إلهم مصدر واحد */
+const SITE = "https://civilbites.pages.dev";
+const pageUrl = x => x.sl ? SITE + "/f/" + x.sl : SITE + "/#" + x.id.toLowerCase();
+const waLink = x => { const u = "?utm_source=whatsapp&utm_medium=share&utm_campaign=" + x.id; return x.sl ? pageUrl(x) + u : SITE + "/" + u + "#" + x.id.toLowerCase(); };
+const waText = x => x.u ? `${x.t}: ${x.d}\nمن مكتبة Civil Bites\n${waLink(x)}` : `هاد ${x.t} من Civil Bites، ممكن يلزمه بالموقع: ${waLink(x)}`;
+const waHref = x => "https://wa.me/?text=" + encodeURIComponent(waText(x));
+const arDate = d => { const [y, m, n] = d.split("-").map(Number); return n + " " + ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"][m-1] + " " + y; };
+const PD_TXT = "حمّلت الملف؟ شاركه مع مهندس ممكن يلزمه";
+/* @/shared */
 
 const ICONS = {
   "L-01":'<svg viewBox="0 0 48 48"><path d="M6 38h36M10 38v-8h28v8"/><path d="M14 8v14m0 0-4-4m4 4 4-4M24 8v14m0 0-4-4m4 4 4-4M34 8v14m0 0-4-4m4 4 4-4"/></svg>',
@@ -545,31 +565,40 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const vib = () => { try { navigator.vibrate && navigator.vibrate(12); } catch(_){} };
 
-/* normalisation: hamza, ta marbuta, ya, diacritics, tatweel */
-function nc(ch){ if (/[\u064B-\u0652\u0640]/.test(ch)) return ""; ch = ch.toLowerCase(); if (ch==="أ"||ch==="إ"||ch==="آ") return "ا"; if (ch==="ة") return "ه"; if (ch==="ى") return "ي"; return ch; }
-function normMap(s){ let o="", idx=[]; s = s||""; for (let i=0;i<s.length;i++){ const c = nc(s[i]); for (let j=0;j<c.length;j++){ o+=c[j]; idx.push(i); } } return {s:o, idx}; }
-const norm = s => normMap(s).s.trim().replace(/\s+/g," ");
+/* normalisation (query and index alike): hamza forms, ta marbuta, alef maqsura, diacritics, tatweel, final hamza, Arabic/Persian digits */
+function nc(ch){
+  if (/[\u0610-\u061A\u064B-\u065F\u0670\u0640\u200B-\u200F\u202A-\u202E\u2066-\u2069]/.test(ch)) return "";
+  const c = ch.charCodeAt(0); if (c >= 0x660 && c <= 0x669) return String(c - 0x660); if (c >= 0x6F0 && c <= 0x6F9) return String(c - 0x6F0);
+  ch = ch.toLowerCase(); if (ch==="أ"||ch==="إ"||ch==="آ"||ch==="ٱ") return "ا"; if (ch==="ة") return "ه"; if (ch==="ى") return "ي"; return ch;
+}
+function normMap(s){ let o="", idx=[]; s = s||""; for (let i=0;i<s.length;i++){ if (s[i]==="ء" && !/[\u0621-\u064A]/.test(s[i+1]||"")) continue; const c = nc(s[i]); for (let j=0;j<c.length;j++){ o+=c[j]; idx.push(i); } } return {s:o, idx}; }
+const norm = s => normMap(s).s.replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
-/* synonym dictionary: add a group to extend search. each group = words that mean the same thing for a site engineer */
+/* synonym dictionary (Arabic <-> English): add a group to extend search. each group = words that mean the same thing for a site engineer */
 const SYN = [
-  ["صب","خرسانة","concrete","pour","casting","صبة"],
-  ["سلاب","بلاطة","بلاطات","slab"],
-  ["هبوط","slump"],
-  ["شدة","قوالب","قالب","formwork","شدات"],
-  ["تسليح","حديد","rebar","reinforcement","اسياخ"],
-  ["دمك","compaction","تربة","soil"],
+  ["صب","خرسانة","concrete","pour","casting","صبة","كونكريت","باطون"],
+  ["سلاب","بلاطة","بلاطات","slab","سقف"],
+  ["هبوط","slump","سلمب"],
+  ["شدة","قوالب","قالب","formwork","شدات","طوبار","shuttering"],
+  ["تسليح","حديد","rebar","reinforcement","اسياخ","شيش"],
+  ["دمك","compaction","تربة","soil","حدل"],
   ["هزاز","vibrator","هز"],
   ["معالجة","curing"],
   ["تقرير","report","يومي","daily"],
-  ["مخطط","مخططات","drawing","drawings","plan","plans"],
-  ["منسوب","مناسيب","level","ليفل","survey"],
+  ["مخطط","مخططات","drawing","drawings","plan","plans","رسومات"],
+  ["منسوب","مناسيب","level","ليفل","survey","levelling"],
   ["عينة","عينات","مكعب","مكعبات","specimen","cylinder","cube","cylinders"],
   ["غطا","غطاء","cover"],
-  ["wir","mir","inspection"],
+  ["wir","mir","inspection","ir"],
   ["rfi","استفسار"],
-  ["كميات","quantity","boq","حاسبة"],
+  ["كميات","quantity","boq","حاسبة","حصر"],
   ["شاحنة","تذكرة","ticket","delivery","خلاطة"],
-  ["اوتوكاد","autocad","lisp","ليسب"]
+  ["اوتوكاد","autocad","lisp","ليسب"],
+  ["بلوك","طابوق","block","طوب"],
+  ["مستخلص","خلاص","payment","ipc"],
+  ["عزل","waterproofing"],
+  ["لياسة","بلاستر","plaster","قصارة","محارة"],
+  ["استلام","فحص","wir","mir","ir"]
 ].map(g => [...new Set(g.map(norm))]);
 /* light stemming so "الحديد" finds "حديد", "اسطوانه" finds "اسطوانات", "مخططات" finds "مخطط" */
 function stems(t){
@@ -592,7 +621,26 @@ const isLink = x => !!x.u;
 const catOf = x => isLink(x) ? "مواقع مفيدة" : (x.cat || "");
 FILES_.forEach((x,i) => { x._i = i; x._rank = (x.a || "0000-00-00") + ("000" + i).slice(-3); });
 const newestId = FILES_.reduce((m,x) => !m || x._rank > m._rank ? x : m, null).id;
-ALL.forEach(x => { x._hay = norm([x.t, x.k, x.id, catOf(x), (x.s || "").replace(/بالموقع/g, ""), (x.y||[]).join(" ")].join(" ")); });
+/* search index: weighted fields, so the file that is about the word comes first */
+const words = t => norm(t).split(" ").filter(Boolean);
+ALL.forEach(x => {
+  x._ph = (x.aliases || []).concat(x.t, x.k || "").map(norm);
+  x._fx = [[100, words(x.k)], [70, words((x.aliases || []).join(" "))], [60, words(x.t)], [50, [...words(x.id), x.id.toLowerCase().replace("-", "")]], [20, words(catOf(x) + " " + (x.s || "").replace(/بالموقع/g, ""))], [10, words([x.d, x.w, ...(x.i || [])].join(" "))]]
+    .map(([w, l]) => [w, [...new Set(l.flatMap(t => t.length > 4 && t.startsWith("ال") ? [t, t.slice(2)] : [t]))]]);
+});
+/* one typed word against one file: exact > start of a word («استلا») > inside a word (3+ letters). synonyms count half, and only on the keyword, title and aliases */
+function wordScore(x, t, ss, syn){
+  let best = 0;
+  x._fx.forEach(([w, l]) => {
+    l.forEach(h => {
+      let m = 0;
+      if (h === t) m = 1; else if (ss.includes(h)) m = .95; else if (ss.some(s => h.startsWith(s))) m = .7; else if (w > 10 && ss.some(s => s.length > 2 && h.includes(s))) m = .4;
+      if (m < 1 && w >= 60 && syn.includes(h)) m = Math.max(m, .5);
+      if (w * m > best) best = w * m;
+    });
+  });
+  return best;
+}
 /* alphabetical (Arabic): ignore a leading «ال», diacritics and hamza forms; stable on ties */
 const AZC = (() => { try { return new Intl.Collator("ar", {sensitivity:"base", numeric:true, ignorePunctuation:true}); } catch(_){ return {compare:(a,b) => a < b ? -1 : a > b ? 1 : 0}; } })();
 const azKey = t => { let s = String(t || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").trim(); if (s.startsWith("ال") && s.length > 3) s = s.slice(2); return s; };
@@ -613,10 +661,6 @@ const I = {
   check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"/><path d="M9 8.3c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.6 1 1.6 1.9 2.7 2.4.3.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.2 1.2-.8 1.6-.6.4-1.5.6-2.6.2a9.4 9.4 0 0 1-5.3-4.6c-.6-1.2-.5-2.5.1-3.5z" class="f"/></svg>'
 };
-const SITE = "https://civilbites.pages.dev";
-const pageUrl = x => x.sl ? SITE + "/f/" + x.sl : SITE + "/#" + x.id.toLowerCase();
-const waText = x => x.u ? `${x.t}: ${x.d}\nمن مكتبة Civil Bites\n${pageUrl(x)}` : `${x.t} (ملف مجاني)\n${x.w || x.d}\nمن مكتبة Civil Bites لمهندس الموقع:\n${pageUrl(x)}`;
-const waHref = x => "https://wa.me/?text=" + encodeURIComponent(waText(x));
 
 /* ---------- card ---------- */
 function makeCard(x, inFeat){
@@ -625,13 +669,14 @@ function makeCard(x, inFeat){
   cw.className = "cw" + (lk ? " lk" : ""); cw.dataset.id = id;
   if (!inFeat) cw.id = id;
   const exp = !lk && x.i && x.i.length;
-  const rel = !lk && x.r && FM[x.r] ? FM[x.r] : null;
+  const rel = !lk && x.r ? FM[x.r[0]] : null;
   const svBtn = `<button class="ab sv" type="button" aria-pressed="false" data-id="${id}" aria-label="احفظ ${esc(x.t)} في حقيبتي">${I.save}<span class="abl">احفظ</span></button>`;
   const shBtn = `<button class="ab sh" type="button" data-id="${id}" aria-label="شارك رابط ${esc(x.t)}">${I.share}<span class="abl">شارك</span></button>`;
   const pn = exp ? `<div class="pn" id="pn-${id}${inFeat?"-f":""}">
       <div><h3>شو داخل الملف</h3><ul>${x.i.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
       ${rel ? `<div><h3>ملف مرتبط</h3><button class="rel" type="button" data-rel="${rel.id.toLowerCase()}"><span class="code">${rel.id}</span><span>${esc(rel.t)}</span></button></div>` : ""}
       <div class="pact">${svBtn}${shBtn}${x.sl ? `<a class="ab pg" href="f/${x.sl}">صفحة الملف</a>` : ""}</div>
+      <p class="upd">آخر تحديث: ${arDate(x.up)}</p>
     </div>` : "";
   const href = `${IAB ? "view" : "files"}/${x.id}.${x.f}`;
   cw.innerHTML = `
@@ -653,7 +698,7 @@ function makeCard(x, inFeat){
         <a class="wa" href="${waHref(x)}" target="_blank" rel="noopener" data-id="${id}" aria-label="ابعت ${esc(x.t)} عالواتساب">${I.wa}</a>
         ${lk ? shBtn : (exp ? "" : svBtn)}
       </div>
-      ${lk ? "" : `<div class="after">شاركه مع زميل مهندس ممكن يستفيد، وتابع الحساب ليوصلك الجديد.</div>`}
+      ${lk ? "" : `<div class="pd" role="status" data-pd="${x.id}"></div>`}
       ${inFeat ? pn : ""}
     </article>`;
   return cw;
@@ -678,22 +723,26 @@ if (!["list","tiles"].includes(state.view)) state.view = "list";
 /* ---------- search ---------- */
 function compute(){
   const term = norm(q.value);
-  const toks = term ? term.split(" ").filter(Boolean) : [];
-  const alts = toks.map(altsFor);
-  const pass = x => (state.cat === "الكل" || catOf(x) === state.cat) &&
-    (!alts.length || alts.every(a => a.some(w => x._hay.includes(w)))) &&
-    !(featured && !term && x.id === featured);
-  let files = FILES_.filter(pass), links = LINKS.filter(pass), near = false;
-  /* ما في ملف بكل الكلمات: اعرض يلي بيطابق أكتر عدد منها (كلمة من حرفين بتنحسب بس إذا إلها مرادف، متل «صب») */
-  if (!files.length && !links.length && toks.length > 1){
-    const big = alts.filter((a, i) => toks[i].length > 2 || a.length > 1);
-    const sc = x => state.cat === "الكل" || catOf(x) === state.cat ? big.filter(a => a.some(w => (w.length > 2 || toks.includes(w)) && x._hay.includes(w))).length : 0;
-    const top = Math.max(0, ...ALL.map(sc));
-    if (top){ near = true; files = FILES_.filter(x => sc(x) === top); links = LINKS.filter(x => sc(x) === top); }
+  const toks = term ? term.split(" ") : [];
+  const T = toks.map(t => { const ss = stems(t); return {t, ss, syn: altsFor(t).filter(w => !ss.includes(w))}; });
+  const inCat = x => state.cat === "الكل" || catOf(x) === state.cat;
+  const score = new Map(); let near = false, pool = ALL.filter(x => inCat(x) && !(featured && !term && x.id === featured));
+  if (T.length){
+    const rows = pool.map(x => ({x, p: T.map(o => wordScore(x, o.t, o.ss, o.syn))}));
+    let hit = rows.filter(r => r.p.every(Boolean));
+    /* ما في ملف بكل الكلمات: اعرض يلي بيطابق أكتر عدد منها (كلمة من حرفين بتنحسب بس إذا إلها مرادف، متل «صب») */
+    if (!hit.length && T.length > 1){
+      const big = r => r.p.filter((p, i) => p && (T[i].t.length > 2 || T[i].syn.length)).length, top = Math.max(0, ...rows.map(big));
+      if (top){ near = true; hit = rows.filter(r => big(r) === top); }
+    }
+    hit.forEach(r => score.set(r.x, r.p.reduce((a, b) => a + b, 0) + (r.x._ph.includes(term) ? 60 : T.length > 1 && r.x._ph.some(p => p.includes(term)) ? 30 : 0)));
+    pool = hit.map(r => r.x);
   }
+  const files = pool.filter(x => !isLink(x)), links = pool.filter(isLink);
+  const best = (a, b) => (score.get(b) || 0) - (score.get(a) || 0);
   if (state.sort === "az"){ files.sort(azCmp); links.sort(azCmp); }
-  else files.sort((a,b) => a._rank < b._rank ? 1 : -1);
-  return {files, links, near, flat: [...new Set(alts.flat())]};
+  else { files.sort((a,b) => best(a, b) || (a._rank < b._rank ? 1 : -1)); links.sort((a,b) => best(a, b) || a._o - b._o); }
+  return {files, links, near, flat: [...new Set(T.flatMap(o => [...o.ss, ...o.syn]))].filter(w => w.length > 1)};
 }
 function hl(text, words){
   if (!words.length) return esc(text);
@@ -744,6 +793,7 @@ function render(){
     if (!secEl.isConnected) grid.appendChild(secEl);
     [...files, ...links].forEach(x => { const t = cards.get(x.id).querySelector(".tgl,.ttl"); if (t) t.innerHTML = hl(x.t, flat); });
     const emp = !want.length; $("empty").classList.toggle("on", emp);
+    if (emp) $("emptyKws").innerHTML = nearest(norm(q.value)).map(x => `<button type="button" class="kwb" data-open="${x.id.toLowerCase()}">${esc(x.t)}</button>`).join("");
     const ct = countTxt(files.length, links.length);
     if (near) $("cnt").innerHTML = `ما في ملف بكل كلماتك. الأقرب: ${ct}، أو <button type="button" id="nearReq">اطلب هالملف</button>`;
     else if ($("cnt").textContent !== ct) $("cnt").textContent = ct;
@@ -810,7 +860,6 @@ addEventListener("popstate", () => { if ($("drawer").classList.contains("on")){ 
 /* search box */
 const sugg = $("sugg");
 SUGGEST.forEach(w => { const b = document.createElement("button"); b.type = "button"; b.className = "kwb"; b.textContent = w; sugg.appendChild(b); });
-$("emptyKws").innerHTML = SUGGEST.map(w => `<button type="button" class="kwb">${w}</button>`).join("");
 function onQ(){ $("clr").classList.toggle("on", !!q.value); sugg.classList.toggle("on", !q.value && document.activeElement === q); render(); }
 q.addEventListener("input", () => { onQ(); writeQ(false); });
 q.addEventListener("focus", () => { if (!q.value) sugg.classList.add("on"); });
@@ -819,8 +868,9 @@ q.addEventListener("keydown", e => { if (e.key === "Enter") q.blur(); });
 $("clr").addEventListener("click", () => { q.value = ""; q.focus(); onQ(); writeQ(true); });
 document.addEventListener("pointerdown", e => { if (e.target.closest(".sugg")) e.preventDefault(); });
 document.addEventListener("click", e => {
-  const k = e.target.closest(".sugg .kwb, #emptyKws .kwb"); if (!k) return;
-  q.value = k.textContent; if (k.closest("#emptyKws")){ state.cat = "الكل"; store.set("cbCat", "الكل"); syncChips(true); } sugg.classList.remove("on"); onQ(); writeQ(true);
+  const o = e.target.closest("#emptyKws [data-open]"); if (o){ sendQ(); openCard(o.dataset.open); return; }
+  const k = e.target.closest(".sugg .kwb"); if (!k) return;
+  q.value = k.textContent; sugg.classList.remove("on"); onQ(); writeQ(true);
 });
 $("emptyClr").addEventListener("click", () => { q.value = ""; state.cat = "الكل"; store.set("cbCat","الكل"); syncChips(true); onQ(); writeUrl("push"); });
 const askFile = () => { const t = $("reqT"); t.value = q.value.trim(); $("req").scrollIntoView({block:"start", behavior: RM.matches ? "auto" : "smooth"}); setTimeout(() => t.focus({preventScroll:true}), 350); };
@@ -998,7 +1048,7 @@ function setOpen(cw, open){
 document.addEventListener("click", e => {
   const t = e.target.closest(".tgl, [data-tgl]");
   if (t){ const cw = t.closest(".cw"); if (cw.querySelector(".tgl")) setOpen(cw, !cw.classList.contains("open")); return; }
-  const r = e.target.closest(".rel"); if (r) openCard(r.dataset.rel);
+  const r = e.target.closest(".rel[data-rel]"); if (r) openCard(r.dataset.rel);
 });
 function openCard(idl){
   const x = FL[idl]; if (!x) return;
@@ -1010,9 +1060,20 @@ function openCard(idl){
 }
 
 /* ---------- download button: short honest start indicator, then confirmation ---------- */
+/* بطاقة ما بعد التحميل: وحدة بس ظاهرة، مرة لكل ملف بالجلسة، و✕ بيوقّفها لآخر الجلسة */
+function showPd(el){
+  if (!el || SESS.pdSeen(el.dataset.pd)) return;
+  document.querySelectorAll(".pd.on").forEach(o => { o.classList.remove("on"); o.innerHTML = ""; });
+  const x = FM[el.dataset.pd];
+  el.innerHTML = `<div class="pdh"><b>${PD_TXT}</b><button class="pdx" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <a class="wa" href="${waHref(x)}" target="_blank" rel="noopener">${I.wa}<span>ابعته عالواتساب</span></a>
+    <small>لنفس الشغل:</small>${x.r.map(r => `<a class="rel rl2" href="f/${FM[r].sl}" data-id="${r}"><span class="code">${r}</span><span>${esc(FM[r].t)}</span></a>`).join("")}`;
+  el.classList.add("on");
+}
+document.addEventListener("click", e => { const b = e.target.closest(".pdx"); if (!b) return; SESS.pdOff(); const p = b.closest(".pd"); p.classList.remove("on"); p.innerHTML = ""; });
 function finishDl(a){
   a.classList.remove("busy"); a.classList.add("done"); a.querySelector(".lb").innerHTML = I.check + DL.ok; vib();
-  const af = a.closest(".card").querySelector(".after"); if (af) af.classList.add("on");
+  showPd(a.closest(".card").querySelector(".pd"));
   clearTimeout(a._t); a._t = setTimeout(() => { a.classList.remove("done"); a.querySelector(".lb").textContent = a.dataset.lb; }, 6000);
 }
 document.addEventListener("click", async e => {
@@ -1037,7 +1098,7 @@ const bagOver = (x, y) => { const r = $("bagbar").getBoundingClientRect(); retur
 function bagHint(on){ const b = $("bagbar"); b.classList.toggle("hint", on); if (on) b.classList.add("on"); else { b.classList.remove("over"); b.classList.toggle("on", bag.length > 0); } }
 document.addEventListener("pointerdown", e => {
   if (e.pointerType === "mouse" && e.button !== 0) return;
-  const cw = e.target.closest(".cw"); if (!cw || e.target.closest(".rel,.dl,.ab,input,a")) return;
+  const cw = e.target.closest(".cw"); if (!cw || e.target.closest(".rel,.dl,.ab,.pd,input,a")) return;
   drag = {cw, x:e.clientX, y:e.clientY, t:e.pointerType, mode:null, dx:0, dy:0, pid:e.pointerId, lk:cw.classList.contains("lk")};
 });
 document.addEventListener("pointermove", e => {
@@ -1068,7 +1129,7 @@ function endDrag(e, cancel){
   setTimeout(() => cw.classList.remove("back","drag"), 260);
   if (d.mode === "free" && !d.lk) bagHint(false);
   if (act === "bag" || act === "save"){ const added = addBag(FL[id].id); if (act === "bag" && added){ const b = $("bagbar"); b.classList.remove("ack"); void b.offsetWidth; b.classList.add("ack"); } }
-  if (act === "share") shareUrl(fileUrl(id), FL[id].t, "تم نسخ الرابط");
+  if (act === "share"){ track("share", FL[id].id, "swipe"); shareUrl(fileUrl(id), FL[id].t, "تم نسخ الرابط"); }
 }
 document.addEventListener("pointerup", e => endDrag(e, false));
 document.addEventListener("pointercancel", e => endDrag(e, true));
@@ -1077,7 +1138,7 @@ document.addEventListener("click", e => { if (supClick){ e.stopPropagation(); e.
 /* ---------- link from the DM: #cb-12, #هبوط ... pins that file under the toolbar ---------- */
 function trigrams(s){ s = " " + s + " "; const o = new Set(); for (let i = 0; i < s.length - 2; i++) o.add(s.slice(i, i+3)); return o; }
 function nearest(term){
-  const tg = trigrams(term); const sc = ALL.map(x => { const t2 = trigrams(norm(x.t + " " + (x.k||""))); let n = 0; tg.forEach(g => { if (t2.has(g)) n++; }); return [x, n / (tg.size || 1)]; });
+  const tg = trigrams(term); const sc = ALL.map(x => { const t2 = trigrams(norm([x.t, x.k || "", ...(x.aliases || [])].join(" "))); let n = 0; tg.forEach(g => { if (t2.has(g)) n++; }); return [x, n / (tg.size || 1)]; });
   const best = sc.filter(s => s[1] > 0.12).sort((a,b) => b[1] - a[1]).slice(0,3).map(s => s[0]);
   return best.length ? best : FILES_.slice().sort((a,b) => a._rank < b._rank ? 1 : -1).slice(0,3);
 }
@@ -1085,13 +1146,14 @@ function findHit(h){
   const n = norm(h); if (!n) return null;
   let hit = ALL.find(x => x.id.toLowerCase() === h.toLowerCase() || (x.k && norm(x.k) === n)); if (hit) return hit;
   const g = SYN.find(g => g.includes(n)); if (g) hit = ALL.find(x => x.k && g.includes(norm(x.k)));
+  if (!hit) hit = FILES_.slice().reverse().find(x => x._ph.includes(n));
   if (!hit){ const al = altsFor(n); hit = ALL.find(x => x.k && al.includes(norm(x.k))); }
   return hit || null;
 }
 function openHash(){
   let h; try { h = decodeURIComponent(location.hash.slice(1)); } catch(_){ h = location.hash.slice(1); }
   if (h.toLowerCase().startsWith("bag=")){ const bg = h.slice(4); history.replaceState(null, "", location.pathname + location.search); importBag(bg); h = ""; }
-  const real = h && h !== "lib";
+  const real = h && h !== "lib" && h !== "req"; /* /#req = زر «اطلب ملف» بصفحات الملفات: بينزل لقسم الطلب، مش بحث عن ملف */
   const hit = real ? findHit(h) : null;
   featured = hit ? hit.id : null;
   const feat = $("feat"), fc = $("featCard"), tag = $("featTag"); fc.innerHTML = "";
@@ -1104,6 +1166,7 @@ function openHash(){
   } else feat.classList.remove("on");
   render(); syncBag();
   if (real) requestAnimationFrame(() => feat.scrollIntoView({block:"start"}));
+  else if (h === "req") requestAnimationFrame(() => $("req").scrollIntoView({block:"start"}));
 }
 window.addEventListener("hashchange", openHash);
 
@@ -1122,13 +1185,29 @@ addEventListener("load", () => { movePill(false); chipsHint(); setToolsH(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { movePill(false); setToolsH(); });
 $("moreLink").addEventListener("click", () => { if (featured){ featured = null; } });
 /* ---------- anonymous usage counter: events only, no personal data ---------- */
+/* @sess: tools/gen-pages.mjs بينسخ هالقسم لصفحات f/. مصدر الزيارة (UTM) وترتيب التحميل محفوظين بالجلسة (sessionStorage) بس */
+const SESS = (() => {
+  const get = k => { try { return sessionStorage.getItem(k) || ""; } catch(_){ return ""; } }, set = (k, v) => { try { sessionStorage.setItem(k, v); } catch(_){} };
+  let u = {}; try { u = JSON.parse(get("cbU") || "{}"); } catch(_){}
+  const p = new URLSearchParams(location.search), f = {};
+  ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(k => { const v = (p.get(k) || "").trim().slice(0, 80); if (v) f[k] = v; });
+  if (Object.keys(f).length){ u = f; set("cbU", JSON.stringify(u)); }
+  let n = 0, seen = [];
+  const sync = () => { n = Math.max(n, +get("cbN") || 0); seen = [...new Set([...seen, ...get("cbPD").split(",").filter(Boolean)])]; };
+  return {
+    extra: (ev, c) => { if (ev !== "dl" && ev !== "dlall") return u; sync(); n += c || 1; set("cbN", n); return {...u, dn: n}; },
+    pdSeen: id => { sync(); if (seen.includes("off") || seen.includes(id)) return true; seen.push(id); set("cbPD", seen.join(",")); return false; },
+    pdOff: () => { sync(); seen.push("off"); set("cbPD", seen.join(",")); }
+  };
+})();
+/* @/sess */
 const track = (() => {
   const rid = n => Math.random().toString(36).slice(2, 2 + n);
   let vid = ""; try { vid = localStorage.getItem("cbV") || ""; if (!vid){ vid = rid(10); localStorage.setItem("cbV", vid); } } catch(_){}
   const sid = rid(8);
   let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch(_){}
   return (ev, id, v) => { try {
-    const body = JSON.stringify({ev, id: id || "", v: v == null ? "" : String(v), vid, sid, ref, iab: IAB ? 1 : 0});
+    const body = JSON.stringify({ev, id: id || "", v: v == null ? "" : String(v), vid, sid, ref, iab: IAB ? 1 : 0, ...SESS.extra(ev, ev === "dlall" ? bag.length : 1)});
     if (navigator.sendBeacon && navigator.sendBeacon("/api/e", new Blob([body], {type:"text/plain"}))) return;
     fetch("/api/e", {method:"POST", body, keepalive:true}).catch(()=>{});
   } catch(_){} };
@@ -1140,7 +1219,8 @@ document.addEventListener("click", e => {
   const t = e.target;
   const a = t.closest("a.dl");
   if (a){ if (a.hasAttribute("data-lb")) track("dl", cwId(a), a.closest("#feat") ? "feat" : "list"); else track("link", cwId(a)); return; }
-  const w = t.closest("a.wa"); if (w){ track("wa", cwId(w), w.closest("#feat") ? "feat" : "list"); return; }
+  const w = t.closest("a.wa"); if (w){ track("wa", cwId(w), w.closest(".pd") ? "after" : w.closest("#feat") ? "feat" : "list"); return; }
+  const rl = t.closest("a.rl2"); if (rl){ track("open", rl.dataset.id, "after"); return; }
   const pg = t.closest("a.pg"); if (pg){ track("open", cwId(pg), "page"); return; }
   if (t.closest("#dAll, #dBar")){ if (bag.length) track("dlall", "", bag.join(",")); return; }
   const s = t.closest(".sv"); if (s){ const id = cwId(s); track(bag.includes(id) ? "unsave" : "save", id); return; }

@@ -18,3 +18,9 @@
 
 /tools/*
   X-Robots-Tag: noindex
+
+/calculators
+  X-Robots-Tag: noindex, nofollow
+
+/calculators/*
+  X-Robots-Tag: noindex, nofollow
