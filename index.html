@@ -544,7 +544,7 @@ const LINKS = [
 const SITE = "https://civilbites.pages.dev";
 const pageUrl = x => x.sl ? SITE + "/f/" + x.sl : SITE + "/#" + x.id.toLowerCase();
 const waLink = x => { const u = "?utm_source=whatsapp&utm_medium=share&utm_campaign=" + x.id; return x.sl ? pageUrl(x) + u : SITE + "/" + u + "#" + x.id.toLowerCase(); };
-const waText = x => x.u ? `${x.t}: ${x.d}\nمن مكتبة Civil Bites\n${waLink(x)}` : `هاد ${x.t} من Civil Bites، ممكن يلزمه بالموقع: ${waLink(x)}`;
+const waText = x => x.u ? `${x.t}: ${x.d}\nمن مكتبة Civil Bites\n${waLink(x)}` : `هاد ${x.t} من Civil Bites، ممكن يلزمك بالموقع: ${waLink(x)}`;
 const waHref = x => "https://wa.me/?text=" + encodeURIComponent(waText(x));
 const arDate = d => { const [y, m, n] = d.split("-").map(Number); return n + " " + ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"][m-1] + " " + y; };
 const PD_TXT = "حمّلت الملف؟ شاركه مع مهندس ممكن يلزمه";
