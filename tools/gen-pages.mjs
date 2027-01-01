@@ -1,22 +1,26 @@
-// يولّد صفحة ثابتة لكل ملف (f/<sl>.html) وsitemap.xml من مصفوفة FILES في index.html.
-// تشغيل: node tools/gen-pages.mjs   ثم ارفع مجلد f/ وsitemap.xml. الصور من tools/gen-images.py.
+// يولّد صفحة ثابتة لكل ملف (f/<sl>.html) وsitemap.xml من مصفوفة FILES في index.html، ومعها about.html وprivacy.html و404.html.
+// lastmod بالـsitemap = حقل up تبع الملف (آخر تعديل فعلي)، مش تاريخ التشغيل.
+// تشغيل: node tools/gen-pages.mjs   ثم ارفع مجلد f/ وsitemap.xml والصفحات التلاتة. الصور من tools/gen-images.py.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const SITE = "https://civilbites.pages.dev";
 const src = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const FILES = (0, eval)(src.match(/const FILES = (\[[\s\S]*?\n\]);/)[1]);
+const between = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b); if (i < 0 || j < 0) throw new Error("missing " + a); return src.slice(src.indexOf("\n", i) + 1, j); };
+// نص المشاركة والروابط والتاريخ من نفس كود الرئيسية
+const { SITE, pageUrl, waHref, arDate, PD_TXT } = new Function(between("/* @shared", "/* @/shared */") + "\nreturn { SITE, pageUrl, waHref, arDate, PD_TXT };")();
+const SESS_JS = between("/* @sess", "/* @/sess */").trim();
+const CATS = (0, eval)(src.match(/const CATS = (\[.*?\]);/)[1]);
 const FM = Object.fromEntries(FILES.map(x => [x.id, x]));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const today = new Date().toISOString().slice(0, 10);
+// صفحات ثابتة غير الملفات: غيّر التاريخ بس لما يتغير نصها
+const STATIC = [{ p: "about", up: "2027-01-01" }, { p: "privacy", up: "2027-01-01" }];
 const fmtName = x => (x.f === "xlsx" ? "Excel" : x.f.toUpperCase());
 const mime = x => (x.f === "xlsx" ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" : "application/pdf");
 const size = x => (x.kb >= 1000 ? (x.kb / 1000).toFixed(1) + " MB" : x.kb + " KB");
 const cut = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…");
-const pageUrl = x => `${SITE}/f/${x.sl}`;
-const waHref = x => "https://wa.me/?text=" + encodeURIComponent(`${x.t} (ملف مجاني)\n${x.w || x.d}\nمن مكتبة Civil Bites لمهندس الموقع:\n${pageUrl(x)}`);
 const newest = [...FILES].sort((a, b) => ((b.a || "") + b.id).localeCompare((a.a || "") + a.id));
 
 const LOGO = (w) => `<svg width="${w}" height="${w}" viewBox="0 0 108 108" aria-hidden="true"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108"><rect width="108" height="108" fill="#fff"/><ellipse cx="30.5" cy="55.5" rx="5" ry="7.5" fill="#000"/><rect x="30" y="52.3" width="17" height="6.4" fill="#000"/><ellipse cx="64" cy="55.7" rx="7" ry="7.5" fill="#000"/></mask></defs><rect width="108" height="108" rx="14" fill="#fff"/><g mask="url(#m)" fill="#111"><ellipse cx="30" cy="55.5" rx="14.5" ry="15.5"/><rect x="48.8" y="32" width="7.7" height="38.5"/><ellipse cx="65.5" cy="55.5" rx="15.5" ry="15.5"/></g><circle cx="89.2" cy="65.6" r="4.5" fill="#FFD60A"/></svg>`;
@@ -59,7 +63,6 @@ h1{font-size:clamp(26px,7.4vw,40px);font-weight:900;line-height:1.35;margin:4px 
 .wa{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;min-height:52px;border:2px solid var(--k);border-radius:12px;background:#fff;text-decoration:none;font-weight:900;font-size:15px}
 .wa svg{width:24px;height:24px;fill:none;stroke:#111;stroke-width:1.8;stroke-linejoin:round}.wa svg .f{fill:#1FA855;stroke:none}
 .iab{display:none;margin:10px 0 0;background:#FFF8D6;border:2px solid var(--k);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7}.iab.on{display:block}
-.after{display:none;margin:10px 0 0;font-size:14px;line-height:1.7;background:#FFF8D6;border:2px solid var(--k);border-radius:10px;padding:8px 10px}.after.on{display:block}
 h2.s{font-size:18px;font-weight:900;margin:0 0 8px}
 ul.in{margin:0;padding-inline-start:20px;line-height:1.9;font-size:15px}
 .bigw{display:flex;align-items:center;gap:14px;text-decoration:none}
@@ -76,14 +79,80 @@ ul.in{margin:0;padding-inline-start:20px;line-height:1.9;font-size:15px}
 .all{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--k);border-radius:12px;background:var(--y);font-weight:900;font-size:16px;text-decoration:none;margin:0 0 16px}
 footer{border-top:2px solid var(--k);padding:14px 0 calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#555}
 footer a{color:var(--k);font-weight:900;text-decoration:none;direction:ltr}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}`;
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pro{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--g);font-weight:700}
+.pd{display:none;margin:10px 0 0;background:#FFF8D6;border:2px solid var(--k);border-radius:12px;padding:8px 10px 10px}
+.pd.on{display:grid;gap:8px}
+.pdh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14.5px;line-height:1.6}
+.pdx{flex:none;width:44px;height:44px;margin:-4px 0;margin-inline-end:-8px;display:grid;place-items:center;background:none;border:0;cursor:pointer}.pdx svg{width:18px;height:18px;fill:none;stroke:var(--k);stroke-width:2.6;stroke-linecap:round}
+.pd .wa{width:100%;min-height:46px}.pd small{font-size:13px;font-weight:700;color:#444}
+footer{align-items:center}footer .fl{display:flex;gap:16px}footer .fl a{display:inline-block;padding:6px 0}
+.txt p{margin:0 0 10px;font-size:15.5px;line-height:1.9}.txt p:last-child{margin:0}
+.sf{display:flex;gap:8px;margin:0 0 14px}.sf input{flex:1;min-width:0;min-height:52px;border:2px solid var(--k);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--k)}
+.sf button{flex:none;min-height:52px;padding:0 20px;border:2px solid var(--k);border-radius:12px;background:var(--y);font-weight:900;font-size:16px;cursor:pointer}
+.cats{display:flex;flex-wrap:wrap;gap:8px}.cats a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--k);border-radius:10px;background:#fff;text-decoration:none;font-weight:900;font-size:14px}`;
+const ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='22' fill='%23111'/%3E%3Ctext x='46' y='72' font-family='Arial' font-weight='900' font-size='52' fill='%23fff' text-anchor='middle'%3Ecb%3C/text%3E%3Ccircle cx='88' cy='66' r='7' fill='%23FFD60A'/%3E%3C/svg%3E">`;
+const IG = "https://www.instagram.com/civilbites.ar";
+const HEADER = `<header class="hdr"><div class="wrap"><div class="row">
+  <a class="wm" href="/" aria-label="مكتبة Civil Bites">${LOGO(36)}<span><b>civil bites</b><span>@civilbites.ar</span></span></a>
+  <a class="follow" href="${IG}" target="_blank" rel="noopener">تابع الحساب</a>
+</div></div></header>`;
+const FOOTER = `<footer><span>ملفات تعليمية، والمواصفات المعتمدة للمشروع هي المرجع.</span><span class="fl"><a href="/about">عن المكتبة</a><a href="/privacy">الخصوصية</a></span><a href="${IG}" target="_blank" rel="noopener">@civilbites.ar</a></footer>`;
+
+function simple({ p, title, desc, robots, body }) {
+  return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#111111">
+<title>${title} | Civil Bites</title>
+<meta name="description" content="${desc}">
+<meta name="robots" content="${robots}">
+${p ? `<link rel="canonical" href="${SITE}/${p}">
+<meta property="og:title" content="${title} | Civil Bites">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${SITE}/${p}">
+<meta property="og:image" content="${SITE}/og.png">
+` : ""}<link rel="apple-touch-icon" href="/icon-180.png">
+${ICON}
+<style>${CSS}</style>
+</head>
+<body>
+${HEADER}
+<main class="wrap">
+${body}
+  ${FOOTER}
+</main>
+</body>
+</html>
+`;
+}
+const PAGES = {
+  "about.html": simple({ p: "about", title: "عن المكتبة", desc: "مكتبة Civil Bites: ملفات هندسة مدنية مجانية لمهندس الموقع.", robots: "index, follow", body: `  <nav class="crumb" aria-label="مسار الصفحة"><a href="/">مكتبة الملفات</a> ‹ <span>عن المكتبة</span></nav>
+  <h1>عن المكتبة</h1>
+  <section class="box txt"><p>مكتبة Civil Bites ملفات هندسة مدنية مجانية بالعربي: فحوصات، وجداول، ونماذج جاهزة للموقع.</p><p>معمولة لمهندس الموقع والمهندس الجديد، بتحمّلها مباشرة وبلا تسجيل.</p></section>
+  <a class="all" href="/">افتح المكتبة</a>` }),
+  "privacy.html": simple({ p: "privacy", title: "الخصوصية", desc: "شو بتسجّل مكتبة Civil Bites وشو ما بتسجّل: أحداث إحصائية مجهولة، بلا حسابات وبلا إيميلات.", robots: "index, follow", body: `  <nav class="crumb" aria-label="مسار الصفحة"><a href="/">مكتبة الملفات</a> ‹ <span>الخصوصية</span></nav>
+  <h1>الخصوصية</h1>
+  <section class="box txt"><h2 class="s">شو منسجّل؟</h2><p>أحداث إحصائية مجهولة لنحسّن المكتبة: الصفحات والملفات يلي بتنفتح أو بتتحمّل أو بتنشارك، كلمات البحث، الطلبات والتصويت، من وين إجت الزيارة، الدولة، ونوع الجهاز.</p><p>متصفحك بيحفظ رقم عشوائي لنعرف إذا الزيارة راجعة، وما بيدل على اسمك. بتقدر تمسحه بمسح بيانات الموقع. ومنستعمل كمان إحصائيات الزيارات من Cloudflare، الشركة يلي بتستضيف الموقع.</p></section>
+  <section class="box txt"><h2 class="s">شو ما منجمع؟</h2><p>ما في حسابات ولا تسجيل، وما منطلب اسمك ولا إيميلك ولا رقمك، وما منحفظ عنوان الـ IP بإحصائياتنا.</p><p>خانة البحث وخانة طلب الملف بيوصلونا متل ما كتبتهم، فلا تكتب فيهم معلومات شخصية.</p></section>
+  <section class="box txt"><h2 class="s">للتواصل</h2><p>عندك سؤال؟ راسلنا على إنستغرام: <a href="${IG}" target="_blank" rel="noopener"><b dir="ltr">@civilbites.ar</b></a></p></section>` }),
+  "404.html": simple({ title: "الصفحة مش موجودة", desc: "الرابط غلط أو الصفحة انتقلت. دوّر بالمكتبة.", robots: "noindex", body: `  <div class="tags"><span class="code">404</span></div>
+  <h1>هالصفحة مش موجودة</h1>
+  <p class="lead">يمكن الرابط ناقص أو انكتب غلط. دوّر على الملف من هون:</p>
+  <form class="sf" action="/" method="get" role="search"><input type="search" name="q" placeholder="مثلاً: هبوط" aria-label="بحث في الملفات" autocomplete="off" required><button type="submit">دوّر</button></form>
+  <section class="box"><h2 class="s">أقسام المكتبة</h2><div class="cats">${CATS.filter(c => c !== "الكل").map(c => `<a href="/?cat=${encodeURIComponent(c)}">${c}</a>`).join("")}</div></section>
+  <a class="all" href="/">الرئيسية: كل ملفات المكتبة</a>` })
+};
 
 function page(x) {
   const url = pageUrl(x), fileHref = `/files/${x.id}.${x.f}`, viewHref = `/view/${x.id}.${x.f}`;
   const title = `${x.t}: ملف ${fmtName(x)} مجاني لمهندس الموقع | Civil Bites`;
   const desc = cut(`${x.d} ${x.w ? "متى تستخدمه: " + x.w : ""} ملف مجاني بدون تسجيل.`.replace(/\s+/g, " ").trim(), 158);
-  const rel = x.r && FM[x.r] ? FM[x.r] : null;
-  const others = [...FILES.filter(o => o.id !== x.id && o.id !== x.r && o.cat && o.cat === x.cat), ...newest.filter(o => o.id !== x.id && o.id !== x.r)]
+  const rel = FM[x.r[0]];
+  const others = [...FILES.filter(o => o.id !== x.id && o.id !== x.r[0] && o.cat && o.cat === x.cat), ...newest.filter(o => o.id !== x.id && o.id !== x.r[0])]
     .filter((o, i, a) => a.indexOf(o) === i).slice(0, 6);
   const ld = {
     "@context": "https://schema.org",
@@ -91,9 +160,9 @@ function page(x) {
       {
         "@type": "LearningResource", "@id": url + "#file", name: x.t, description: x.d, url, inLanguage: "ar",
         isAccessibleForFree: true, encodingFormat: mime(x), image: `${SITE}/og/${x.id}.jpg`,
-        keywords: (x.y || []).join(", "), audience: { "@type": "Audience", audienceType: "مهندسو الموقع، الهندسة المدنية" },
+        keywords: (x.aliases || []).slice(0, 12).join(", "), audience: { "@type": "Audience", audienceType: "مهندسو الموقع، الهندسة المدنية" },
         ...(x.i && x.i.length ? { teaches: x.i } : {}),
-        ...(x.a ? { datePublished: x.a } : {}),
+        ...(x.a ? { datePublished: x.a } : {}), dateModified: x.up,
         associatedMedia: { "@type": "MediaObject", contentUrl: SITE + fileHref, encodingFormat: mime(x) },
         publisher: { "@type": "Organization", name: "Civil Bites", url: SITE + "/", logo: SITE + "/icon-180.png", sameAs: ["https://www.instagram.com/civilbites.ar"] }
       },
@@ -136,10 +205,7 @@ function page(x) {
 <style>${CSS}</style>
 </head>
 <body>
-<header class="hdr"><div class="wrap"><div class="row">
-  <a class="wm" href="/" aria-label="مكتبة Civil Bites">${LOGO(36)}<span><b>civil bites</b><span>@civilbites.ar</span></span></a>
-  <a class="follow" href="https://www.instagram.com/civilbites.ar" target="_blank" rel="noopener">تابع الحساب</a>
-</div></div></header>
+${HEADER}
 <main class="wrap">
   <nav class="crumb" aria-label="مسار الصفحة"><a href="/">مكتبة الملفات</a> ‹ <span>${esc(x.t)}</span></nav>
   <div class="tags"><span class="code">${x.id}</span><span class="cat">${esc(x.cat || "ملف موقع")}</span></div>
@@ -147,13 +213,17 @@ function page(x) {
   <p class="lead">${esc(x.d)}</p>
   <section class="box" aria-label="تحميل الملف">
     <div class="when"><h2>متى تستخدمه؟</h2><p>${esc(x.w || x.d)}</p></div>
-    <p class="fm"><span class="fmt">${fmtName(x)} · ${size(x)}</span><span>مجاني، بدون تسجيل</span></p>
+    <p class="fm"><span class="fmt">${fmtName(x)} · ${size(x)}</span><span>مجاني، بدون تسجيل</span><span>آخر تحديث: <time datetime="${x.up}">${arDate(x.up)}</time></span></p>
     <div class="acts">
       <a class="dl" id="dl" href="${fileHref}" download="${x.id}.${x.f}" data-view="${viewHref}"><span class="fill"></span><span class="lb">حمّل مجاناً</span></a>
       <a class="wa" id="wa" href="${waHref(x)}" target="_blank" rel="noopener" aria-label="ابعت الملف لزميل عالواتساب">${WA}<span>واتساب</span></a>
     </div>
     <p class="iab" id="iab">الملف بيفتح هون لتقرأه. لتحفظه على جهازك: اضغط على النقاط فوق (⋯) واختار «فتح بالمتصفح»، وبعدين «حمّل».</p>
-    <p class="after" id="after">وصلك الملف؟ ابعته لزميل ممكن يستفيد، وتابع الحساب ليوصلك الجديد.</p>
+    <div class="pd" id="pd" role="status"></div>
+    <template id="pdT"><div class="pdh"><b>${PD_TXT}</b><button class="pdx" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+      <a class="wa" href="${waHref(x)}" target="_blank" rel="noopener">${WA}<span>ابعته عالواتساب</span></a>
+      <small>لنفس الشغل:</small><div class="list">${x.r.map(r => `<a class="rl2" href="/f/${FM[r].sl}" data-id="${r}"><span class="code">${r}</span><span>${esc(FM[r].t)}</span></a>`).join("")}</div></template>
+    <p class="pro">مرجع مساعد بالموقع، راجع المخططات والمواصفات المعتمدة بمشروعك قبل التنفيذ</p>
   </section>
   ${x.i && x.i.length ? `<section class="box"><h2 class="s">شو داخل الملف؟</h2><ul class="in">${x.i.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>` : ""}
   <section class="box"><h2 class="s">أول صفحة من الملف</h2><a class="bigw" href="/pv/${x.id}.webp" target="_blank" rel="noopener"><img class="big" src="/pv/${x.id}.webp" alt="معاينة أول صفحة: ${esc(x.t)}" width="150" height="212" loading="lazy" decoding="async"><span>اضغط على الصورة لتشوفها بحجم كامل.</span></a></section>
@@ -162,24 +232,32 @@ function page(x) {
   <a class="all" href="/">كل ملفات المكتبة (${FILES.length} ملف)</a>
   <section class="cta"><b>بدك ملف مش موجود؟</b><span>اكتبلنا الموضوع، ومنشتغل على الأكتر طلباً. الملفات كلها مجانية وبدون تسجيل.</span>
     <div class="bt"><a class="y" href="/#req">اطلب ملف</a><a href="https://www.instagram.com/civilbites.ar" target="_blank" rel="noopener">تابع الحساب</a></div></section>
-  <footer><span>ملفات تعليمية، والمواصفات المعتمدة للمشروع هي المرجع.</span><a href="https://www.instagram.com/civilbites.ar" target="_blank" rel="noopener">@civilbites.ar</a></footer>
+  ${FOOTER}
 </main>
 <script>
 document.addEventListener("touchstart",()=>{},{passive:true}); // iOS Safari: بدون مستمع لمس ما بيشتغل ‎:active
 (() => {
   const ID = ${JSON.stringify(x.id)}, SL = ${JSON.stringify(x.sl)};
   const IAB = /Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(navigator.userAgent);
+  ${SESS_JS}
   const rid = n => Math.random().toString(36).slice(2, 2 + n);
   let vid = ""; try { vid = localStorage.getItem("cbV") || ""; if (!vid){ vid = rid(10); localStorage.setItem("cbV", vid); } } catch(_){}
   const sid = rid(8); let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch(_){}
-  const track = (ev, id, v) => { try { const body = JSON.stringify({ev, id: id || "", v: v == null ? "" : String(v), vid, sid, ref, iab: IAB ? 1 : 0});
+  const track = (ev, id, v) => { try { const body = JSON.stringify({ev, id: id || "", v: v == null ? "" : String(v), vid, sid, ref, iab: IAB ? 1 : 0, ...SESS.extra(ev)});
     if (navigator.sendBeacon && navigator.sendBeacon("/api/e", new Blob([body], {type:"text/plain"}))) return;
     fetch("/api/e", {method:"POST", body, keepalive:true}).catch(()=>{}); } catch(_){} };
   track("visit", "f/" + SL, ID);
   const a = document.getElementById("dl");
   if (IAB){ document.getElementById("iab").classList.add("on"); a.href = a.dataset.view; a.removeAttribute("download"); a.target = "_blank"; a.rel = "noopener"; a.querySelector(".lb").textContent = "افتح الملف"; }
   const LB = IAB ? ["افتح الملف", "انفتح الملف"] : ["حمّل مجاناً", "تم التحميل"];
-  const done = () => { a.classList.remove("busy"); a.classList.add("done"); a.querySelector(".lb").textContent = LB[1]; document.getElementById("after").classList.add("on");
+  const pd = document.getElementById("pd");
+  const showPd = () => { if (SESS.pdSeen(ID)) return; pd.replaceChildren(document.getElementById("pdT").content.cloneNode(true)); pd.classList.add("on"); };
+  pd.addEventListener("click", e => {
+    if (e.target.closest(".pdx")){ SESS.pdOff(); pd.classList.remove("on"); pd.replaceChildren(); }
+    else if (e.target.closest(".wa")) track("wa", ID, "after");
+    else { const l = e.target.closest(".rl2"); if (l) track("open", l.dataset.id, "after"); }
+  });
+  const done = () => { a.classList.remove("busy"); a.classList.add("done"); a.querySelector(".lb").textContent = LB[1]; showPd();
     setTimeout(() => { a.classList.remove("done"); a.querySelector(".lb").textContent = LB[0]; }, 6000); };
   a.addEventListener("click", async e => {
     track("dl", ID, "page");
@@ -202,6 +280,8 @@ document.addEventListener("touchstart",()=>{},{passive:true}); // iOS Safari: ب
 }
 
 for (const x of FILES) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(x.up || "")) throw new Error("missing up (date) for " + x.id);
+  if (!Array.isArray(x.r) || x.r.length !== 2 || x.r.some(r => !FM[r] || r === x.id)) throw new Error("r must be two other files: " + x.id);
   const real = Math.round(fs.statSync(path.join(ROOT, "files", `${x.id}.${x.f}`)).size / 1024);
   if (real !== x.kb) console.warn(`size mismatch ${x.id}: kb:${x.kb} but the file is ${real} KB`);
 }
@@ -210,7 +290,10 @@ for (const x of FILES) {
   if (!x.sl) throw new Error("missing sl for " + x.id);
   fs.writeFileSync(path.join(ROOT, "f", x.sl + ".html"), page(x));
 }
-const urls = [`  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>`,
-  ...FILES.map(x => `  <url><loc>${pageUrl(x)}</loc><lastmod>${today}</lastmod><image:image><image:loc>${SITE}/pv/${x.id}.webp</image:loc></image:image></url>`)];
+for (const [f, html] of Object.entries(PAGES)) fs.writeFileSync(path.join(ROOT, f), html);
+const last = FILES.map(x => x.up).sort().pop();
+const urls = [`  <url><loc>${SITE}/</loc><lastmod>${last}</lastmod></url>`,
+  ...FILES.map(x => `  <url><loc>${pageUrl(x)}</loc><lastmod>${x.up}</lastmod><image:image><image:loc>${SITE}/pv/${x.id}.webp</image:loc></image:image></url>`),
+  ...STATIC.map(x => `  <url><loc>${SITE}/${x.p}</loc><lastmod>${x.up}</lastmod></url>`)];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>\n`);
 console.log("pages:", FILES.length, "sitemap urls:", urls.length);
