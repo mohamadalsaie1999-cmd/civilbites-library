@@ -1,1 +1,4 @@
 /view/* /files/:splat 200
+
+/tt /?utm_source=tiktok&utm_medium=link&utm_campaign=tt 302
+/tt/ /?utm_source=tiktok&utm_medium=link&utm_campaign=tt 302
